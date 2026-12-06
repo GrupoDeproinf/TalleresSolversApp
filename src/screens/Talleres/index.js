@@ -336,6 +336,7 @@ const TalleresContainer = () => {
   const [cargando, setCargando] = useState(true);
   const [refrescando, setRefrescando] = useState(false);
   const [errorCarga, setErrorCarga] = useState(false);
+  const [sinZona, setSinZona] = useState(false); // la cuenta no tiene estado asignado
   const [pestana, setPestana] = useState('por_revisar');
   const [busqueda, setBusqueda] = useState('');
   const [soloListos, setSoloListos] = useState(false);
@@ -358,18 +359,30 @@ const TalleresContainer = () => {
     try {
       const v = await AsyncStorage.getItem('@userInfo');
       const user = v ? JSON.parse(v) : null;
-      // Un certificador sin estado asignado no manda el filtro: con
-      // `estado: null` la API respondía 400 y aquí salía «Revisa tu conexión».
+      // Un certificador sin estado asignado no tiene zona que revisar. No se
+      // pide la lista (con `estado: null` la API respondía 400 y aquí salía
+      // «Revisa tu conexión»; sin filtro llegarían los de todo el país): se
+      // le dice qué pasa y cómo resolverlo.
       const e = user?.estado;
-      const hayEstado = Array.isArray(e) ? e.length > 0 : typeof e === 'string' && e.trim() !== '';
+      const esTexto = x => typeof x === 'string' && x.trim() !== '';
+      const filtro = Array.isArray(e) ? e.filter(esTexto) : esTexto(e) ? e : null;
+      const hayEstado = Array.isArray(filtro) ? filtro.length > 0 : filtro != null;
+      if (!hayEstado) {
+        if (mio !== pedidoRef.current) return;
+        setErrorCarga(false);
+        setSinZona(true);
+        setTalleres([]);
+        return;
+      }
       const r = await api.post(
         '/usuarios/getTalleres',
-        hayEstado ? {estado: e, todos: true} : {todos: true},
+        {estado: filtro, todos: true},
         {headers: {'Content-Type': 'application/json'}},
       );
       if (mio !== pedidoRef.current) return;
       const lista = Array.isArray(r?.data) ? r.data : [];
       setErrorCarga(false);
+      setSinZona(false);
       // Se pinta ya, con la última ubicación conocida si la hay.
       setTalleres(conDistancia(lista, ubicacionGuardada));
       // La distancia se completa después, sin bloquear la lista.
@@ -586,6 +599,14 @@ const TalleresContainer = () => {
         refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colors.navy} />}
         ListHeaderComponent={
           <View style={{gap: space.s}}>
+            {sinZona ? (
+              <Banner
+                tone="info"
+                text="Tu cuenta no tiene un estado asignado, por eso no ves negocios. Pide a Solvers que te lo asigne y vuelve a iniciar sesión."
+                actionLabel="Soporte"
+                onAction={abrirSoporte}
+              />
+            ) : null}
             {errorCarga ? (
               <Banner
                 tone="warn"
@@ -626,7 +647,7 @@ const TalleresContainer = () => {
           </View>
         }
         ListEmptyComponent={
-          errorCarga && !talleres.length ? null : cargando ? (
+          (errorCarga || sinZona) && !talleres.length ? null : cargando ? (
             <View accessible accessibilityLabel="Cargando negocios">
               {[0, 1, 2, 3].map(i => (
                 <TallerCardSkeleton key={i} />
