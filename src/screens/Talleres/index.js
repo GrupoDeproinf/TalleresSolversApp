@@ -358,9 +358,13 @@ const TalleresContainer = () => {
     try {
       const v = await AsyncStorage.getItem('@userInfo');
       const user = v ? JSON.parse(v) : null;
+      // Un certificador sin estado asignado no manda el filtro: con
+      // `estado: null` la API respondía 400 y aquí salía «Revisa tu conexión».
+      const e = user?.estado;
+      const hayEstado = Array.isArray(e) ? e.length > 0 : typeof e === 'string' && e.trim() !== '';
       const r = await api.post(
         '/usuarios/getTalleres',
-        {estado: user?.estado, todos: true},
+        hayEstado ? {estado: e, todos: true} : {todos: true},
         {headers: {'Content-Type': 'application/json'}},
       );
       if (mio !== pedidoRef.current) return;
