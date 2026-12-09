@@ -9,6 +9,8 @@ import TallerEditStepper from '../editProfile/TallerEditStepper';
 import epStyles from '../editProfile/style.css';
 import {splitDocumentId} from '../../../utils/documentId';
 import {mezclarConModo} from '../../../utils/modoApp';
+import DatosNegocio from '../../../components/registro/DatosNegocio';
+import {erroresDatosNegocio, datosNegocioParaEnviar} from '../../../utils/perfilNegocio';
 
 const DARK_BLUE = '#1F2344';
 const YELLOW = '#FFD60A';
@@ -73,6 +75,10 @@ const TallerEditProfileScreen = ({ navigation }) => {
   const [LinkTiktok, setLinkTiktok] = useState('');
   const [Garantia, setGarantia] = useState('');
   const [seguro, setseguro] = useState('');
+  // Empresa o persona natural y dónde atiende («Negocios 2 y 3»).
+  const [negocio, setNegocio] = useState({tipo_persona: 'juridica', modalidad: 'local', zona: '', alcance_km: null, nombres: '', cedula: ''});
+  const [cedulaVerificada, setCedulaVerificada] = useState(false);
+  const [erroresNegocioVisibles, setErroresNegocioVisibles] = useState(false);
   const [checked, setChecked] = useState('no');
   const [selectedPrefix, setSelectedPrefix] = useState('J-');
   const [whats, setwhats] = useState('');
@@ -152,6 +158,15 @@ const TallerEditProfileScreen = ({ navigation }) => {
         setimagePerfil(ud.image_perfil || '');
         setimageFirts(ud.image_perfil || '');
         setestadoSelected(ud.estado || '');
+        setNegocio({
+          tipo_persona: ud.tipo_persona === 'natural' ? 'natural' : 'juridica',
+          modalidad: ['local', 'domicilio', 'ambos'].includes(ud.modalidad) ? ud.modalidad : 'local',
+          zona: ud.zona || '',
+          alcance_km: Number(ud.alcance_km) || null,
+          nombres: ud.nombres || '',
+          cedula: ud.cedula || '',
+        });
+        setCedulaVerificada(!!(ud.identidad_revisada && ud.identidad_revisada.resultado === 'Aprobado' && ud.identidad_revisada.cedula));
 
         setwhats(
           ud.whatsapp != null && ud.whatsapp !== ''
@@ -244,6 +259,12 @@ const TallerEditProfileScreen = ({ navigation }) => {
 
   const handleTallerProfileSaveFromStepper = async payload => {
     if (!payload || !uidUserConnected) {
+      return;
+    }
+    const erroresNegocio = Object.values(erroresDatosNegocio(negocio)).filter(Boolean);
+    if (erroresNegocio.length) {
+      setErroresNegocioVisibles(true);
+      showToast(`En «Negocio»: ${erroresNegocio[0]}`);
       return;
     }
     try {
@@ -347,6 +368,7 @@ const TallerEditProfileScreen = ({ navigation }) => {
         ubicacion: payload.ubicacion ?? { lat: payload.lat, lng: payload.lng },
         lat: payload.lat,
         lng: payload.lng,
+        ...datosNegocioParaEnviar(negocio),
       };
 
       console.log('infoUserCreated', infoUserCreated);
@@ -557,6 +579,15 @@ const TallerEditProfileScreen = ({ navigation }) => {
             initialProfile={initialTallerProfileForStepper}
             onSave={handleTallerProfileSaveFromStepper}
             onStepChange={handleTallerStepChange}
+            contenidoNegocio={
+              <DatosNegocio
+                valor={negocio}
+                onCambio={setNegocio}
+                errores={erroresDatosNegocio(negocio)}
+                mostrarErrores={erroresNegocioVisibles}
+                bloquearCedula={cedulaVerificada}
+              />
+            }
           />
         ) : null}
       </View>
