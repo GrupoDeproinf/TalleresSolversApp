@@ -14,7 +14,8 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {useValues} from '../../../../App';
 import {Search} from '../../../assets/icons/search';
-import api from '../../../../axiosInstance';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import {obtenerGrupos} from '../../../utils/gruposServicio';
 
 const {width} = Dimensions.get('window');
 const CARD_GAP = 12;
@@ -65,7 +66,13 @@ const AnimatedCard = React.memo(({item, index, onPress}) => {
         onPressOut={handlePressOut}
         style={styles.card}>
         <View style={styles.imageContainer}>
-          <Image style={styles.cardImage} source={{uri: item.imageUrl}} resizeMode="cover" />
+          {item.imagen ? (
+            <Image style={styles.cardImage} source={{uri: item.imagen}} resizeMode="cover" />
+          ) : (
+            <View style={[styles.cardImage, styles.cardIcono]}>
+              <MaterialCommunityIcons name={item.icono || 'wrench'} size={44} color="#FFD60A" />
+            </View>
+          )}
           <View style={styles.imageOverlay} />
           <View style={styles.accentDot} />
         </View>
@@ -166,16 +173,10 @@ const ProductContainer = () => {
 
   const getCategories = async () => {
     try {
-      const response = await api.get('/usuarios/getActiveCategories', {
-        headers: {'Content-Type': 'application/json'},
-      });
-      if (response.status === 200 && response.data) {
-        setCategories(response.data.categories);
-        setFilteredCategories(response.data.categories);
-      } else {
-        setCategories([]);
-        setFilteredCategories([]);
-      }
+      // Los mismos grupos que elige el negocio al registrarse.
+      const grupos = await obtenerGrupos();
+      setCategories(grupos);
+      setFilteredCategories(grupos);
     } catch {
       setCategories([]);
       setFilteredCategories([]);
@@ -230,7 +231,11 @@ const ProductContainer = () => {
     <AnimatedCard
       item={item}
       index={index}
-      onPress={() => navigation.navigate('CategoryDetail', {uid: item.id})}
+      onPress={() =>
+        navigation.navigate('CategoryDetail', {
+          grupo: {id: item.id, nombre: item.nombre, uids_categoria: item.uids_categoria},
+        })
+      }
     />
   ), [navigation]);
 
@@ -397,6 +402,11 @@ const styles = StyleSheet.create({
   cardImage: {
     width: '100%',
     height: '100%',
+  },
+  cardIcono: {
+    backgroundColor: '#1F2344',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   imageOverlay: {
     position: 'absolute',

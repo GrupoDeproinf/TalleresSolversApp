@@ -69,6 +69,7 @@ import {
   fetchHomeDueMaintenanceAlerts,
   shouldShowMaintenancePopupModal,
 } from '../../utils/homeMaintenanceDue';
+import {obtenerGrupos, GRUPO_MECANICA_GENERAL} from '../../utils/gruposServicio';
 import {actualizarAlertasVehiculo} from '../../utils/alertasVehiculo';
 import LocationPermissionModal from '../../commonComponents/LocationPermissionModal';
 import {
@@ -484,7 +485,7 @@ const HomeScreen = () => {
     loadMore,
     loadingMore,
     hasMore,
-  } = useServiciosCercanos({location, ready: locationAttempted});
+  } = useServiciosCercanos({location, ready: locationAttempted, grupos: categories});
 
   const [firstName, setFirstName] = useState('');
   const [solicitudActiva, setSolicitudActiva] = useState(null);
@@ -554,25 +555,10 @@ const HomeScreen = () => {
 
   const getCategories = async () => {
     try {
-      const response = await api.get('/usuarios/getActiveCategories', {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-
-      if (response.status === 200) {
-        const result = response.data;
-
-        if (Array.isArray(result.categories)) {
-          console.log('Categories:', result.categories);
-          result.categories.unshift({ id: 'Todos', nombre: 'Todos' });
-          setCategories(result.categories);
-        } else {
-          console.warn(
-            'La respuesta no contiene un array válido de categorías.',
-          );
-          setCategories([]);
-        }
+      // Los mismos grupos que elige el negocio al registrarse.
+      const grupos = await obtenerGrupos();
+      if (grupos.length) {
+        setCategories(grupos);
       } else {
         setCategories([]);
       }
@@ -712,7 +698,7 @@ const HomeScreen = () => {
   };
 
   const categoryChips = useMemo(
-    () => (categories || []).filter(c => c?.id && c.id !== 'Todos' && c?.nombre),
+    () => (categories || []).filter(c => c?.id && c?.nombre),
     [categories],
   );
 
@@ -903,9 +889,19 @@ const HomeScreen = () => {
                 ? 'Prueba con otra palabra o quita algunos filtros.'
                 : 'Mira el mapa para ver talleres en tu zona.'
             }
-            actionLabel={anyFilter || debouncedQuery || category ? 'Quitar filtros' : 'Ver mapa'}
+            actionLabel={
+              category && category !== GRUPO_MECANICA_GENERAL && !debouncedQuery && !anyFilter
+                ? 'Ver Mecánica general'
+                : anyFilter || debouncedQuery || category
+                ? 'Quitar filtros'
+                : 'Ver mapa'
+            }
             onAction={
-              anyFilter || debouncedQuery || category
+              // Muchos talleres de mecánica en general también hacen este
+              // trabajo: se ofrece verlos en vez de dejar la lista vacía.
+              category && category !== GRUPO_MECANICA_GENERAL && !debouncedQuery && !anyFilter
+                ? () => setCategory(GRUPO_MECANICA_GENERAL)
+                : anyFilter || debouncedQuery || category
                 ? clearAll
                 : () => navigation.navigate('RadioSelector')
             }

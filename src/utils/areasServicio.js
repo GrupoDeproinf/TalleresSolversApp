@@ -17,6 +17,7 @@ export const NOMBRE_AREA = {
   vidrios: 'Parabrisas y vidrios',
   gas: 'Gas vehicular',
   motos: 'Motos',
+  mecanica_general: 'Mecánica general',
 };
 
 /** Áreas de las especialidades, sin repetir y en el orden en que se eligieron. */
