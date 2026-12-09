@@ -18,6 +18,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import MyStack from './src/navigation';
 import { navigate, navigationRef, reiniciarEn } from './src/navigation';
 import { asegurarModoParaAviso } from './src/utils/modoApp';
+import AvisoActualizacion from './src/components/AvisoActualizacion';
 
 // Abre la pantalla de un aviso. Si el aviso es del otro modo (taller o
 // conductor), la app cambia de modo primero y arma de nuevo las pestañas.
@@ -652,6 +653,8 @@ const App = () => {
         <GestureHandlerRootView style={{ flex: 1 }}>
           <MyStack />
         </GestureHandlerRootView>
+
+        <AvisoActualizacion />
 
         {showNuevaSolicitudBanner && (
           <TouchableOpacity
