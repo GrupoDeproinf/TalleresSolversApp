@@ -13,7 +13,9 @@ const AMARILLO = '#FFD60A';
 // El catálogo cambia poco: se pide una vez por sesión de la app.
 let catalogoEnMemoria = null;
 
-const ServiciosPorCompletar = ({pendientes, onCompletar, titulo = 'Servicios por completar', maximo = 6}) => {
+const AYUDA = 'Los elegiste al registrarte. Agrega precio, descripción y una foto para que los conductores los vean.';
+
+const ServiciosPorCompletar = ({pendientes, onCompletar, titulo = 'Servicios por completar', maximo = 6, ayuda = AYUDA, style}) => {
   const [categorias, setCategorias] = useState(catalogoEnMemoria || {});
 
   useEffect(() => {
@@ -32,14 +34,14 @@ const ServiciosPorCompletar = ({pendientes, onCompletar, titulo = 'Servicios por
   const resto = pendientes.length - visibles.length;
 
   return (
-    <View style={s.tarjeta}>
+    <View style={[s.tarjeta, style]}>
       <View style={s.cabecera}>
         <Text style={s.titulo}>{titulo}</Text>
         <View style={s.contador}>
           <Text style={s.contadorTexto}>{pendientes.length}</Text>
         </View>
       </View>
-      <Text style={s.ayuda}>Los elegiste al registrarte. Agrega precio, descripción y una foto para que los conductores los vean.</Text>
+      <Text style={s.ayuda}>{ayuda}</Text>
       {visibles.map(e => (
         <Pressable
           key={`${e.grupo}-${e.servicio}`}

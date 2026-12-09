@@ -48,7 +48,6 @@ import {
   EmptyState,
   IconButton,
   SearchBar,
-  Segmented,
   Tag,
   TallerCardSkeleton,
   MAX_FONT_SCALE,
@@ -165,10 +164,11 @@ const conDistancia = (lista, pos) =>
 
 // ── Pestañas, filtros y orden ──────────────────────────────────────────────
 
+// El certificador solo trabaja con los negocios que esperan su revisión. Una
+// vez aprobado o rechazado, el negocio deja de aparecerle: la cartera de
+// clientes (aprobados, rechazados, vencidos) no es suya.
 const PESTANAS = [
   {value: 'por_revisar', label: 'Por revisar', test: t => ESTADOS_POR_REVISAR.includes(t.status)},
-  {value: 'aprobado', label: 'Aprobados', test: t => t.status === 'Aprobado'},
-  {value: 'rechazado', label: 'Rechazados', test: t => t.status === 'Rechazado'},
 ];
 
 const SUBESTATUS = [
@@ -179,7 +179,6 @@ const SUBESTATUS = [
 const PLANES = [
   {key: 'con_plan', label: 'Con plan', test: t => !!t.subscripcion_actual?.nombre},
   {key: 'sin_plan', label: 'Sin plan', test: t => !t.subscripcion_actual?.nombre},
-  {key: 'vencido', label: 'Plan vencido', test: t => t.subscripcion_actual?.status === 'Vencido'},
 ];
 
 const ORDENES = [
@@ -337,7 +336,7 @@ const TalleresContainer = () => {
   const [refrescando, setRefrescando] = useState(false);
   const [errorCarga, setErrorCarga] = useState(false);
   const [sinZona, setSinZona] = useState(false); // la cuenta no tiene estado asignado
-  const [pestana, setPestana] = useState('por_revisar');
+  const pestana = 'por_revisar';
   const [busqueda, setBusqueda] = useState('');
   const [soloListos, setSoloListos] = useState(false);
   const [filtros, setFiltros] = useState(FILTROS_VACIOS);
@@ -376,11 +375,13 @@ const TalleresContainer = () => {
       }
       const r = await api.post(
         '/usuarios/getTalleres',
-        {estado: filtro, todos: true},
+        {estado: filtro},
         {headers: {'Content-Type': 'application/json'}},
       );
       if (mio !== pedidoRef.current) return;
-      const lista = Array.isArray(r?.data) ? r.data : [];
+      // El servidor ya manda solo los pendientes de su zona; se filtra también
+      // aquí para que nunca se pinte otra cosa.
+      const lista = (Array.isArray(r?.data) ? r.data : []).filter(t => ESTADOS_POR_REVISAR.includes(t?.status));
       setErrorCarga(false);
       setSinZona(false);
       // Se pinta ya, con la última ubicación conocida si la hay.
@@ -437,8 +438,7 @@ const TalleresContainer = () => {
     return c;
   }, [filtrados]);
 
-  // Al buscar se busca en todos los estatus: así se encuentra cualquier
-  // negocio sin saber en qué pestaña está.
+  // La búsqueda recorre los negocios por revisar, sin el filtro de subestatus.
   const buscando = busqueda.trim().length > 0;
   const enPestana = useMemo(() => {
     if (buscando) return filtrados;
@@ -525,7 +525,11 @@ const TalleresContainer = () => {
   };
 
   const nombreCorto = String(yo?.nombre || '').trim().split(/\s+/)[0];
-  const tituloLista = buscando ? 'Resultados' : (PESTANAS.find(p => p.value === pestana) || PESTANAS[0]).label;
+  const tituloLista = buscando
+    ? 'Resultados'
+    : cargando
+    ? 'Por revisar'
+    : `Por revisar (${conteo.por_revisar || 0})`;
 
   return (
     <View style={st.screen}>
@@ -552,19 +556,6 @@ const TalleresContainer = () => {
         </Pressable>
       </View>
 
-      <Segmented
-        style={st.segmented}
-        value={buscando ? null : pestana}
-        onChange={v => {
-          setPestana(v);
-          setSoloListos(false);
-          if (busqueda) setBusqueda('');
-        }}
-        options={PESTANAS.map(p => ({
-          value: p.value,
-          label: cargando ? p.label : `${p.label} ${conteo[p.value] || 0}`,
-        }))}
-      />
 
       <View style={st.buscarFila}>
         <SearchBar value={busqueda} onChangeText={setBusqueda} placeholder="Nombre, RIF o teléfono" style={{flex: 1}} />
@@ -800,7 +791,6 @@ const st = StyleSheet.create({
     paddingTop: space.m,
     paddingBottom: space.s,
   },
-  segmented: {marginHorizontal: space.m},
   buscarFila: {
     flexDirection: 'row',
     alignItems: 'center',

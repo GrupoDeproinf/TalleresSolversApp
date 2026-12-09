@@ -35,6 +35,8 @@ import {Check, X as XIcon, CircleAlert, ChevronDown, ChevronRight, MessageCircle
 import VisorFotos from '../../ui/VisorFotos';
 import {abrirRutaExterna, abrirWhatsApp, llamar, puedeLlamar, puedeWhatsApp} from '../../utils/contacto';
 import {puntosRevision, textoEspera, diasDesde} from '../../utils/revisionTaller';
+import {serviciosPorCompletar} from '../../utils/serviciosPorCompletar';
+import ServiciosPorCompletar from '../../components/registro/ServiciosPorCompletar';
 import styles from './style.css';
 import TextInputs from '../../commonComponents/textInputs';
 import {WebView} from 'react-native-webview';
@@ -429,9 +431,15 @@ const FormTaller = () => {
         .post('/usuarios/getServicesByTalleruid', {uid_taller: uid})
         .then(r => {
           const lista = Array.isArray(r?.data?.services) ? r.data.services : [];
-          setConteoServicios({total: lista.length, publicados: lista.filter(x => x?.estatus === true).length});
+          setConteoServicios({
+            total: lista.length,
+            publicados: lista.filter(x => x?.estatus === true).length,
+            nombres: lista.map(x => ({nombre_servicio: x?.nombre_servicio})),
+          });
         })
-        .catch(() => setConteoServicios({total: 0, publicados: 0}));
+        // Sin servicios el servidor responde 404: es «ninguno». Con cualquier
+        // otro fallo no se sabe cuántos hay, y no se afirma que falten.
+        .catch(e => setConteoServicios(e?.response?.status === 404 ? {total: 0, publicados: 0, nombres: []} : null));
     }, [route.params?.uid]),
   );
 
@@ -845,6 +853,23 @@ const FormTaller = () => {
     servicios: conteoServicios ? conteoServicios.total : null,
   });
   const revisionOk = revision.filter(r => r.ok).length;
+  // Lo que el negocio eligió en el registro y todavía no tiene creado como
+  // servicio. El registro guarda la elección, no crea servicios (Req. 005).
+  const porCompletar = conteoServicios
+    ? serviciosPorCompletar(dataTaller?.especialidades, conteoServicios.nombres)
+    : [];
+  const textoServicios = !conteoServicios
+    ? ''
+    : [
+        conteoServicios.total > 0
+          ? `${conteoServicios.total} servicio${conteoServicios.total === 1 ? '' : 's'}`
+          : porCompletar.length
+          ? null
+          : 'Sin servicios',
+        porCompletar.length ? `${porCompletar.length} por completar` : null,
+      ]
+        .filter(Boolean)
+        .join(' · ');
   const porDecidir = ['En espera por aprobación', 'En espera de documentos', 'Pendiente'].includes(dataTaller?.status);
   const statusLabel = STATUS_LABEL[dataTaller?.status] || dataTaller?.status || '';
 
@@ -1037,7 +1062,7 @@ const FormTaller = () => {
               onPress={() => navigation.navigate('ServiciosContainer', {uid_taller: uidTaller, nombre_taller: NameTaller})}
               activeOpacity={0.85}
               accessibilityRole="button"
-              accessibilityLabel={`${conteoServicios.total} servicios cargados. Ver servicios`}
+              accessibilityLabel={`Servicios: ${textoServicios}. Ver servicios`}
               style={[
                 fx.servicios,
                 {backgroundColor: conteoServicios.total > 0 ? 'rgba(34,197,94,0.18)' : 'rgba(245,158,11,0.22)'},
@@ -1048,9 +1073,7 @@ const FormTaller = () => {
                 color={conteoServicios.total > 0 ? '#86EFAC' : '#FCD34D'}
               />
               <Text style={fx.serviciosTexto} numberOfLines={1}>
-                {conteoServicios.total === 0
-                  ? '  Sin servicios'
-                  : `  ${conteoServicios.total} servicio${conteoServicios.total === 1 ? '' : 's'}`}
+                {`  ${textoServicios}`}
               </Text>
               <Icons5 name="chevron-right" size={10} color="rgba(255,255,255,0.7)" style={{marginLeft: 6}} />
             </TouchableOpacity>
@@ -1119,6 +1142,24 @@ const FormTaller = () => {
                 </View>
               ))}
             </View>
+          ) : null}
+
+          {!isEditing && porDecidir && uidTaller ? (
+            <ServiciosPorCompletar
+              pendientes={porCompletar}
+              titulo="Servicios por completar"
+              ayuda="Los eligió al registrarse y aún no tienen precio ni foto. Puedes completárselos tú si quieres; si no, el negocio los verá pendientes en su cuenta."
+              style={{marginHorizontal: 0, marginTop: 0, marginBottom: 14}}
+              onCompletar={({nombre, categoriaUid}) =>
+                navigation.navigate('FormService', {
+                  uid: '',
+                  uid_taller: uidTaller,
+                  nombre_taller: NameTaller,
+                  ...(nombre ? {nombreSugerido: nombre} : {}),
+                  ...(categoriaUid ? {categoriaUid} : {}),
+                })
+              }
+            />
           ) : null}
 
           {!isEditing ? (
@@ -1664,6 +1705,10 @@ const FormTaller = () => {
                   <Icons name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
 
+                {/* Aprobar y rechazar: solo mientras el negocio espera la
+                    decisión. Uno ya aprobado o rechazado no se decide de nuevo. */}
+                {porDecidir ? (
+                  <>
                 {/* Aprobar */}
                 <TouchableOpacity
                   style={styles.menuOptionBtn}
@@ -1697,6 +1742,8 @@ const FormTaller = () => {
                   </View>
                   <Icons name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
+                  </>
+                ) : null}
 
                 {/* Close */}
                 <TouchableOpacity
