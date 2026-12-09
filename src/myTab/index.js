@@ -16,6 +16,7 @@ import MisSolicitudesScreen from '../screens/misSolicitudes';
 import TallerInicio from '../screens/tallerInicio';
 import SolicitudesTallerScreen from '../screens/solicitudesTaller';
 import { useConteoSolicitudesNuevas } from '../utils/solicitudesNuevas';
+import { useAlertasVehiculo, textoAlertasPorOrigen } from '../utils/alertasVehiculo';
 import {
   Category,
   CategoryLight,
@@ -757,10 +758,14 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
 
   // Punto rojo en Solicitudes cuando el taller tiene solicitudes sin ver.
   const solicitudesNuevas = useConteoSolicitudesNuevas();
+  // Punto en Perfil cuando el conductor tiene algo vencido (rojo) o por
+  // vencer (ámbar): documentos suyos, del vehículo o mantenimientos.
+  const alertas = useAlertasVehiculo();
 
   const renderNormalTab = (route) => {
     const { options } = descriptors[route.key];
     const aviso = route.name === 'MisSolicitudes' && solicitudesNuevas > 0 ? solicitudesNuevas : 0;
+    const alerta = route.name === 'ProfileScreen' && alertas.total > 0 ? alertas : null;
     const label = TAB_LABELS[route.name] || options.tabBarLabel || options.title || route.name;
     const IconComponent = options.tabBarIcon;
     const ActiveIcon = options.activeTabBarIcon || IconComponent;
@@ -781,7 +786,13 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
         onPress={onPress}
         accessibilityRole="tab"
         accessibilityState={{ selected: isFocused }}
-        accessibilityLabel={aviso ? `${label}, ${aviso} ${aviso === 1 ? 'nueva' : 'nuevas'}` : label}
+        accessibilityLabel={
+          aviso
+            ? `${label}, ${aviso} ${aviso === 1 ? 'nueva' : 'nuevas'}`
+            : alerta
+            ? `${label}. ${textoAlertasPorOrigen(alerta)}`
+            : label
+        }
         activeOpacity={0.7}
         style={tabStyles.tab}>
         <View style={[tabStyles.iconWrap, isFocused && tabStyles.iconWrapOn]}>
@@ -792,6 +803,9 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
             <View style={tabStyles.aviso}>
               <Text style={tabStyles.avisoTexto} maxFontSizeMultiplier={1}>{aviso > 9 ? '9+' : aviso}</Text>
             </View>
+          ) : null}
+          {alerta ? (
+            <View style={tabStyles.punto} />
           ) : null}
         </View>
         <Text
@@ -897,6 +911,17 @@ const tabStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   avisoTexto: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
+  punto: {
+    position: 'absolute',
+    top: -2,
+    right: 10,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#E5484D',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
   bar: {
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,

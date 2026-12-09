@@ -23,6 +23,7 @@ import {
 } from 'lucide-react-native';
 
 import api from '../../../axiosInstance';
+import {actualizarAlertasVehiculo, limpiarAlertasVehiculo, useAlertasVehiculo, textoAlertasPorOrigen} from '../../utils/alertasVehiculo';
 import {AppText, Banner, Button, Tag, colors, space, radius} from '../../ui';
 import {Avatar, GrupoMenu, FilaMenu, abrirSoporte, confirmarCerrarSesion} from '../../ui/cuenta';
 import {cerrarSesionFirebase} from '../../utils/sesionSegura';
@@ -120,6 +121,8 @@ const ProfileScreen = () => {
         setimagePerfil(userData.image_perfil || '');
         setAvisoPerfil(null);
         setCargado(true);
+        // Vencimientos de sus documentos y vehículos (punto de aviso).
+        actualizarAlertasVehiculo(user.uid, {respuestaUsuario: response.data});
       }
     } catch (error) {
       if (esUsuarioNoEncontrado(error)) {
@@ -148,6 +151,7 @@ const ProfileScreen = () => {
   const cerrarSesion = async () => {
     try {
       await olvidarModo();
+      limpiarAlertasVehiculo();
       await AsyncStorage.removeItem('@userInfo');
     } catch (error) {
       console.warn('Error removing item:', error);
@@ -194,6 +198,7 @@ const ProfileScreen = () => {
     }
   };
 
+  const alertas = useAlertasVehiculo();
   const esCliente = infoUser.typeUser === 'Cliente';
   const esTaller = infoUser.typeUser === 'Taller';
   const esAdmin = !esCliente && !esTaller;
@@ -365,7 +370,20 @@ const ProfileScreen = () => {
             <FilaMenu
               icon={Car}
               titulo="Mis vehículos"
-              ayuda="Tus carros y sus mantenimientos"
+              ayuda={alertas.total ? textoAlertasPorOrigen(alertas) : 'Tus carros y sus mantenimientos'}
+              derecha={
+                alertas.total ? (
+                  <View
+                    style={{
+                      width: 10,
+                      height: 10,
+                      borderRadius: 5,
+                      marginRight: 6,
+                      backgroundColor: colors.error,
+                    }}
+                  />
+                ) : null
+              }
               onPress={() => navigation.navigate('VehiclesScreen')}
             />
             <FilaMenu

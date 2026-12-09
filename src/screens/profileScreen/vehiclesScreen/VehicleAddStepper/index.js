@@ -101,6 +101,7 @@ const DEFAULT_VALUES = {
   vehiculo_modelo: '',
   vehiculo_anio: '',
   vehiculo_color: '',
+  vehiculo_niv: '',
   tipo_vehiculo: '',
   uid_tipo_vehiculo: '',
   KM: '',
@@ -432,6 +433,13 @@ const TECHNICAL_FIELDS = [
   {key: 'codigo_bujia', label: 'Código de bujía', options: codigoBujiaOptions},
   {key: 'nivel_blindaje', label: 'Nivel de blindaje', options: nivelBlindajeOptions},
 ];
+
+/** Serial NIV: solo letras y números, en mayúsculas (igual que el servidor). */
+const limpiarNiv = v =>
+  String(v || '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 25);
 
 const PROGRESS_FIELDS = [
   'vehiculo_placa',
@@ -1281,6 +1289,7 @@ const VehicleAddStepper = () => {
             vehiculo_modelo: String(initialValues?.vehiculo_modelo ?? ''),
             vehiculo_anio: String(initialValues?.vehiculo_anio ?? ''),
             vehiculo_color: String(initialValues?.vehiculo_color ?? ''),
+            vehiculo_niv: String(initialValues?.vehiculo_niv ?? ''),
             tipo_vehiculo: String(initialValues?.tipo_vehiculo ?? ''),
             uid_tipo_vehiculo: String(initialValues?.uid_tipo_vehiculo ?? ''),
             KM: String(initialValues?.KM ?? ''),
@@ -1369,6 +1378,7 @@ const VehicleAddStepper = () => {
     poner('vehiculo_modelo', datos.modelo, 'modelo');
     poner('vehiculo_anio', datos.anio, 'año');
     poner('vehiculo_color', datos.color, 'color');
+    poner('vehiculo_niv', datos.serial_niv, 'serial NIV');
     if (datos.tipo && !String(prev.uid_tipo_vehiculo || '').trim()) {
       const opciones = tipoVehiculoOptions.length
         ? tipoVehiculoOptions
@@ -1706,6 +1716,11 @@ const VehicleAddStepper = () => {
     const km = (form.KM || '').trim();
 
     if (!validateStep1()) return;
+    const niv = limpiarNiv(form.vehiculo_niv);
+    if (niv && niv.length < 5) {
+      Alert.alert('Serial NIV', 'El serial NIV debe tener entre 5 y 25 letras o números. Revísalo o déjalo vacío.');
+      return;
+    }
 
     let uiduser = '';
     try {
@@ -1759,6 +1774,11 @@ const VehicleAddStepper = () => {
       vehiculo_modelo: modelo,
       vehiculo_anio: parseInt(anio, 10),
       vehiculo_color: (form.vehiculo_color || '').trim() || null,
+      // Solo se manda si cambió: sin la clave el servidor conserva el que
+      // tenga; con texto vacío lo borra.
+      ...(limpiarNiv(form.vehiculo_niv) !== limpiarNiv(initialValues?.vehiculo_niv)
+        ? {vehiculo_niv: limpiarNiv(form.vehiculo_niv)}
+        : {}),
       tipo_vehiculo: (form.tipo_vehiculo || '').trim() || null,
       uid_tipo_vehiculo: (form.uid_tipo_vehiculo || '').trim() || null,
       KM: parseInt(km, 10),
@@ -2069,6 +2089,22 @@ const VehicleAddStepper = () => {
                         returnKeyType="done"
                       />
                     </View>
+                  </View>
+
+                  <View style={vehicleFormStyles.field}>
+                    <Text style={vehicleFormStyles.label}>Serial NIV (opcional)</Text>
+                    <TextInput
+                      style={vehicleFormStyles.input}
+                      value={form.vehiculo_niv}
+                      onChangeText={v => updateField('vehiculo_niv', limpiarNiv(v))}
+                      placeholder="Como aparece en el certificado de circulación"
+                      placeholderTextColor="#9CA3AF"
+                      autoCapitalize="characters"
+                      autoCorrect={false}
+                      maxLength={25}
+                      returnKeyType="done"
+                      accessibilityLabel="Serial NIV, opcional"
+                    />
                   </View>
 
                   <View style={vehicleFormStyles.field}>

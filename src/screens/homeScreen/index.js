@@ -69,6 +69,7 @@ import {
   fetchHomeDueMaintenanceAlerts,
   shouldShowMaintenancePopupModal,
 } from '../../utils/homeMaintenanceDue';
+import {actualizarAlertasVehiculo} from '../../utils/alertasVehiculo';
 import LocationPermissionModal from '../../commonComponents/LocationPermissionModal';
 import {
   shouldShowReminder,
@@ -397,6 +398,9 @@ const HomeScreen = () => {
            */
           pendingKmReminderAfterMaintenanceCloseRef.current = false;
           let deferKmReminderForMaintenance = false;
+
+          // Punto de aviso de la pestaña Perfil (no bloquea el inicio).
+          actualizarAlertasVehiculo(uid, getUserResponseData ? {respuestaUsuario: getUserResponseData} : {});
 
           if (showMaintenancePopup) {
             setMaintenanceDueLoading(true);
