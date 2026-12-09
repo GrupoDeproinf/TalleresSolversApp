@@ -85,8 +85,8 @@ android {
         applicationId "com.solvers.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 108
-        versionName "1.4.14"
+        versionCode 109
+        versionName "1.4.15"
         // Compilar librerías nativas propias (ej. react-native-screens) con
         // alineación de 16 KB. Requiere NDK 27+ (ya configurado).
         externalNativeBuild {
