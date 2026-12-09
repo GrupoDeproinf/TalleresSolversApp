@@ -34,7 +34,8 @@ import {Button as UIButton, colors as ui} from '../../ui';
 import {Check, X as XIcon, CircleAlert, ChevronDown, ChevronRight, MessageCircle, Navigation, Phone} from 'lucide-react-native';
 import VisorFotos from '../../ui/VisorFotos';
 import {abrirRutaExterna, abrirWhatsApp, llamar, puedeLlamar, puedeWhatsApp} from '../../utils/contacto';
-import {puntosRevision, textoEspera, diasDesde} from '../../utils/revisionTaller';
+import {puntosRevision, textoEspera, diasDesde, casoDeFicha} from '../../utils/revisionTaller';
+import {textoModalidad} from '../../utils/perfilNegocio';
 import {serviciosPorCompletar} from '../../utils/serviciosPorCompletar';
 import ServiciosPorCompletar from '../../components/registro/ServiciosPorCompletar';
 import styles from './style.css';
@@ -405,6 +406,7 @@ const FormTaller = () => {
   const [successModalType, setSuccessModalType] = useState(null); // null | 'aprobado' | 'rechazado'
   const [uidTaller, setuidTaller] = useState('');
   const [dataTaller, setdataTaller] = useState(null);
+  const [abriendoSelfie, setAbriendoSelfie] = useState(false);
   const scrollRef = useRef(null);
   // Servicios cargados: { total, publicados } o null mientras se consulta.
   const [conteoServicios, setConteoServicios] = useState(null);
@@ -804,6 +806,11 @@ const FormTaller = () => {
         ...(tipoAccion === 'Rechazar' && motivoRechazo.trim()
           ? {motivoRechazo: motivoRechazo.trim()}
           : {}),
+        // Persona natural: lo que se revisó en pantalla. Si el negocio lo
+        // cambió mientras tanto, el servidor no deja decidir (409).
+        ...(dataTaller.tipo_persona === 'natural'
+          ? {cedula_revisada: dataTaller.cedula || '', selfie_revisada: dataTaller.selfieCedula || ''}
+          : {}),
       });
       if (
         response.data?.message ===
@@ -832,6 +839,15 @@ const FormTaller = () => {
         navigation.goBack();
       }
     } catch (e) {
+      if (e?.response?.status === 409) {
+        setModalVisible(false);
+        Alert.alert(
+          'La ficha cambió',
+          e?.response?.data?.message || 'El negocio actualizó su información mientras la revisabas. Ábrela de nuevo antes de decidir.',
+          [{text: 'Volver a la lista', onPress: () => navigation.goBack()}],
+        );
+        return;
+      }
       console.error(e);
       showToast('Ha ocurrido un error');
       setModalVisible(false);
@@ -851,7 +867,23 @@ const FormTaller = () => {
     interior: !!(fotoInternaTallerUrl || fotoInternaTallerLocalUri),
     ubicacion: !!locationPicked,
     servicios: conteoServicios ? conteoServicios.total : null,
+    ...casoDeFicha(dataTaller),
   });
+  const caso = casoDeFicha(dataTaller);
+
+  // Selfie con la cédula: se pide un enlace de 5 minutos al abrirla.
+  const verSelfie = async () => {
+    if (!uidTaller || abriendoSelfie) return;
+    setAbriendoSelfie(true);
+    try {
+      const {data} = await api.post('/usuarios/selfieCedula', {uid: uidTaller});
+      if (data?.url) setImgFullscreen(data.url);
+    } catch (e) {
+      Alert.alert('Solvers', e?.response?.data?.message || 'No pudimos abrir la selfie. Intenta de nuevo.');
+    } finally {
+      setAbriendoSelfie(false);
+    }
+  };
   const revisionOk = revision.filter(r => r.ok).length;
   // Lo que el negocio eligió en el registro y todavía no tiene creado como
   // servicio. El registro guarda la elección, no crea servicios (Req. 005).
@@ -1125,9 +1157,38 @@ const FormTaller = () => {
               </View>
               <View style={[styles.docGrid, {marginBottom: 6}]}>
                 {docThumb({label: 'RIF', url: rifIdFiscalUrl, localUri: rifIdFiscalLocalUri, onSelect: () => openPhotoOptions(setRifIdFiscalBase64, setRifIdFiscalLocalUri)})}
-                {docThumb({label: 'Frente del taller', url: fotoFrenteTallerUrl, localUri: fotoFrenteTallerLocalUri, onSelect: () => openPhotoOptions(setFotoFrenteTallerBase64, setFotoFrenteTallerLocalUri)})}
-                {docThumb({label: 'Interior del taller', url: fotoInternaTallerUrl, localUri: fotoInternaTallerLocalUri, onSelect: () => openPhotoOptions(setFotoInternaTallerBase64, setFotoInternaTallerLocalUri)})}
+                {caso.conLocal ? (
+                  <>
+                    {docThumb({label: 'Frente del taller', url: fotoFrenteTallerUrl, localUri: fotoFrenteTallerLocalUri, onSelect: () => openPhotoOptions(setFotoFrenteTallerBase64, setFotoFrenteTallerLocalUri)})}
+                    {docThumb({label: 'Interior del taller', url: fotoInternaTallerUrl, localUri: fotoInternaTallerLocalUri, onSelect: () => openPhotoOptions(setFotoInternaTallerBase64, setFotoInternaTallerLocalUri)})}
+                  </>
+                ) : (
+                  docThumb({label: 'Equipo de trabajo', url: dataTaller?.fotoEquipo || '', localUri: '', onSelect: () => {}})
+                )}
               </View>
+              {caso.natural ? (
+                <View style={fx.caso}>
+                  <Text style={fx.casoTitulo}>Persona natural</Text>
+                  <Text style={fx.casoTexto}>
+                    {dataTaller?.nombres || 'Sin nombres'} · {dataTaller?.cedula || 'Sin cédula'}
+                  </Text>
+                  {dataTaller?.selfieCedula ? (
+                    <Pressable
+                      onPress={verSelfie}
+                      disabled={abriendoSelfie}
+                      accessibilityRole="button"
+                      style={({pressed}) => [fx.casoBoton, pressed && {opacity: 0.7}]}>
+                      <Text style={fx.casoBotonTexto}>{abriendoSelfie ? 'Abriendo…' : 'Ver selfie con la cédula'}</Text>
+                    </Pressable>
+                  ) : (
+                    <Text style={[fx.casoTexto, {color: ui.warn}]}>Aún no subió la selfie con su cédula.</Text>
+                  )}
+                  <Text style={fx.casoAyuda}>Comprueba que la cara y la cédula coinciden con los nombres y el número.</Text>
+                </View>
+              ) : null}
+              {textoModalidad(dataTaller) ? (
+                <Text style={[fx.casoTexto, {marginBottom: 8}]}>{textoModalidad(dataTaller)}</Text>
+              ) : null}
               {revision.map(r => (
                 <View key={r.key} style={fx.revisionFila} accessibilityLabel={`${r.label}: ${r.ok ? 'listo' : 'falta'}`}>
                   {r.ok ? (
@@ -2172,6 +2233,12 @@ const fx = StyleSheet.create({
     borderColor: '#E3E5EE',
   },
   revisionTitulo: {flex: 1, fontSize: 16, fontWeight: '700', color: '#1F2344'},
+  caso: {borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 12, padding: 12, marginBottom: 10, backgroundColor: '#FFFFFF'},
+  casoTitulo: {fontSize: 14, fontWeight: '700', color: '#1F2344', marginBottom: 4},
+  casoTexto: {fontSize: 14, color: '#374151'},
+  casoAyuda: {fontSize: 12.5, color: '#6B7280', marginTop: 6},
+  casoBoton: {marginTop: 8, minHeight: 44, borderRadius: 999, backgroundColor: '#1F2344', alignItems: 'center', justifyContent: 'center'},
+  casoBotonTexto: {color: '#FFD60A', fontWeight: '800', fontSize: 15},
   revisionConteo: {fontSize: 14, fontWeight: '700', color: '#955800'},
   revisionFila: {flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 30},
   revisionTexto: {fontSize: 14, color: '#1F2344'},

@@ -26,9 +26,47 @@ export const cerrarSesionFirebase = async () => {
   } catch (_) {}
 };
 
+// Al abrir la app, Firebase tarda un momento en recuperar la sesión guardada.
+// Las primeras peticiones esperan a que avise (como mucho 3 segundos): antes
+// salían sin sesión y el servidor respondía la ficha pública (sin documentos),
+// que la app guardaba como si fuera la del propio negocio.
+const ESPERA_MAX_MS = 3000;
+let sesionLista = null;
+const esperarSesionInicial = () => {
+  if (!sesionLista) {
+    sesionLista = new Promise(resolve => {
+      let hecho = false;
+      let quitar = () => {};
+      const listo = () => {
+        if (hecho) return;
+        hecho = true;
+        try {
+          quitar();
+        } catch (_) {}
+        resolve();
+      };
+      const t = setTimeout(listo, ESPERA_MAX_MS);
+      try {
+        const desuscribir = auth().onAuthStateChanged(() => {
+          clearTimeout(t);
+          listo();
+        });
+        quitar = desuscribir;
+        // Por si avisó antes de tener con qué desuscribirse.
+        if (hecho) desuscribir();
+      } catch (_) {
+        clearTimeout(t);
+        listo();
+      }
+    });
+  }
+  return sesionLista;
+};
+
 /** ID token vigente o null (Firebase lo renueva si está por vencer). */
 export const tokenDeSesion = async () => {
   try {
+    await esperarSesionInicial();
     const u = auth().currentUser;
     return u ? await u.getIdToken() : null;
   } catch (_) {

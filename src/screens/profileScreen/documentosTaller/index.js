@@ -24,16 +24,30 @@ import api from '../../../../axiosInstance';
 import {C, PrimaryButton, Banner} from '../../../components/registro/ui';
 import {elegirArchivo, archivoABase64} from '../../../components/registro/mediaPicker';
 import {mezclarConModo} from '../../../utils/modoApp';
+import {documentosDelCaso, faltantesParaRevision, tipoPersonaDe} from '../../../utils/perfilNegocio';
 
-const DOCS = [
-  {key: 'rifIdFiscal', label: 'RIF', help: 'Foto o PDF legible del RIF vigente.', required: true, pdf: true},
-  {key: 'fotoFrenteTaller', label: 'Frente del taller', help: 'Que se vea la fachada o el letrero.', required: true},
-  {key: 'fotoInternaTaller', label: 'Interior del taller', help: 'El área de trabajo.', required: true},
+const DOCS_TODOS = [
+  {key: 'rifIdFiscal', label: 'RIF', help: 'Foto o PDF legible del RIF vigente.', pdf: true},
+  {key: 'selfieCedula', label: 'Selfie con tu cédula', help: 'Tu cara y tu cédula, que se lean bien. Solo la ve quien revisa tu negocio y se borra 30 días después de la revisión.'},
+  {key: 'fotoFrenteTaller', label: 'Frente del taller', help: 'Que se vea la fachada o el letrero.'},
+  {key: 'fotoInternaTaller', label: 'Interior del taller', help: 'El área de trabajo.'},
+  {key: 'fotoEquipo', label: 'Tu equipo de trabajo', help: 'Tus herramientas o el vehículo con el que atiendes a domicilio.'},
   {key: 'logotipoNegocio', label: 'Logo del negocio', help: 'Opcional. Se muestra a los conductores.'},
 ];
-// El servidor espera recibir todos los campos de documentos: los que no se
-// envían los guarda vacíos. Por eso se reenvía también el que no se muestra.
-const CAMPOS_SERVIDOR = [...DOCS.map(d => d.key), 'permisoOperacion'];
+// Las versiones anteriores del servidor guardaban vacíos los documentos que no
+// llegaban: estos se siguen reenviando siempre. La selfie y la foto del equipo
+// solo se envían cuando cambian.
+const CAMPOS_SERVIDOR = ['rifIdFiscal', 'fotoFrenteTaller', 'fotoInternaTaller', 'logotipoNegocio', 'permisoOperacion'];
+const CAMPOS_NUEVOS = ['selfieCedula', 'fotoEquipo'];
+
+/** Documentos que se muestran para esta ficha (lo de su caso y el logo). */
+const docsDeFicha = ficha => {
+  const pedidos = documentosDelCaso(ficha);
+  return DOCS_TODOS.filter(d => d.key === 'logotipoNegocio' || pedidos.includes(d.key)).map(d => ({
+    ...d,
+    required: pedidos.includes(d.key),
+  }));
+};
 
 const urlDe = v => {
   if (typeof v === 'string') return v.trim();
@@ -50,6 +64,8 @@ const DocumentosTaller = ({navigation}) => {
   const [pickerFor, setPickerFor] = useState(null);
   const [banner, setBanner] = useState({type: 'error', text: ''});
   const [rifAviso, setRifAviso] = useState(null);
+  const [ficha, setFicha] = useState({});
+  const DOCS = docsDeFicha(ficha);
 
   const cargar = useCallback(async () => {
     setCargando(true);
@@ -65,7 +81,8 @@ const DocumentosTaller = ({navigation}) => {
       } catch (e) {
         // Sin conexión: se muestra lo último que se conoce del teléfono.
       }
-      setGuardados(CAMPOS_SERVIDOR.reduce((acc, k) => ({...acc, [k]: urlDe(datos?.[k])}), {}));
+      setFicha(datos || {});
+      setGuardados([...CAMPOS_SERVIDOR, ...CAMPOS_NUEVOS].reduce((acc, k) => ({...acc, [k]: urlDe(datos?.[k])}), {}));
     } catch (e) {
       setBanner({type: 'error', text: 'No pudimos cargar tus documentos. Revisa tu conexión e intenta de nuevo.'});
     } finally {
@@ -114,6 +131,9 @@ const DocumentosTaller = ({navigation}) => {
       for (const k of CAMPOS_SERVIDOR) {
         cuerpo[k] = nuevos[k] ? await archivoABase64(nuevos[k].uri) : guardados[k] || '';
       }
+      for (const k of CAMPOS_NUEVOS) {
+        if (nuevos[k]) cuerpo[k] = await archivoABase64(nuevos[k].uri);
+      }
       await api.post('/usuarios/UpdateTallerUsuarioDocs', cuerpo, {timeout: 90000});
 
       // Traer el estado nuevo (documentos, estatus y verificación del RIF).
@@ -126,13 +146,18 @@ const DocumentosTaller = ({navigation}) => {
         const raw = await AsyncStorage.getItem('@userInfo');
         const local = raw ? JSON.parse(raw) : {};
         await AsyncStorage.setItem('@userInfo', JSON.stringify(mezclarConModo(local, actualizado)));
-        setGuardados(CAMPOS_SERVIDOR.reduce((acc, k) => ({...acc, [k]: urlDe(actualizado[k])}), {}));
+        setFicha(actualizado);
+        setGuardados([...CAMPOS_SERVIDOR, ...CAMPOS_NUEVOS].reduce((acc, k) => ({...acc, [k]: urlDe(actualizado[k])}), {}));
         if (nuevos.rifIdFiscal && actualizado.rif_verificacion?.estado) {
           setRifAviso(actualizado.rif_verificacion);
         }
       }
       setNuevos({});
-      const quedan = DOCS.filter(d => d.required && !urlDe((actualizado || {})[d.key]) && !nuevos[d.key]).length;
+      // Lo que falta según su caso (mismo criterio que el servidor). Sin la
+      // ficha actualizada, se cuenta con lo que había más lo enviado.
+      const quedan = actualizado
+        ? faltantesParaRevision(actualizado).length
+        : DOCS.filter(d => d.required && !guardados[d.key] && !nuevos[d.key]).length;
       if (!quedan) {
         // Observación 1.4.6: al terminar los documentos, directo a completar
         // los servicios (antes volvía al inicio sin indicar nada).
@@ -177,7 +202,11 @@ const DocumentosTaller = ({navigation}) => {
       ) : (
         <ScrollView contentContainerStyle={st.body} keyboardShouldPersistTaps="handled">
           <Text style={st.title}>Sube lo que falta</Text>
-          <Text style={st.subtitle}>Con estos documentos revisamos y aprobamos tu negocio.</Text>
+          <Text style={st.subtitle}>
+            {tipoPersonaDe(ficha) === 'natural'
+              ? 'Con estos documentos revisamos tu identidad y aprobamos tu negocio.'
+              : 'Con estos documentos revisamos y aprobamos tu negocio.'}
+          </Text>
 
           {DOCS.map(d => {
             const nuevo = nuevos[d.key];

@@ -853,7 +853,23 @@ const HomeScreen = () => {
             selected={filters.rated}
             onPress={() => toggleFilter('rated')}
           />
+          <Chip
+            icon={Car}
+            label="A domicilio"
+            selected={filters.domicilio}
+            onPress={() => toggleFilter('domicilio')}
+          />
         </ScrollView>
+
+        {filters.domicilio && !location ? (
+          <Banner
+            tone="warn"
+            text="Activa tu ubicación para ver quién llega hasta ti."
+            actionLabel="Activar"
+            onAction={updateLocation}
+            style={homeStyles.block}
+          />
+        ) : null}
 
         {filters.near && !location ? (
           <Banner

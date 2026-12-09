@@ -54,6 +54,7 @@ import LocationPermissionModal from '../../../commonComponents/LocationPermissio
 import ContactBar, { CONTACT_BAR_SPACE } from '../../../ui/ContactBar';
 import { llamar, abrirWhatsApp, puedeLlamar, puedeWhatsApp } from '../../../utils/contacto';
 import { openHint, openState, tallerPhone, tallerWhatsApp, precioDesde, sentenceCase, firstImage, formatPrice, priceValue } from '../../../utils/taller';
+import { textoModalidad, modalidadDeServicio } from '../../../utils/perfilNegocio';
 import {
   ArrowLeft,
   ChevronRight,
@@ -869,12 +870,20 @@ const ProductDetailOne = ({ navigation }) => {
             </Seccion>
           ) : null}
 
-          {direccionTaller || zonaTaller ? (
-            <Seccion titulo="Dónde queda">
+          {direccionTaller || zonaTaller || textoModalidad(dataTaller) ? (
+            <Seccion titulo={dataTaller?.modalidad === 'domicilio' ? 'Dónde atiende' : 'Dónde queda'}>
               <View style={sd.direccion}>
                 <MapPin size={20} color={colors.navy} strokeWidth={2.2} />
                 <View style={{ flex: 1 }}>
                   {direccionTaller ? <AppText variant="body">{direccionTaller}</AppText> : null}
+                  {textoModalidad(dataTaller) ? (
+                    <AppText variant="body" style={{ fontWeight: '700' }}>
+                      {textoModalidad(dataTaller)}
+                      {dataTaller?.modalidad === 'ambos' && DataService
+                        ? ` · Este servicio: ${{local: 'en su local', domicilio: 'a domicilio', ambos: 'en su local o a domicilio'}[modalidadDeServicio(DataService)]}`
+                        : ''}
+                    </AppText>
+                  ) : null}
                   {zonaTaller ? (
                     <AppText variant="caption" color={colors.muted}>
                       {zonaTaller}

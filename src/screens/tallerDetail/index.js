@@ -53,6 +53,7 @@ import ContactBar, { CONTACT_BAR_SPACE } from "../../ui/ContactBar";
 import { llamar, abrirWhatsApp, puedeLlamar, puedeWhatsApp } from "../../utils/contacto";
 import { openState, openHint, tallerPhone, tallerWhatsApp, precioDesde, sentenceCase, firstImage, formatPrice, priceValue } from "../../utils/taller";
 import {areasDeEspecialidades} from '../../utils/areasServicio';
+import {textoModalidad} from '../../utils/perfilNegocio';
 
 const { width } = Dimensions.get("window");
 
@@ -835,11 +836,17 @@ const TallerDetail = () => {
             </Seccion>
           ) : null}
 
-          <Seccion titulo="Dónde queda">
+          <Seccion titulo={taller?.modalidad === 'domicilio' ? 'Dónde atiende' : 'Dónde queda'}>
             <View style={td.fila}>
               <MapPin size={20} color={colors.navy} strokeWidth={2.2} />
               <View style={{ flex: 1 }}>
-                <AppText variant="body">{direccion}</AppText>
+                {/* Solo a domicilio: no publica su dirección (zona y alcance). */}
+                {taller?.modalidad !== 'domicilio' ? <AppText variant="body">{direccion}</AppText> : null}
+                {textoModalidad(taller) ? (
+                  <AppText variant="body" style={{ fontWeight: '700' }}>
+                    {textoModalidad(taller)}
+                  </AppText>
+                ) : null}
                 {zonaTallerTexto ? (
                   <AppText variant="caption" color={colors.muted}>
                     {zonaTallerTexto}
