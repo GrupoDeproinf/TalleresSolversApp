@@ -21,6 +21,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Icons from 'react-native-vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../../../../axiosInstance';
+import {actualizarAlertasVehiculo} from '../../../utils/alertasVehiculo';
 import {countActiveMaintenanceByAlertLevel} from '../../../utils/homeMaintenanceDue';
 import {useValues} from '../../../../App';
 import {commonStyles} from '../../../style/commonStyle.css';
@@ -335,6 +336,12 @@ const pickDriverDocUrlDefault = (ud, urlFieldKey, saveMirrorBase64Key) => {
 
 const VehiclesScreen = () => {
   const navigation = useNavigation();
+  // Al salir de aquí pudo cambiar algo (un documento renovado, el km): se
+  // recalcula el punto de aviso de Perfil.
+  useEffect(
+    () => navigation.addListener('blur', () => actualizarAlertasVehiculo(undefined, {forzar: true})),
+    [navigation],
+  );
   const insets = useSafeAreaInsets();
   const {textColorStyle, viewRTLStyle, bgFullStyle} = useValues();
   const [vehicles, setVehicles] = useState([]);

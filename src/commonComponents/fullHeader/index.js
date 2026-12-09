@@ -1,3 +1,4 @@
+import {limpiarAlertasVehiculo} from '../../utils/alertasVehiculo';
 import { Text, TouchableOpacity, View, StyleSheet, Modal, Alert } from 'react-native';
 import React, {useState, useEffect} from 'react';
 import { BackLeft } from '../../utils/icon';
@@ -36,6 +37,7 @@ const FullHeader = ({ onpressBack, modelPress, value, title, show, text, showArr
 
   const CloseSesion = async () => {
     try {
+      limpiarAlertasVehiculo();
       await AsyncStorage.removeItem('@userInfo');
     } catch (error) {
       console.error('Error removing item:', error);

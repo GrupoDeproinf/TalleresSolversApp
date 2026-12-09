@@ -1,6 +1,7 @@
 // axiosInstance.js
 import axios from 'axios';
 import {tokenDeSesion} from './src/utils/sesionSegura';
+import {limpiarAlertasVehiculo} from './src/utils/alertasVehiculo';
 
 const api = axios.create({
   baseURL: 'https://apisolvers.solversapp.com/api', timeout: 20000, // Cambia esto a la URL base de tu API
@@ -53,6 +54,7 @@ const pedirInicioDeSesion = async () => {
     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
     const {Alert} = require('react-native');
     const {navigationRef} = require('./src/navigation');
+    limpiarAlertasVehiculo();
     await AsyncStorage.removeItem('@userInfo');
     if (navigationRef.isReady()) navigationRef.reset({index: 0, routes: [{name: 'Login'}]});
     Alert.alert('Solvers', 'Por seguridad, vuelve a iniciar sesión.');

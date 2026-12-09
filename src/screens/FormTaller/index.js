@@ -1646,7 +1646,11 @@ const FormTaller = () => {
                   </View>
                 </View>
 
-                {/* Editar negocio */}
+                {/* Editar negocio: solo mientras espera la decisión (o para
+                    salir de la edición). El servidor no deja al certificador
+                    cambiar la ficha de un negocio ya aprobado o rechazado. */}
+                {porDecidir || isEditing ? (
+                  <>
                 <TouchableOpacity
                   style={styles.menuOptionBtn}
                   onPress={onAccionEditarUsuario}
@@ -1664,6 +1668,8 @@ const FormTaller = () => {
                   </View>
                   <Icons name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
+                  </>
+                ) : null}
 
                 {/* Cargar servicio */}
                 <TouchableOpacity
