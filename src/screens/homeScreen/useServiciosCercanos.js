@@ -1,4 +1,4 @@
-// Búsqueda de servicios del inicio del conductor: texto, categoría y filtros
+// Búsqueda de servicios del inicio del conductor: texto, grupo y filtros
 // (cerca, abierto ahora, valoración) con paginación y estados claros.
 //
 // El servidor ya ordena por distancia y pagina. Los filtros "abierto ahora" y
@@ -17,7 +17,7 @@ export const MIN_RATING = 4;
 
 const toList = data => (Array.isArray(data) ? data : data?.data ?? []);
 
-export default function useServiciosCercanos({location, ready}) {
+export default function useServiciosCercanos({location, ready, grupos}) {
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [category, setCategory] = useState(null);
@@ -40,18 +40,20 @@ export default function useServiciosCercanos({location, ready}) {
 
   const fetchPage = useCallback(
     async (pageIndex, pageSize) => {
+      // `category` es el id de un grupo: se buscan todas sus categorías.
+      const grupo = category ? (grupos || []).find(g => g.id === category) : null;
       const res = await api.post('/home/getServiciosPaginados', {
         pageIndex,
         pageSize,
         filter: debouncedQuery,
-        uid_categoria: category || '',
+        ...(grupo ? {uids_categoria: grupo.uids_categoria} : {uid_categoria: ''}),
         id: '',
         latitude: location?.latitude ?? '',
         longitude: location?.longitude ?? '',
       });
       return toList(res?.data);
     },
-    [debouncedQuery, category, location],
+    [debouncedQuery, category, location, grupos],
   );
 
   const reload = useCallback(async () => {

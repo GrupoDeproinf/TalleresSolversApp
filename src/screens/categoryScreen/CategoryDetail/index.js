@@ -34,7 +34,9 @@ const CategoryDetail = ({navigation}) => {
   const allDataRef = useRef([]);
 
   const route = useRoute();
-  const {uid} = route.params;
+  // Desde la 1.4.15 llega un grupo (varias categorías); `uid` (una categoría)
+  // se mantiene por si alguna pantalla antigua abre el detalle así.
+  const {uid, grupo} = route.params || {};
 
   // ── Geolocalización ──────────────────────────────────────────────────────
   // enableHighAccuracy: false → usa red/WiFi en lugar del chip GPS físico.
@@ -109,9 +111,10 @@ const CategoryDetail = ({navigation}) => {
   const getDataByCategories = useCallback(async category => {
     try {
       // 1. Fetch de la API — se muestra inmediatamente sin esperar GPS
-      const response = await api.post('/home/getProductsByCategory', {
-        uid_categoria: category,
-      });
+      const response = await api.post(
+        '/home/getProductsByCategory',
+        grupo ? {uids_categoria: grupo.uids_categoria || []} : {uid_categoria: category},
+      );
 
       if (response.status !== 200) {
         allDataRef.current = [];
@@ -163,7 +166,8 @@ const CategoryDetail = ({navigation}) => {
   useEffect(() => {
     // Ambas llamadas en paralelo — no se bloquean entre sí
     getDataByCategories(uid);
-    getCategoryById(uid);
+    if (grupo) setCategories({nombre: grupo.nombre});
+    else getCategoryById(uid);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Filtrado ─────────────────────────────────────────────────────────────
