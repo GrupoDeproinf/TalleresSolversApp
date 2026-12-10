@@ -4,6 +4,7 @@ import {useEffect as usePushEffect} from 'react';
 import {setupPushDeepLinks} from '../utils/pushDeepLink';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Login from '../screens/auth/login';
+import Bienvenida from '../screens/bienvenida';
 
 
 import SignUp from '../screens/auth/signUp';
@@ -120,6 +121,7 @@ const MyStack = () => {
         initialRouteName='LoaderScreen'
         screenOptions={{headerShown: false, contentStyle: {backgroundColor: '#F5F6FA'}}}>
         <Stack.Screen name="Login" component={Login} />
+        <Stack.Screen name="Bienvenida" component={Bienvenida} options={{gestureEnabled: false}} />
         {/* <Stack.Screen name="Login" component={Login} /> */}
 
 

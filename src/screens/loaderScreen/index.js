@@ -7,6 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../../../axiosInstance';
 import { sanitizeUserInfo } from '../../utils/sanitizeUserInfo';
 import { conModoRecordado } from '../../utils/modoApp';
+import { bienvenidaVista } from '../../utils/bienvenida';
 
 const LoaderScreen = ({ navigation }) => {
 
@@ -73,7 +74,8 @@ const LoaderScreen = ({ navigation }) => {
 
         }
       } else {
-        navigation.replace('Login');
+        // Sin sesión: la primera vez en este teléfono, la bienvenida antes del ingreso.
+        navigation.replace((await bienvenidaVista()) ? 'Login' : 'Bienvenida');
       }
 
     } catch (e) {
