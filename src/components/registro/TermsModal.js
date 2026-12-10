@@ -1,7 +1,12 @@
 // Términos y Condiciones de Solvers (extraído de signUp para reutilizarlo en
 // los registros nuevos de conductor y taller).
 import React from 'react';
-import {Modal, View, Text, TouchableOpacity, ScrollView, StyleSheet, Platform} from 'react-native';
+import {Modal, View, Text, TouchableOpacity, ScrollView, StyleSheet, Platform, Linking} from 'react-native';
+
+// U31: los dos documentos completos, publicados en la web de Solvers.
+export const URL_TERMINOS = 'https://solversapp.com/terminos.html';
+export const URL_PRIVACIDAD = 'https://solversapp.com/privacidad.html';
+const abrir = url => Linking.openURL(url).catch(() => {});
 import {Icono} from '../../ui/Icono';
 
 const TermsModal = ({visible, onClose, onAccept, acceptLabel}) => (
@@ -16,7 +21,7 @@ const TermsModal = ({visible, onClose, onAccept, acceptLabel}) => (
         {/* Header */}
         <View style={termsStyles.header}>
           <View style={termsStyles.headerAccent} />
-          <Text style={termsStyles.headerTitle}>Términos y Condiciones</Text>
+          <Text style={termsStyles.headerTitle}>Términos y privacidad</Text>
           <TouchableOpacity
             style={termsStyles.closeBtn}
             onPress={onClose}
@@ -31,6 +36,22 @@ const TermsModal = ({visible, onClose, onAccept, acceptLabel}) => (
           contentContainerStyle={termsStyles.scrollContent}
           showsVerticalScrollIndicator={true}
         >
+          {/* U31: antes esta ventana se llamaba «Términos» pero solo mostraba la
+              política de privacidad, sin enlace a ninguno de los dos documentos. */}
+          <View style={termsStyles.docs}>
+            <Text style={termsStyles.docsText}>
+              Al continuar aceptas los Términos y condiciones y la Política de privacidad de Solvers.
+            </Text>
+            <TouchableOpacity onPress={() => abrir(URL_TERMINOS)} accessibilityRole="link" style={termsStyles.docLink}>
+              <Icono nombre="documento" size={18} color="#1D1E56" />
+              <Text style={termsStyles.docLinkText}>Leer los Términos y condiciones</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => abrir(URL_PRIVACIDAD)} accessibilityRole="link" style={termsStyles.docLink}>
+              <Icono nombre="verificado" size={18} color="#1D1E56" />
+              <Text style={termsStyles.docLinkText}>Leer la Política de privacidad</Text>
+            </TouchableOpacity>
+          </View>
+          <Text style={termsStyles.sectionTitle}>Resumen de la Política de privacidad</Text>
           <Text style={termsStyles.updated}>Última actualización: 29 de enero de 2025</Text>
           <Text style={termsStyles.body}>
             En SOLVERS, valoramos tu privacidad y estamos comprometidos a proteger tus datos personales. Esta política de privacidad describe cómo recopilamos, usamos, compartimos y protegemos la información que obtenemos de ti al utilizar nuestra aplicación.
@@ -100,6 +121,16 @@ const TermsModal = ({visible, onClose, onAccept, acceptLabel}) => (
 );
 
 const termsStyles = StyleSheet.create({
+  docs: {
+    backgroundColor: '#F5F6FA',
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 16,
+    gap: 8,
+  },
+  docsText: {fontSize: 14, lineHeight: 20, color: '#1D1E56'},
+  docLink: {flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44},
+  docLinkText: {fontSize: 15, fontWeight: '700', color: '#1D1E56', textDecorationLine: 'underline'},
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(13,14,45,0.65)',

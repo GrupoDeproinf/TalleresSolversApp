@@ -59,6 +59,7 @@ import { Buffer } from 'buffer';
 import { Dropdown } from 'react-native-element-dropdown';
 import {MODALIDADES, modalidadDe, modalidadDeServicio} from '../../utils/perfilNegocio';
 import {Icono} from '../../ui/Icono';
+import {camposFaltantes, textoFaltantes, mensajeAlGuardar, nuevoIntentoServicio} from '../../utils/formServicio';
 
 const FormTaller = () => {
   const [isSelected, setSelection] = useState(false);
@@ -535,6 +536,11 @@ const FormTaller = () => {
 
   const getImageName = (url) => url.split('/').pop();
 
+  // U30: un intento por servicio nuevo, creado al abrir el formulario y
+  // reutilizado al volver a guardar: el servidor no lo crea dos veces.
+  const intentoServicioRef = useRef(null);
+  if (intentoServicioRef.current == null) intentoServicioRef.current = nuevoIntentoServicio();
+
   const onConfirm = async () => {
     setIsButtonDisabled(true); // Disable the button
     try {
@@ -598,12 +604,16 @@ const FormTaller = () => {
           // Si el negocio hace ambos, se manda la elegida; si no, la decide
           // el servidor según el negocio.
           ...(modalidadNegocio === 'ambos' && modalidadServicio ? {modalidad: modalidadServicio} : {}),
+          // Solo al crear (sin id): ver intentoServicioRef.
+          ...(uidService == undefined || uidService == '' ? {id_intento: intentoServicioRef.current} : {}),
         };
 
         try {
+          // Las fotos van en base64: más tiempo que el general de 20 s.
           const response = await api.post(
             '/usuarios/saveOrUpdateService',
             dataFinal,
+            {timeout: 60000},
           );
           const result = response.data;
 
@@ -623,32 +633,39 @@ const FormTaller = () => {
               navigation.goBack();
             }
           } else {
-            showToast('Ha ocurrido un error');
+            // U30: respuesta inesperada. No se sale del formulario ni se
+            // pierden los datos; se dice qué hacer.
             setIsButtonDisabled(false);
             setModalVisible(false);
-            if (fromRegistro) {
-              navigation.reset({ index: 0, routes: [{ name: 'DrawerScreen' }] });
-            } else {
-              navigation.goBack();
-            }
+            Alert.alert(
+              'No pudimos confirmar el guardado',
+              'Tus datos siguen en pantalla. Toca Guardar otra vez: si ya se había guardado, no se repite.',
+            );
           }
         } catch (error) {
-          if (error.response) {
-            setIsButtonDisabled(false);
-            console.error(
-              'Error en la solicitud:',
-              error.response.data.message || error.response.statusText,
-            );
-          } else {
-            console.error('Error en la solicitud:', error.message);
-          }
-          showToast('Ha ocurrido un error');
+          console.error('Error al guardar el servicio:', error.response?.status || error.message);
+          // U30: antes se volvía atrás y se perdía todo lo escrito.
           setModalVisible(false);
           setIsButtonDisabled(false);
-          navigation.goBack();
+          const aviso = mensajeAlGuardar(error);
+          Alert.alert(aviso.titulo, aviso.texto);
         }
       } else {
-        showToast('Ingrese la información requerida');
+        setModalVisible(false);
+        Alert.alert(
+          'Faltan datos',
+          textoFaltantes(
+            camposFaltantes({
+              nombre: Nombre,
+              categoria: caracteristicaSelected,
+              subcategoria: SubcaracteristicaSelected,
+              porConsultar,
+              precio,
+              descripcion: Description,
+              garantia: Garantia,
+            }),
+          ) || 'Ingrese la información requerida.',
+        );
         setIsButtonDisabled(false);
       }
     } finally {
