@@ -15,6 +15,7 @@ import {
   Keyboard,
   TouchableWithoutFeedback,
   Pressable,
+  RefreshControl,
 } from 'react-native';
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -492,49 +493,68 @@ const HomeScreen = () => {
   const [solicitudActiva, setSolicitudActiva] = useState(null);
   const [solicitudRevisada, setSolicitudRevisada] = useState(false);
 
+  // Solicitud del conductor que sigue esperando propuestas (tarjeta del inicio).
+  // `sigue()` dice si la pantalla aún quiere el resultado.
+  const solicitudPedida = useRef(0);
+  const cargarSolicitudActiva = useCallback(async (pantallaSigue = () => true) => {
+    // Solo la carga más reciente escribe: una anterior que llegue tarde se ignora.
+    const n = ++solicitudPedida.current;
+    const sigue = () => pantallaSigue() && n === solicitudPedida.current;
+    try {
+      const j = await AsyncStorage.getItem('@userInfo');
+      const u = j ? JSON.parse(j) : null;
+      if (!sigue() || !u) return;
+      setFirstName(String(u?.nombre || '').trim().split(/\s+/)[0] || '');
+      if (!u?.uid || u?.typeUser !== 'Cliente') {
+        // Taller (o sin sesión): no hay solicitud de conductor que mostrar.
+        setSolicitudActiva(null);
+        setSolicitudRevisada(true);
+        return;
+      }
+      const r = await api.post('usuarios/getSolicitudesByUsuario', {
+        uid_usuario: u.uid,
+        solo_ultima: true,
+        status: 'En espera por aprobación',
+      });
+      const raw = r?.data;
+      const item =
+        raw && typeof raw === 'object' && !Array.isArray(raw) && raw.id
+          ? raw
+          : Array.isArray(raw) && raw.length > 0
+          ? raw[0]
+          : null;
+      if (sigue()) {
+        setSolicitudActiva(item);
+        setSolicitudRevisada(true);
+      }
+    } catch (_) {
+      if (sigue()) {
+        setSolicitudActiva(null);
+        setSolicitudRevisada(true);
+      }
+    }
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      (async () => {
-        try {
-          const j = await AsyncStorage.getItem('@userInfo');
-          const u = j ? JSON.parse(j) : null;
-          if (!active || !u) return;
-          setFirstName(String(u?.nombre || '').trim().split(/\s+/)[0] || '');
-          if (!u?.uid || u?.typeUser !== 'Cliente') {
-            // Taller (o sin sesión): no hay solicitud de conductor que mostrar.
-            setSolicitudActiva(null);
-            setSolicitudRevisada(true);
-            return;
-          }
-          const r = await api.post('usuarios/getSolicitudesByUsuario', {
-            uid_usuario: u.uid,
-            solo_ultima: true,
-            status: 'En espera por aprobación',
-          });
-          const raw = r?.data;
-          const item =
-            raw && typeof raw === 'object' && !Array.isArray(raw) && raw.id
-              ? raw
-              : Array.isArray(raw) && raw.length > 0
-              ? raw[0]
-              : null;
-          if (active) {
-            setSolicitudActiva(item);
-            setSolicitudRevisada(true);
-          }
-        } catch (_) {
-          if (active) {
-            setSolicitudActiva(null);
-            setSolicitudRevisada(true);
-          }
-        }
-      })();
+      cargarSolicitudActiva(() => active);
       return () => {
         active = false;
       };
-    }, []),
+    }, [cargarSolicitudActiva]),
   );
+
+  // Deslizar hacia abajo: recarga la lista y la solicitud activa.
+  const [refrescando, setRefrescando] = useState(false);
+  const alRefrescar = useCallback(async () => {
+    setRefrescando(true);
+    try {
+      await Promise.all([reload({suave: true}), cargarSolicitudActiva()]);
+    } finally {
+      setRefrescando(false);
+    }
+  }, [reload, cargarSolicitudActiva]);
 
   const handleScrollViewScroll = useCallback(
     ({nativeEvent}) => {
@@ -771,6 +791,9 @@ const HomeScreen = () => {
         showsVerticalScrollIndicator={false}
         onScroll={handleScrollViewScroll}
         scrollEventThrottle={200}
+        refreshControl={
+          <RefreshControl refreshing={refrescando} onRefresh={alRefrescar} colors={[colors.navy]} tintColor={colors.navy} />
+        }
         keyboardShouldPersistTaps="handled">
         {solicitudActiva ? (
           <Card

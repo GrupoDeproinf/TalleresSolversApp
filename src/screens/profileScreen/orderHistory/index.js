@@ -1,5 +1,5 @@
-import {FlatList, Image, Text, View, TouchableOpacity} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import {FlatList, Image, Text, View, TouchableOpacity, RefreshControl} from 'react-native';
+import React, {useCallback, useEffect, useState} from 'react';
 import {ArrowLeft, ChevronRight} from 'lucide-react-native';
 import {commonStyles} from '../../../style/commonStyle.css';
 import {external} from '../../../style/external.css';
@@ -187,6 +187,18 @@ const OrderHistory = () => {
 
   useEffect(() => {
     getDataServices();
+  }, []);
+
+  // Deslizar hacia abajo para recargar la lista.
+  const [refrescando, setRefrescando] = useState(false);
+  const alRefrescar = useCallback(async () => {
+    setRefrescando(true);
+    try {
+      await getDataServices();
+    } finally {
+      setRefrescando(false);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const openDetail = item => {
@@ -430,6 +442,9 @@ const OrderHistory = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.listContent}
           ListEmptyComponent={ListEmpty}
+          refreshControl={
+            <RefreshControl refreshing={refrescando} onRefresh={alRefrescar} colors={[appColors.primary]} tintColor={appColors.primary} />
+          }
         />
       </View>
     </View>

@@ -137,7 +137,7 @@ const SeleccionCuenta = ({onCliente, onNegocio, onIniciarSesion}) => {
           etiqueta="SOLUCIONES PARA TI"
           titulo="Busco servicios para mi carro"
           descripcion="Encuentra talleres de confianza cerca de ti y lleva el control del cuidado de tu vehículo."
-          ventajas={['Pide servicios', 'Agenda citas', 'Mantenimientos']}
+          ventajas={['Pide servicios', 'Recibe propuestas', 'Mantenimientos']}
           onPress={onCliente}
         />
         <Opcion
