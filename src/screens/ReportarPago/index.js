@@ -17,6 +17,8 @@ import {
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { sanitizeUserInfo } from '../../utils/sanitizeUserInfo';
+import { limpiarMonto, montoValido, montoParaEnviar, montoParaMostrar } from '../../utils/montoPago';
+import { intentoPendientePara, leerPagoPendiente, guardarPagoPendiente, olvidarPagoPendiente } from '../../utils/pagoPendiente';
 import { successfullyReset } from '../../constant';
 import { external } from '../../style/external.css';
 import appColors from '../../themes/appColors';
@@ -82,7 +84,12 @@ const ReportarPago = ({ navigation }) => {
 
   const [telefono, settelefono] = useState(0);
 
-  const [monto, setmonto] = useState(0);
+  const [monto, setmonto] = useState('');
+  // U6: identificador de este reporte. Se crea al abrir el formulario y se
+  // reutiliza si se vuelve a enviar (p. ej. tras quedarse sin respuesta): el
+  // servidor nunca guarda dos veces el mismo intento. Se borra al cerrar.
+  const intentoRef = useRef(null);
+  const nuevoIntento = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
   const [dataPlan, setdataPlan] = useState();
 
@@ -151,10 +158,11 @@ const ReportarPago = ({ navigation }) => {
     setSelectedBancoDestino('');
 
     setDate(new Date());
-    setmonto(0);
+    setmonto('');
 
     clearImage();
 
+    intentoRef.current = null;
     setAddItem(false);
   };
 
@@ -220,17 +228,13 @@ const ReportarPago = ({ navigation }) => {
         if (response.status === 200) {
           const result = response.data;
 
-          console.log('Metodos de pago:', result);
-          console.log(typeof result); // Muestra el tipo de dato de `result`
 
 
           setdataMetodos(result);
         } else {
-          console.log("No hay data")
           setdataMetodos([]);
         }
       } catch (error) {
-        console.log("No hay data otra vez")
         setdataMetodos([]);
         if (error.response) {
           console.error(
@@ -242,7 +246,6 @@ const ReportarPago = ({ navigation }) => {
         }
       }
     } catch (e) {
-      console.log("No hay data final")
       setdataMetodos([]);
     }
   };
@@ -251,8 +254,7 @@ const ReportarPago = ({ navigation }) => {
     if (metodoSelected == 'Zelle') {
       if (
         emailZelle == '' ||
-        monto == '' ||
-        monto == 0 ||
+        !montoValido(monto) ||
         date == '' ||
         date == undefined
       ) {
@@ -274,10 +276,9 @@ const ReportarPago = ({ navigation }) => {
           vigencia: dataPlan.vigencia,
           cant_services: dataPlan.cantidad_servicios,
           date: date,
-          montoPago: monto.replace('$', ''),
+          montoPago: montoParaEnviar(monto),
           base64: base64 == null || base64 == '' ? '' : base64,
         };
-        console.log('dataFinal', dataFinal);
 
         SendInfo(dataFinal);
       }
@@ -286,8 +287,7 @@ const ReportarPago = ({ navigation }) => {
         nro_referencia == '' ||
         SelectedBanco == '' ||
         SelectedBancoDestino == '' ||
-        monto == '' ||
-        monto == 0 ||
+        !montoValido(monto) ||
         date == '' ||
         date == undefined
       ) {
@@ -311,7 +311,7 @@ const ReportarPago = ({ navigation }) => {
           SelectedBanco: SelectedBanco,
           SelectedBancoDestino: SelectedBancoDestino,
           date: date,
-          montoPago: monto.replace('$', ''),
+          montoPago: montoParaEnviar(monto),
           base64: base64 == null || base64 == '' ? '' : base64,
         };
         SendInfo(dataFinal);
@@ -322,8 +322,7 @@ const ReportarPago = ({ navigation }) => {
         telefono == '' ||
         SelectedBanco == '' ||
         SelectedBancoDestino == '' ||
-        monto == '' ||
-        monto == 0 ||
+        !montoValido(monto) ||
         date == '' ||
         date == undefined
       ) {
@@ -348,7 +347,7 @@ const ReportarPago = ({ navigation }) => {
           SelectedBanco: SelectedBanco,
           SelectedBancoDestino: SelectedBancoDestino,
           date: date,
-          montoPago: monto.replace('$', ''),
+          montoPago: montoParaEnviar(monto),
           base64: base64 == null || base64 == '' ? '' : base64,
         };
 
@@ -359,8 +358,7 @@ const ReportarPago = ({ navigation }) => {
         telefono == '' ||
         date == '' ||
         date == undefined ||
-        monto == '' ||
-        monto == 0
+        !montoValido(monto)
       ) {
         showToast(
           'No puede dejar campos vacíos y el monto no puede ser igual a 0',
@@ -380,7 +378,7 @@ const ReportarPago = ({ navigation }) => {
           vigencia: dataPlan.vigencia,
           cant_services: dataPlan.cantidad_servicios,
           date: date,
-          montoPago: monto.replace('$', '')
+          montoPago: montoParaEnviar(monto)
         };
 
         SendInfo(dataFinal);
@@ -388,39 +386,59 @@ const ReportarPago = ({ navigation }) => {
     }
   };
 
+  // U6: un envío a la vez; si no hay respuesta no se sabe si llegó, así que se
+  // dice y se deja el formulario con los datos para volver a enviarlo. El
+  // servidor no duplica un reporte con la misma referencia ni uno igual
+  // enviado hace menos de dos minutos.
+  const enviandoRef = useRef(false);
+  const [enviando, setEnviando] = useState(false);
   const SendInfo = async infoUserCreated => {
+    if (enviandoRef.current) return;
+    enviandoRef.current = true;
+    setEnviando(true);
     try {
-      // Hacer la solicitud POST utilizando Axios
-      const response = await api.post(
+      // El comprobante puede pesar: más tiempo que el general de 20 s.
+      if (!intentoRef.current) intentoRef.current = nuevoIntento();
+      // Se anota ANTES de enviar: si la app se cierra con el envío en curso,
+      // al volver se reutiliza este intento y el servidor no lo duplica.
+      await guardarPagoPendiente(intentoRef.current, infoUserCreated?.nombre, infoUserCreated?.paymentMethod);
+      await api.post(
         '/usuarios/ReportarPagoData',
-        infoUserCreated,
+        { ...infoUserCreated, id_intento: intentoRef.current },
+        { timeout: 60000 },
       );
-
-      // Verificar la respuesta del servidor
-
-      const result = response.data; // Los datos vienen directamente de response.data
-
+      olvidarPagoPendiente();
       closeSecondModel();
       setModalVisible(true);
-      // navigation.navigate('DrawerScreen');
     } catch (error) {
-      if (error.response) {
-        // La solicitud se hizo y el servidor respondió con un código de estado
-        console.error(
-          'Error al reportar el pago:',
-          error.response.data.message,
+      if (error.response?.status === 409) {
+        // El mismo reporte ya estaba registrado con los datos del primer envío.
+        olvidarPagoPendiente();
+        closeSecondModel();
+        Alert.alert(
+          'Tu reporte ya estaba registrado',
+          error.response.data?.message ||
+            'Este reporte ya se había registrado con los datos que enviaste primero. Si necesitas corregir algo, escríbenos.',
         );
+      } else if (error.response) {
+        console.error('Error al reportar el pago:', error.response.status);
         // Mensaje claro con respaldo en español si el servidor no envía uno. (APP-10)
-        showToast(
-          error.response.data.message ||
+        // El formulario queda abierto con los datos para corregir y reintentar;
+        // por eso un Alert (un aviso breve quedaría detrás del formulario).
+        Alert.alert(
+          'No se pudo reportar el pago',
+          error.response.data?.message ||
             'No se pudo registrar el reporte de pago. Intente nuevamente.',
         );
-        closeSecondModel();
       } else {
-        // La solicitud fue hecha pero no se recibió respuesta
-        console.error('Error en la solicitud:', error);
-        closeSecondModel();
+        Alert.alert(
+          'No pudimos confirmar tu reporte',
+          'La conexión se cortó y no sabemos si tu pago llegó. Toca «Reportar pago» otra vez sin cambiar los datos: si ya había llegado, no se registra dos veces.',
+        );
       }
+    } finally {
+      enviandoRef.current = false;
+      setEnviando(false);
     }
   };
 
@@ -881,6 +899,20 @@ const ReportarPago = ({ navigation }) => {
             } else {
               setAddItem(true);
               clearImage();
+              intentoRef.current = nuevoIntento();
+              // Si un reporte de este plan y método quedó sin respuesta, se
+              // reutiliza su intento: el servidor no lo guarda dos veces.
+              const metodo = metodoSelected;
+              leerPagoPendiente().then(p => {
+                const previo = intentoPendientePara(p, dataPlan?.nombre, metodo);
+                if (previo) intentoRef.current = previo;
+              });
+              // U9: el monto viene escrito con el total (en $ o en Bs según el método).
+              setmonto(
+                metodoSelected === 'Transferencia' || metodoSelected === 'Pago Móvil'
+                  ? montoParaMostrar(tasaPago?.montos?.monto_bs)
+                  : montoParaMostrar(totalConIva),
+              );
             }
           }}
           style={styles.pieBoton}
@@ -1018,18 +1050,10 @@ const ReportarPago = ({ navigation }) => {
                       onChangeText={text => setEmailZelle(text)}
                     />
                     <TextInputs
-                      title={'Monto'}
+                      title={'Monto en $'}
                       value={monto}
-                      onChangeText={text => {
-                        const numericText = text.replace(/[^0-9]/g, ''); // Eliminar caracteres no numéricos
-                        console.log('numericText', numericText);
-                        if (numericText == "") {
-                          setmonto('');
-                        } else {
-                          setmonto(`${numericText}`); // Agregar el símbolo $ al inicio
-                        }
-                      }}
-                      keyboardType="numeric"
+                      onChangeText={text => setmonto(limpiarMonto(text))}
+                      keyboardType="decimal-pad"
                       placeHolder={'Ingrese el monto'}
                     />
 
@@ -1254,18 +1278,10 @@ const ReportarPago = ({ navigation }) => {
                       <View style={[styles.efectivoInputsRow, { marginTop: 0 }]}>
                         <View style={styles.efectivoInputCol}>
                           <TextInputs
-                            title={'Monto'}
+                            title={'Monto en Bs'}
                             value={monto}
-                            onChangeText={text => {
-                              const numericText = text.replace(/[^0-9]/g, ''); // Eliminar caracteres no numéricos
-                              console.log('numericText', numericText);
-                              if (numericText == '') {
-                                setmonto('');
-                              } else {
-                                setmonto(`${numericText}`); // Agregar el símbolo $ al inicio
-                              }
-                            }}
-                            keyboardType="numeric"
+                            onChangeText={text => setmonto(limpiarMonto(text))}
+                            keyboardType="decimal-pad"
                             placeHolder={'Ingrese el monto'}
                           />
                         </View>
@@ -1531,18 +1547,10 @@ const ReportarPago = ({ navigation }) => {
                     <View style={[styles.efectivoInputsRow, { marginTop: 5 }]}>
                       <View style={styles.efectivoInputCol}>
                         <TextInputs
-                          title={'Monto'}
+                          title={'Monto en Bs'}
                           value={monto}
-                          onChangeText={text => {
-                            const numericText = text.replace(/[^0-9]/g, ''); // Eliminar caracteres no numéricos
-                            console.log('numericText', numericText);
-                            if (numericText == '') {
-                              setmonto('');
-                            } else {
-                              setmonto(`${numericText}`); // Agregar el símbolo $ al inicio
-                            }
-                          }}
-                          keyboardType="numeric"
+                          onChangeText={text => setmonto(limpiarMonto(text))}
+                          keyboardType="decimal-pad"
                           placeHolder={'Ingrese el monto'}
                         />
                       </View>
@@ -1635,18 +1643,10 @@ const ReportarPago = ({ navigation }) => {
                     <View style={styles.efectivoInputsRow}>
                       <View style={styles.efectivoInputCol}>
                         <TextInputs
-                          title={'Monto'}
+                          title={'Monto en $'}
                           value={monto}
-                          onChangeText={text => {
-                            const numericText = text.replace(/[^0-9]/g, ''); // Eliminar caracteres no numéricos
-                            console.log('numericText', numericText);
-                            if (numericText == '') {
-                              setmonto('');
-                            } else {
-                              setmonto(`${numericText}`); // Agregar el símbolo $ al inicio
-                            }
-                          }}
-                          keyboardType="numeric"
+                          onChangeText={text => setmonto(limpiarMonto(text))}
+                          keyboardType="decimal-pad"
                           placeHolder={'Ingrese el monto'}
                         />
                       </View>
@@ -1731,7 +1731,10 @@ const ReportarPago = ({ navigation }) => {
 
                   <TouchableOpacity
                     activeOpacity={0.9}
-                    style={[styles.modalActionBtn, styles.modalActionBtnReport]}
+                    style={[styles.modalActionBtn, styles.modalActionBtnReport, enviando && {opacity: 0.6}]}
+                    disabled={enviando}
+                    accessibilityRole="button"
+                    accessibilityState={{disabled: enviando, busy: enviando}}
                     onPress={() => ReportarPagoData()}>
                     <Icono de="fa"
                       name="send"
@@ -1739,7 +1742,7 @@ const ReportarPago = ({ navigation }) => {
                       color="#1F2344"
                       style={styles.modalActionBtnIconSpacing}
                     />
-                    <Text style={styles.modalActionBtnText}>Reportar Pago</Text>
+                    <Text style={styles.modalActionBtnText}>{enviando ? 'Enviando…' : 'Reportar Pago'}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
