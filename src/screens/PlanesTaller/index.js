@@ -17,6 +17,8 @@ import styles, { DARK_BLUE, YELLOW } from './style.css';
 import moment from 'moment';
 import epStyles from '../profileScreen/editProfile/style.css';
 import {Icono} from '../../ui/Icono';
+import {Button} from '../../ui';
+import {mensajeDeError} from '../../components/registro/validators';
 
 /** Precios casi cero (p. ej. 1e-16) se muestran como 0. */
 export const formatSubscriptionPriceDisplay = monto => {
@@ -89,11 +91,14 @@ const PlanesContainer = () => {
   const { bgFullStyle } = useValues();
   const [subscriptionActual, setSubscriptionActual] = useState(null);
   const [loadingPlans, setLoadingPlans] = useState(true);
+  // U7: un fallo de red no es «no tienes plan». Se dice y se ofrece reintentar.
+  const [errorCarga, setErrorCarga] = useState('');
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
 
   const getData = useCallback(async () => {
     setLoadingPlans(true);
+    setErrorCarga('');
     try {
       const jsonValue = await AsyncStorage.getItem('@userInfo');
       const user = jsonValue != null ? JSON.parse(jsonValue) : null;
@@ -116,9 +121,11 @@ const PlanesContainer = () => {
           setSubscriptionActual(sub);
         } else {
           setSubscriptionActual(null);
+          setErrorCarga('No pudimos cargar tu plan. Intenta de nuevo.');
         }
       } catch (error) {
         setSubscriptionActual(null);
+        setErrorCarga(mensajeDeError(error, 'No pudimos cargar tu plan. Intenta de nuevo.'));
         console.error(
           'Error en getUserByUid (planes):',
           error.response?.data || error.message,
@@ -427,6 +434,15 @@ const PlanesContainer = () => {
           <View style={styles.plansLoadingWrap}>
             <ActivityIndicator size="large" color={DARK_BLUE} />
             <Text style={styles.plansLoadingText}>Cargando tu plan…</Text>
+          </View>
+        ) : errorCarga ? (
+          <View style={styles.emptyWrap} accessibilityLiveRegion="polite">
+            <View style={styles.emptyIconCircle}>
+              <Icono nombre="alerta" size={36} color={DARK_BLUE} />
+            </View>
+            <Text style={styles.emptyTitle}>No pudimos cargar tu plan</Text>
+            <Text style={styles.emptySubtitle}>{errorCarga}</Text>
+            <Button title="Reintentar" onPress={getData} variant="secondary" size="m" style={{marginTop: 16}} />
           </View>
         ) : subscriptionActual ? (
           renderSubscriptionCard()
