@@ -17,8 +17,28 @@ export const DOCUMENTOS_REQUERIDOS = [
 
 const tieneValor = v => typeof v === 'string' ? v.trim() !== '' : !!v;
 
+/**
+ * Documentos que se le piden a ESTE negocio, como en el servidor
+ * (perfilNegocio.faltantesParaRevision): persona natural → selfie con la
+ * cédula; solo a domicilio → foto del equipo en lugar de las del local.
+ */
+export const documentosRequeridos = user => {
+  const natural = user?.tipo_persona === 'natural';
+  const soloDomicilio = user?.modalidad === 'domicilio';
+  return [
+    {key: 'rifIdFiscal', label: 'RIF'},
+    ...(natural ? [{key: 'selfieCedula', label: 'Selfie con tu cédula'}] : []),
+    ...(soloDomicilio
+      ? [{key: 'fotoEquipo', label: 'Foto de tu equipo de trabajo'}]
+      : [
+          {key: 'fotoFrenteTaller', label: 'Foto del frente del taller'},
+          {key: 'fotoInternaTaller', label: 'Foto del interior del taller'},
+        ]),
+  ];
+};
+
 export const documentosFaltantes = user =>
-  DOCUMENTOS_REQUERIDOS.filter(d => !tieneValor(user?.[d.key])).map(d => d.label);
+  documentosRequeridos(user).filter(d => !tieneValor(user?.[d.key])).map(d => d.label);
 
 const toDate = v => {
   if (!v) return null;
