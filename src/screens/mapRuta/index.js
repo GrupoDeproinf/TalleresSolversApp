@@ -12,7 +12,7 @@ import {
 import MapView, { PROVIDER_GOOGLE, Marker, Polyline } from 'react-native-maps';
 import Geolocation from '@react-native-community/geolocation';
 import { commonStyles } from '../../style/commonStyle.css';
-import Icons from 'react-native-vector-icons/FontAwesome'; // Asegúrate de importar el ícono que estás usando
+import {Icono} from '../../ui/Icono';
 import MapViewDirections from 'react-native-maps-directions';
 
 import { WebView } from 'react-native-webview'
@@ -240,7 +240,7 @@ const MapRutaComponent = ({ initialRegion, edit, returnFunction, useThisCoo }) =
                 console.log('Aquiiii');
                 returnFunction(location);
               }}>
-              <Icons name="map-marker" size={15} color="#2D3261" />
+              <Icono de="fa" name="map-marker" size={15} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,

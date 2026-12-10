@@ -1,7 +1,6 @@
 import { Text, TouchableOpacity, View, Alert } from 'react-native';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icons from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../../../../axiosInstance';
 import { useValues } from '../../../../App';
@@ -11,6 +10,7 @@ import {splitDocumentId} from '../../../utils/documentId';
 import {mezclarConModo} from '../../../utils/modoApp';
 import DatosNegocio from '../../../components/registro/DatosNegocio';
 import {erroresDatosNegocio, datosNegocioParaEnviar} from '../../../utils/perfilNegocio';
+import {Icono} from '../../../ui/Icono';
 
 const DARK_BLUE = '#1F2344';
 const YELLOW = '#FFD60A';
@@ -523,7 +523,7 @@ const TallerEditProfileScreen = ({ navigation }) => {
             style={epStyles.signUpLikeHeaderBackBtn}
             accessibilityRole="button"
             accessibilityLabel="Volver">
-            <Icons name="angle-left" size={22} color={YELLOW} />
+            <Icono de="fa" name="angle-left" size={22} color={YELLOW} />
           </TouchableOpacity>
           <View
             style={epStyles.signUpLikeHeaderTitleSlot}

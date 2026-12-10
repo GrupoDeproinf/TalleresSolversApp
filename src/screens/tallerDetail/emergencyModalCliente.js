@@ -13,8 +13,8 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import api from '../../../axiosInstance';
+import {Icono} from '../../ui/Icono';
 
 const EmergencyModalContent = ({ onClose, onSolicitarServicio, checkingActiveSolicitud = false }) => (
   <View
@@ -46,7 +46,7 @@ const EmergencyModalContent = ({ onClose, onSolicitarServicio, checkingActiveSol
           alignItems: 'center',
           marginBottom: 14,
         }}>
-        <MaterialCommunityIcons name="car-emergency" size={40} color="#E6A800" />
+        <Icono de="mci" name="car-emergency" size={40} color="#E6A800" />
       </View>
       <Text
         style={{
@@ -93,7 +93,7 @@ const EmergencyModalContent = ({ onClose, onSolicitarServicio, checkingActiveSol
             alignItems: 'center',
             marginRight: 12,
           }}>
-          <MaterialCommunityIcons name="wrench-outline" size={22} color="#2D3261" />
+          <Icono de="mci" name="wrench-outline" size={22} color="#2D3261" />
         </View>
         <View style={{ flex: 1 }}>
           <Text
@@ -164,7 +164,7 @@ const ActiveSolicitudBlockedModalContent = ({ onGoToMisSolicitudes, onClose }) =
           alignItems: 'center',
           marginBottom: 12,
         }}>
-        <MaterialCommunityIcons name="alert-circle-check-outline" size={38} color="#E6A800" />
+        <Icono de="mci" name="alert-circle-check-outline" size={38} color="#E6A800" />
       </View>
       <Text
         style={{
@@ -307,7 +307,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
             alignItems: 'center',
             marginBottom: 12,
           }}>
-          <MaterialCommunityIcons name="car-side" size={32} color="#2D3261" />
+          <Icono de="mci" name="car-side" size={32} color="#2D3261" />
         </View>
         <Text
           style={{
@@ -387,7 +387,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
               elevation: 5,
             }}
             activeOpacity={0.85}>
-            <MaterialCommunityIcons
+            <Icono de="mci"
               name="car-side"
               size={18}
               color="#FFD60A"
@@ -427,7 +427,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
                     alignItems: 'center',
                     marginRight: 12,
                   }}>
-                  <MaterialCommunityIcons
+                  <Icono de="mci"
                     name="car-hatchback"
                     size={24}
                     color={isSelected ? '#2D3261' : '#6B7280'}
@@ -448,7 +448,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
                   </Text>
                 </View>
                 {isSelected && (
-                  <MaterialCommunityIcons name="check-circle" size={24} color="#2D3261" />
+                  <Icono de="mci" name="check-circle" size={24} color="#2D3261" />
                 )}
               </TouchableOpacity>
             );

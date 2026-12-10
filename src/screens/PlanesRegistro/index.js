@@ -15,12 +15,11 @@ import {
 import { windowHeight, windowWidth, fontSizes } from '../../themes/appConstant';
 import appColors from '../../themes/appColors';
 import appFonts from '../../themes/appFonts';
-import Icons from 'react-native-vector-icons/FontAwesome';
-import IconsFA5 from 'react-native-vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../../../axiosInstance';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import epStyles from '../profileScreen/editProfile/style.css';
+import {Icono} from '../../ui/Icono';
 
 const DARK_BLUE = '#1F2344';
 const YELLOW = '#FFD60A';
@@ -194,7 +193,7 @@ const PlanesRegistro = () => {
                   style={epStyles.signUpLikeHeaderBackBtn}
                   accessibilityRole="button"
                   accessibilityLabel="Volver">
-                  <IconsFA5 name="chevron-left" size={20} color={YELLOW} />
+                  <Icono de="fa5" name="chevron-left" size={20} color={YELLOW} />
                 </TouchableOpacity>
                 <View
                   style={epStyles.signUpLikeHeaderTitleSlot}
@@ -285,11 +284,11 @@ const PlanesRegistro = () => {
                   </View>
                   <View style={styles.planCardBody}>
                     <View style={styles.planCardFeature}>
-                      <Icons name="check-circle" size={18} color={DARK_BLUE} />
+                      <Icono de="fa" name="check-circle" size={18} color={DARK_BLUE} />
                       <Text style={styles.planCardFeatureText}>Hasta {plan?.cantidad_servicios} servicios publicados</Text>
                     </View>
                     <View style={styles.planCardFeature}>
-                      <Icons name="check-circle" size={18} color={DARK_BLUE} />
+                      <Icono de="fa" name="check-circle" size={18} color={DARK_BLUE} />
                       <Text style={styles.planCardFeatureText}>Estadísticas de tu negocio</Text>
                     </View>
                     <TouchableOpacity

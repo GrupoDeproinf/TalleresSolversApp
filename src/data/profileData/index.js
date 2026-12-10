@@ -11,9 +11,8 @@ import {
   CheckOutIcon,
   MinusIcon,
 } from '../../utils/icon';
+import {Icono} from '../../ui/Icono';
 
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons2 from 'react-native-vector-icons/AntDesign';
 
 export const profileData = [
   {
@@ -31,7 +30,7 @@ export const profileData = [
   {
     id: 10,
     title: 'Mis Vehiculos',
-    icon: <Icons2 name="car" size={24} color="#2D3261" />,
+    icon: <Icono de="ant" name="car" size={24} color="#2D3261" />,
     screenName: 'VehiclesScreen',
   },
 
@@ -78,13 +77,13 @@ export const profileDataTaller = [
   {
     id: 2,
     title: 'Estadísticas',
-    icon: <Icons name="dashboard" size={24} color="#2D3261" />,
+    icon: <Icono de="fa" name="dashboard" size={24} color="#2D3261" />,
     screenName: 'Dashboard',
   },
   {
     id: 10,
     title: 'Mis Vehiculos',
-    icon: <Icons2 name="car" size={24} color="#2D3261" />,
+    icon: <Icono de="ant" name="car" size={24} color="#2D3261" />,
     screenName: 'VehiclesScreen',
   },
 

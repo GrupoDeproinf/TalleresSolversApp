@@ -2,7 +2,7 @@
 // los registros nuevos de conductor y taller).
 import React from 'react';
 import {Modal, View, Text, TouchableOpacity, ScrollView, StyleSheet, Platform} from 'react-native';
-import Icons2 from 'react-native-vector-icons/Ionicons';
+import {Icono} from '../../ui/Icono';
 
 const TermsModal = ({visible, onClose, onAccept, acceptLabel}) => (
   <Modal
@@ -21,7 +21,7 @@ const TermsModal = ({visible, onClose, onAccept, acceptLabel}) => (
             style={termsStyles.closeBtn}
             onPress={onClose}
           >
-            <Icons2 name="close" size={22} color="#1D1E56" />
+            <Icono de="ion" name="close" size={22} color="#1D1E56" />
           </TouchableOpacity>
         </View>
 
@@ -90,7 +90,7 @@ const TermsModal = ({visible, onClose, onAccept, acceptLabel}) => (
             style={termsStyles.acceptBtn}
             onPress={onAccept}
           >
-            <Icons2 name="checkmark-circle-outline" size={18} color="#1D1E56" style={{ marginRight: 6 }} />
+            <Icono de="ion" name="checkmark-circle-outline" size={18} color="#1D1E56" style={{ marginRight: 6 }} />
             <Text style={termsStyles.acceptBtnText}>{acceptLabel || 'Acepto y continuar'}</Text>
           </TouchableOpacity>
         </View>

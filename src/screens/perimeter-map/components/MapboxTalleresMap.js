@@ -26,8 +26,8 @@ import {
   Linking,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {Icono} from '../../../ui/Icono';
 
 const MAPBOX_TOKEN =
   'pk.eyJ1IjoibHVpcy1zb2x2ZXJzIiwiYSI6ImNtaTZla2k2ZzJxY3Yyam9sd3d4c2JoeDIifQ.za22tuYJ06Tf8mseJJMqmQ';
@@ -221,13 +221,13 @@ const MapboxTalleresMap = ({
 
       {/* ── Botón cerrar ── */}
       <TouchableOpacity style={[s.closeBtn, {top: topOffset}]} onPress={onClose} activeOpacity={0.8}>
-        <Icon name="chevron-down" size={22} color="#fff" />
+        <Icono de="mci" name="chevron-down" size={22} color="#fff" />
       </TouchableOpacity>
 
       {/* ── Header con contador ── */}
       <View style={[s.header, {top: topOffset}]}>
         <View style={s.headerIconWrap}>
-          <Icon name="wrench" size={13} color="#FFD60A" />
+          <Icono de="mci" name="wrench" size={13} color="#FFD60A" />
         </View>
         <Text style={s.headerTitle}>Negocios en tu zona</Text>
         <View style={s.headerBadge}>
@@ -243,7 +243,7 @@ const MapboxTalleresMap = ({
           {/* Nombre */}
           <View style={s.cardHeader}>
             <View style={s.cardIconWrap}>
-              <Icon name="wrench" size={14} color="#FFD60A" />
+              <Icono de="mci" name="wrench" size={14} color="#FFD60A" />
             </View>
             <Text style={s.tallerName} numberOfLines={1}>
               {String(selectedTaller.nombre || '').toUpperCase()}
@@ -259,7 +259,7 @@ const MapboxTalleresMap = ({
                 onPress={() => callPhone(selectedTaller.phone || selectedTaller.telefono)}
                 activeOpacity={0.7}>
                 <View style={s.infoIconWrap}>
-                  <Icon name="phone" size={14} color="#FFD60A" />
+                  <Icono de="mci" name="phone" size={14} color="#FFD60A" />
                 </View>
                 <Text style={s.infoLabel}>Tel:</Text>
                 <Text style={[s.infoValue, s.infoLink]}>
@@ -275,7 +275,7 @@ const MapboxTalleresMap = ({
                 onPress={() => openWhatsApp(selectedTaller.whatsapp)}
                 activeOpacity={0.7}>
                 <View style={s.infoIconWrap}>
-                  <Icon name="whatsapp" size={14} color="#25D366" />
+                  <Icono de="mci" name="whatsapp" size={14} color="#25D366" />
                 </View>
                 <Text style={s.infoLabel}>WhatsApp:</Text>
                 <Text style={[s.infoValue, s.infoLinkWa]}>
@@ -288,7 +288,7 @@ const MapboxTalleresMap = ({
             {selectedTaller.email ? (
               <View style={s.infoRow}>
                 <View style={s.infoIconWrap}>
-                  <Icon name="email-outline" size={14} color="#FFD60A" />
+                  <Icono de="mci" name="email-outline" size={14} color="#FFD60A" />
                 </View>
                 <Text style={s.infoLabel}>Email:</Text>
                 <Text style={s.infoValue} numberOfLines={1}>
@@ -302,7 +302,7 @@ const MapboxTalleresMap = ({
             Number.isFinite(Number(selectedTaller.distancia)) ? (
               <View style={s.infoRow}>
                 <View style={s.infoIconWrap}>
-                  <Icon name="map-marker-distance" size={14} color="#FFD60A" />
+                  <Icono de="mci" name="map-marker-distance" size={14} color="#FFD60A" />
                 </View>
                 <Text style={s.infoLabel}>Dist.:</Text>
                 <Text style={s.infoValue}>
@@ -319,7 +319,7 @@ const MapboxTalleresMap = ({
             onPress={() => {
               onTallerPress && onTallerPress(selectedTaller);
             }}>
-            <Icon name="store" size={16} color="#0D0E2D" style={{marginRight: 8}} />
+            <Icono de="mci" name="store" size={16} color="#0D0E2D" style={{marginRight: 8}} />
             <Text style={s.verBtnText}>Ver negocio</Text>
           </TouchableOpacity>
         </View>

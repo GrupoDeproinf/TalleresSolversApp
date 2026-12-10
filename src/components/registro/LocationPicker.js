@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import {WebView} from 'react-native-webview';
 import Geolocation from '@react-native-community/geolocation';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import {Icono} from '../../ui/Icono';
 
 const MAPBOX_TOKEN = 'pk.eyJ1IjoibHVpcy1zb2x2ZXJzIiwiYSI6ImNtaTZla2k2ZzJxY3Yyam9sd3d4c2JoeDIifQ.za22tuYJ06Tf8mseJJMqmQ';
 
@@ -140,7 +140,7 @@ const LocationPicker = ({visible, lat, lng, onClose, onConfirm}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-            <Ionicons name="close" size={22} color="#FFFFFF" />
+            <Icono de="ion" name="close" size={22} color="#FFFFFF" />
           </TouchableOpacity>
           <Text style={{flex: 1, textAlign: 'center', color: '#FFD60A', fontSize: 16, fontWeight: '800'}}>
             Marca dónde está tu taller

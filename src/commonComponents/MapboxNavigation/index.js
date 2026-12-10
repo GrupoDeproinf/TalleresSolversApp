@@ -40,7 +40,7 @@ import {
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 import Geolocation from '@react-native-community/geolocation';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {Icono} from '../../ui/Icono';
 
 // Req. 006: la navegación paso a paso ya no usa el SDK nativo de Mapbox
 // (Google Play avisaba que su librería no es compatible con páginas de 16 KB).
@@ -578,7 +578,7 @@ const MapboxNavigation = ({
           onPress={handleClosePress}
           activeOpacity={0.8}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-          <Icon name="chevron-down" size={22} color="#fff" />
+          <Icono de="mci" name="chevron-down" size={22} color="#fff" />
         </TouchableOpacity>
       </Animated.View>
 
@@ -599,18 +599,18 @@ const MapboxNavigation = ({
                 <Image source={{ uri: destinationImage }} style={s.avatar} />
               ) : (
                 <View style={[s.avatar, s.avatarFallback]}>
-                  <Icon name="store" size={22} color="#4DA6FF" />
+                  <Icono de="mci" name="store" size={22} color="#4DA6FF" />
                 </View>
               )}
               <View style={s.headerInfo}>
                 <View style={s.categoryPill}>
-                  <Icon name="wrench" size={10} color="#60A5FA" style={{ marginRight: 3 }} />
+                  <Icono de="mci" name="wrench" size={10} color="#60A5FA" style={{ marginRight: 3 }} />
                   <Text style={s.categoryTxt}>Negocio Automotriz</Text>
                 </View>
                 <Text style={s.destName} numberOfLines={1}>{destinationName}</Text>
               </View>
               <View style={s.modeBadge}>
-                <Icon name="car" size={20} color="#60A5FA" />
+                <Icono de="mci" name="car" size={20} color="#60A5FA" />
                 <Text style={s.modeTxt}>Coche</Text>
               </View>
             </View>
@@ -618,7 +618,7 @@ const MapboxNavigation = ({
             {/* Dirección */}
             {destinationAddress ? (
               <View style={s.infoRow}>
-                <Icon name="map-marker-outline" size={13} color="#60A5FA" />
+                <Icono de="mci" name="map-marker-outline" size={13} color="#60A5FA" />
                 <Text style={s.infoTxt} numberOfLines={1}>{destinationAddress}</Text>
               </View>
             ) : null}
@@ -629,9 +629,9 @@ const MapboxNavigation = ({
                 style={s.infoRow}
                 onPress={() => Linking.openURL(`tel:${destinationPhone}`)}
                 activeOpacity={0.7}>
-                <Icon name="phone-outline" size={13} color="#60A5FA" />
+                <Icono de="mci" name="phone-outline" size={13} color="#60A5FA" />
                 <Text style={[s.infoTxt, s.phoneLink]}>{destinationPhone}</Text>
-                <Icon name="chevron-right" size={13} color="rgba(255,255,255,0.3)" />
+                <Icono de="mci" name="chevron-right" size={13} color="rgba(255,255,255,0.3)" />
               </TouchableOpacity>
             ) : null}
 
@@ -668,7 +668,7 @@ const MapboxNavigation = ({
               onPress={handleVamos}
               disabled={isTransitioning || navActive}
               activeOpacity={0.88}>
-              <Icon name="navigation" size={20} color="#000" style={{ marginRight: 8 }} />
+              <Icono de="mci" name="navigation" size={20} color="#000" style={{ marginRight: 8 }} />
               <Text style={s.startTxt}>¡Vamos!</Text>
             </TouchableOpacity>
           </>

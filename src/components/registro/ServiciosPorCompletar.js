@@ -3,9 +3,9 @@
 // formulario con el nombre y la categoría ya llenos.
 import React, {useEffect, useState} from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import api from '../../../axiosInstance';
 import {categoriaPorGrupo} from '../../utils/serviciosPorCompletar';
+import {Icono} from '../../ui/Icono';
 
 const MARINO = '#1D1E56';
 const AMARILLO = '#FFD60A';
@@ -50,7 +50,7 @@ const ServiciosPorCompletar = ({pendientes, onCompletar, titulo = 'Servicios por
           accessibilityRole="button"
           accessibilityLabel={`Completar ${e.servicio}`}>
           <View style={s.icono}>
-            <MaterialCommunityIcons name="wrench-outline" size={18} color={MARINO} />
+            <Icono de="mci" name="wrench-outline" size={18} color={MARINO} />
           </View>
           <View style={{flex: 1}}>
             <Text style={s.nombre} numberOfLines={1}>{e.servicio}</Text>

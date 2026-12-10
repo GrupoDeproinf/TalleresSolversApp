@@ -1,7 +1,7 @@
 import {Text, View} from 'react-native';
 import React from 'react';
 import styles from './style.css';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import {Icono} from '../../../../ui/Icono';
 
 const IconProduct = data => {
   const methodsEnabled = Object.entries(data.data || {})
@@ -28,7 +28,7 @@ const IconProduct = data => {
         {methodsEnabled.map((item, idx) => (
           <View style={styles.gridItem} key={`${item.name}-${idx}`}>
             <View style={styles.iconCircle}>
-              <MaterialCommunityIcons
+              <Icono de="mci"
                 name={item.icon}
                 size={20}
                 color="#1F2344"

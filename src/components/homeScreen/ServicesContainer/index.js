@@ -38,9 +38,9 @@ import {useValues} from '../../../../App';
 import {useNavigation} from '@react-navigation/native';
 import {Snackbar} from 'react-native-paper';
 
-import Icons2 from 'react-native-vector-icons/FontAwesome5';
 
 import notImageFound from '../../../assets/noimageNew.png';
+import {Icono} from '../../../ui/Icono';
 
 /** Nombre del servicio: todo en mayúsculas */
 const toUpperName = raw => String(raw ?? '').trim().toUpperCase();
@@ -132,7 +132,7 @@ const ServicesContainer = ({data, value, show, showPlus, marginTop, uidTaller, n
           <Image source={{uri: imgUri}} style={fila.foto} resizeMode="cover" />
         ) : (
           <View style={[fila.foto, fila.sinFoto]}>
-            <Icons2 name="tools" size={18} color="#1F2344" />
+            <Icono de="fa5" name="tools" size={18} color="#1F2344" />
           </View>
         )}
         <View style={fila.texto}>
@@ -150,7 +150,7 @@ const ServicesContainer = ({data, value, show, showPlus, marginTop, uidTaller, n
             {publicado ? 'Publicado' : 'Oculto'}
           </Text>
         </View>
-        <Icons2 name="chevron-right" size={12} color={isDark ? '#64748B' : '#94A3B8'} style={{marginLeft: 8}} />
+        <Icono de="fa5" name="chevron-right" size={12} color={isDark ? '#64748B' : '#94A3B8'} style={{marginLeft: 8}} />
       </TouchableOpacity>
     );
   };
@@ -221,7 +221,7 @@ const ServicesContainer = ({data, value, show, showPlus, marginTop, uidTaller, n
                 style={styles.serviceModalCloseBtn}
                 accessibilityRole="button"
                 accessibilityLabel="Cerrar">
-                <Icons2
+                <Icono de="fa5"
                   name="times"
                   size={18}
                   color={isDark ? '#94A3B8' : '#64748B'}
@@ -241,7 +241,7 @@ const ServicesContainer = ({data, value, show, showPlus, marginTop, uidTaller, n
                   styles.serviceModalIconWrap,
                   isDark && styles.serviceModalIconWrapDark,
                 ]}>
-                <Icons2 name="edit" size={18} color="#1F2344" solid />
+                <Icono de="fa5" name="edit" size={18} color="#1F2344" solid />
               </View>
               <View style={styles.serviceModalOptionText}>
                 <Text
@@ -260,7 +260,7 @@ const ServicesContainer = ({data, value, show, showPlus, marginTop, uidTaller, n
                   quieres mantener tu oferta al día.
                 </Text>
               </View>
-              <Icons2
+              <Icono de="fa5"
                 name="chevron-right"
                 size={14}
                 color={isDark ? '#64748B' : '#94A3B8'}
@@ -281,7 +281,7 @@ const ServicesContainer = ({data, value, show, showPlus, marginTop, uidTaller, n
                   styles.serviceModalIconWrap,
                   isDark && styles.serviceModalIconWrapDark,
                 ]}>
-                <Icons2 name="eye" size={18} color="#1F2344" solid />
+                <Icono de="fa5" name="eye" size={18} color="#1F2344" solid />
               </View>
               <View style={styles.serviceModalOptionText}>
                 <Text
@@ -300,7 +300,7 @@ const ServicesContainer = ({data, value, show, showPlus, marginTop, uidTaller, n
                   catálogo, como una vista previa real.
                 </Text>
               </View>
-              <Icons2
+              <Icono de="fa5"
                 name="chevron-right"
                 size={14}
                 color={isDark ? '#64748B' : '#94A3B8'}

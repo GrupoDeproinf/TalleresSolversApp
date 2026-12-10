@@ -14,8 +14,8 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {useValues} from '../../../../App';
 import {Search} from '../../../assets/icons/search';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {obtenerGrupos} from '../../../utils/gruposServicio';
+import {Icono} from '../../../ui/Icono';
 
 const {width} = Dimensions.get('window');
 const CARD_GAP = 12;
@@ -70,7 +70,7 @@ const AnimatedCard = React.memo(({item, index, onPress}) => {
             <Image style={styles.cardImage} source={{uri: item.imagen}} resizeMode="cover" />
           ) : (
             <View style={[styles.cardImage, styles.cardIcono]}>
-              <MaterialCommunityIcons name={item.icono || 'wrench'} size={44} color="#FFD60A" />
+              <Icono de="mci" name={item.icono || 'wrench'} size={44} color="#FFD60A" />
             </View>
           )}
           <View style={styles.imageOverlay} />

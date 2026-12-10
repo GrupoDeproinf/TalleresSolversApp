@@ -15,11 +15,11 @@ import {
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ArrowLeft } from 'lucide-react-native';
-import Icons from 'react-native-vector-icons/FontAwesome5';
 import Slider from '@react-native-community/slider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../../../../../axiosInstance';
 import DatePicker from 'react-native-date-picker';
+import {Icono} from '../../../../ui/Icono';
 const TIME_INTERVAL_PRESETS = [
   '7 dias',
   '15 dias',
@@ -116,7 +116,7 @@ const MaintenanceListCard = React.memo(function MaintenanceListCard({
       <View style={S.maintenanceTopRow}>
         <View style={S.maintenanceTitleWrap}>
           <View style={S.maintenanceTitleIcon}>
-            <Icons name="wrench" size={12} color="#FFD60A" />
+            <Icono de="fa5" name="wrench" size={12} color="#FFD60A" />
           </View>
           <Text style={S.maintenanceTitle}>{String(item.title || '').toUpperCase()}</Text>
         </View>
@@ -145,7 +145,7 @@ const MaintenanceListCard = React.memo(function MaintenanceListCard({
       </View>
       <View style={S.maintenanceBottomRow}>
         <View style={[S.maintenanceMetaChip, S.maintenanceMetaChipKm]}>
-          <Icons name="tachometer-alt" size={12} color="#2D3261" />
+          <Icono de="fa5" name="tachometer-alt" size={12} color="#2D3261" />
           <View style={S.maintenanceKmStack}>
             <Text style={[S.reviewLabel, S.maintenanceKmLabelFirst]}>
               HASTA PRÓX. SERVICIO
@@ -154,7 +154,7 @@ const MaintenanceListCard = React.memo(function MaintenanceListCard({
           </View>
         </View>
         <View style={[S.maintenanceMetaChipAlt, S.maintenanceMetaChipAltShrink]}>
-          <Icons name="check-circle" size={11} color="#2D3261" />
+          <Icono de="fa5" name="check-circle" size={11} color="#2D3261" />
           <Text style={S.maintenanceMetaChipAltText}>
             {item?.dueInDays < 0
               ? `Atrasado ${Math.abs(item?.dueInDays)} dias`
@@ -985,7 +985,7 @@ const VehicleMaintenanceScreen = () => {
         showsVerticalScrollIndicator={false}>
         <View style={styles.infoCard}>
           <View style={styles.infoIconWrap}>
-            <Icons name="tools" size={18} color="#FFD60A" />
+            <Icono de="fa5" name="tools" size={18} color="#FFD60A" />
           </View>
           <View style={styles.infoTextWrap}>
             <Text style={styles.infoTitle}>TU PLAN DE CUIDADOS DEL VEHICULO</Text>
@@ -994,7 +994,7 @@ const VehicleMaintenanceScreen = () => {
             </Text>
             <View style={styles.vehicleHeroRow}>
               <View style={styles.plateChip}>
-                <Icons name="car-side" size={12} color="#FFD60A" style={styles.plateChipIcon} />
+                <Icono de="fa5" name="car-side" size={12} color="#FFD60A" style={styles.plateChipIcon} />
                 <Text style={styles.plateChipText} numberOfLines={1}>
                   {vehicleSummary.placa}
                 </Text>
@@ -1039,7 +1039,7 @@ const VehicleMaintenanceScreen = () => {
             accessibilityRole="button"
             accessibilityLabel="Editar kilometraje del vehículo">
             <View style={styles.kmHeroIconWrap}>
-              <Icons name="tachometer-alt" size={22} color="#1F2344" />
+              <Icono de="fa5" name="tachometer-alt" size={22} color="#1F2344" />
             </View>
             <View style={styles.kmHeroTextCol}>
               <Text style={styles.kmHeroLabel}>KILOMETRAJE ACTUAL</Text>
@@ -1049,7 +1049,7 @@ const VehicleMaintenanceScreen = () => {
               <Text style={styles.kmHeroHint}>Toca para actualizar el odómetro</Text>
             </View>
             <View style={styles.kmHeroChevron}>
-              <Icons name="pen" size={14} color="#FFD60A" />
+              <Icono de="fa5" name="pen" size={14} color="#FFD60A" />
             </View>
           </TouchableOpacity>
         </View>
@@ -1064,13 +1064,13 @@ const VehicleMaintenanceScreen = () => {
             })
           }>
           <View style={styles.notificationsIconWrap}>
-            <Icons name="bell" size={16} color="#FFD60A" />
+            <Icono de="fa5" name="bell" size={16} color="#FFD60A" />
           </View>
           <View style={styles.notificationsTextWrap}>
             <Text style={styles.notificationsTitle}>CONFIGURAR RECORDATORIOS</Text>
             <Text style={styles.notificationsText}>Presiona aquí y personaliza tus notificaciones del vehículo.</Text>
           </View>
-          <Icons name="chevron-right" size={14} color="#2D3261" />
+          <Icono de="fa5" name="chevron-right" size={14} color="#2D3261" />
         </TouchableOpacity>
 
         {loadingMaintenances ? (
@@ -1151,7 +1151,7 @@ const VehicleMaintenanceScreen = () => {
           activeOpacity={0.88}
           onPress={() => setFilterModalVisible(true)}
           accessibilityLabel="Filtrar por estado">
-          <Icons name="filter" size={20} color="#FFD60A" />
+          <Icono de="fa5" name="filter" size={20} color="#FFD60A" />
           {hasActiveStatusFilter ? <View style={styles.filterFabDot} /> : null}
         </TouchableOpacity>
       ) : null}
@@ -1174,7 +1174,7 @@ const VehicleMaintenanceScreen = () => {
               <TouchableOpacity
                 onPress={() => setFilterModalVisible(false)}
                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
-                <Icons name="times" size={18} color="#64748B" />
+                <Icono de="fa5" name="times" size={18} color="#64748B" />
               </TouchableOpacity>
             </View>
             <Text style={styles.filterModalHint}>Puedes activar varios estados a la vez.</Text>
@@ -1192,7 +1192,7 @@ const VehicleMaintenanceScreen = () => {
                       on && { backgroundColor: opt.color, borderColor: opt.color },
                       !on && { borderColor: opt.color },
                     ]}>
-                    {on ? <Icons name="check" size={11} color="#FFFFFF" /> : null}
+                    {on ? <Icono de="fa5" name="check" size={11} color="#FFFFFF" /> : null}
                   </View>
                   <Text style={styles.filterOptionLabel}>{opt.label}</Text>
                 </TouchableOpacity>
@@ -1231,7 +1231,7 @@ const VehicleMaintenanceScreen = () => {
               style={styles.detailCloseBtn}
               activeOpacity={0.8}
               onPress={closeDetailSheet}>
-              <Icons name="times" size={16} color="#2D3261" />
+              <Icono de="fa5" name="times" size={16} color="#2D3261" />
             </TouchableOpacity>
             <ScrollView
               keyboardShouldPersistTaps="handled"
@@ -1246,7 +1246,7 @@ const VehicleMaintenanceScreen = () => {
                       styles.detailIconWrap,
                       { backgroundColor: detailStatusMeta?.bg ?? 'rgba(107,114,128,0.16)' },
                     ]}>
-                    <Icons
+                    <Icono de="fa5"
                       name={detailStatusMeta?.icon ?? 'info-circle'}
                       size={28}
                       color={detailStatusMeta?.color ?? '#6B7280'}
@@ -1259,7 +1259,7 @@ const VehicleMaintenanceScreen = () => {
 
                   <View style={styles.importantCard}>
                     <View style={styles.importantIconWrap}>
-                      <Icons name="exclamation-circle" size={16} color="#FFD60A" />
+                      <Icono de="fa5" name="exclamation-circle" size={16} color="#FFD60A" />
                     </View>
                     <View style={styles.importantTextWrap}>
                       <Text style={styles.importantTitle}>ACTUALIZA ESTE MANTENIMIENTO</Text>
@@ -1285,7 +1285,7 @@ const VehicleMaintenanceScreen = () => {
                             onPress={openLastReviewPickerInModal}
                             accessibilityLabel="Editar última revisión"
                             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                            <Icons name="edit" size={14} color="#2D3261" />
+                            <Icono de="fa5" name="edit" size={14} color="#2D3261" />
                           </TouchableOpacity>
                         </View>
                       ) : (
@@ -1293,7 +1293,7 @@ const VehicleMaintenanceScreen = () => {
                           style={styles.detailReviewActionBtn}
                           activeOpacity={0.85}
                           onPress={openLastReviewPickerInModal}>
-                          <Icons name="calendar-alt" size={12} color="#2D3261" />
+                          <Icono de="fa5" name="calendar-alt" size={12} color="#2D3261" />
                           <Text style={styles.detailReviewActionText}>Seleccionar fecha</Text>
                         </TouchableOpacity>
                       )}
@@ -1354,7 +1354,7 @@ const VehicleMaintenanceScreen = () => {
                         <ActivityIndicator size="small" color="#FFFFFF" />
                       ) : (
                         <>
-                          <Icons name="save" size={14} color="#FFFFFF" style={styles.detailSaveBtnIcon} />
+                          <Icono de="fa5" name="save" size={14} color="#FFFFFF" style={styles.detailSaveBtnIcon} />
                           <Text style={styles.detailSaveBtnText}>Guardar cambios</Text>
                         </>
                       )}
@@ -1381,7 +1381,7 @@ const VehicleMaintenanceScreen = () => {
             onPress={() => { }}
             style={styles.missingDataCard}>
             <View style={styles.missingDataIconWrap}>
-              <Icons name="info-circle" size={24} color="#FFD60A" />
+              <Icono de="fa5" name="info-circle" size={24} color="#FFD60A" />
             </View>
             <Text style={styles.missingDataTitle}>Te faltan algunos registros</Text>
             <Text style={styles.missingDataText}>
@@ -1413,7 +1413,7 @@ const VehicleMaintenanceScreen = () => {
             onPress={() => { }}
             style={styles.saveSuccessCard}>
             <View style={styles.saveSuccessIconWrap}>
-              <Icons name="check" size={22} color="#FFD60A" />
+              <Icono de="fa5" name="check" size={22} color="#FFD60A" />
             </View>
             <Text style={styles.saveSuccessTitle}>¡Cambios guardados!</Text>
             <Text style={styles.saveSuccessText}>
@@ -1440,7 +1440,7 @@ const VehicleMaintenanceScreen = () => {
           onPress={() => setKmSuccessModalVisible(false)}>
           <TouchableOpacity activeOpacity={1} onPress={() => {}} style={styles.kmSuccessCard}>
             <View style={styles.kmSuccessIconRing}>
-              <Icons name="tachometer-alt" size={28} color="#FFD60A" />
+              <Icono de="fa5" name="tachometer-alt" size={28} color="#FFD60A" />
             </View>
             <Text style={styles.kmSuccessTitle}>¡Kilometraje guardado!</Text>
             <Text style={styles.kmSuccessHighlight}>
@@ -1477,7 +1477,7 @@ const VehicleMaintenanceScreen = () => {
             <View style={styles.kmModalCard} pointerEvents="box-none">
               <View style={styles.kmModalHeader}>
                 <View style={styles.kmModalHeaderIcon}>
-                  <Icons name="road" size={20} color="#FFD60A" />
+                  <Icono de="fa5" name="road" size={20} color="#FFD60A" />
                 </View>
                 <Text style={styles.kmModalTitle}>Actualizar kilometraje</Text>
                 <Text style={styles.kmModalSubtitle}>

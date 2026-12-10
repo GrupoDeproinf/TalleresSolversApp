@@ -18,7 +18,6 @@ import {
 } from 'react-native';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import Icons from 'react-native-vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../../../../axiosInstance';
 import {actualizarAlertasVehiculo} from '../../../utils/alertasVehiculo';
@@ -27,17 +26,15 @@ import {useValues} from '../../../../App';
 import {commonStyles} from '../../../style/commonStyle.css';
 import appColors from '../../../themes/appColors';
 import styles from './style.css';
-import Icons2 from 'react-native-vector-icons/AntDesign';
-import Entypo from 'react-native-vector-icons/Entypo';
 import VehicleFormModal from './VehicleFormModal';
 import vehicleFormStyles from './VehicleFormModal/style.css';
 import {ArrowLeft} from 'lucide-react-native';
 import DatePicker from 'react-native-date-picker';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
-import IconsIon from 'react-native-vector-icons/Ionicons';
 // Los vencimientos se leen del documento: se escriben (el calendario queda como opción).
 import FechaInput from '../../../ui/FechaInput';
+import {Icono} from '../../../ui/Icono';
 
 const getVehicleKey = item =>
   String(item?.id ?? item?.uid ?? item?.vehiculo_uid ?? '').trim();
@@ -648,7 +645,7 @@ const VehiclesScreen = () => {
           hitSlop={{top: 4, bottom: 4, left: 4, right: 4}}
           android_ripple={{color: 'rgba(255,255,255,0.15)'}}
           accessibilityLabel="Pantalla completa">
-          <Icons name="expand-arrows-alt" size={12} color="#FFD60A" solid />
+          <Icono de="fa5" name="expand-arrows-alt" size={12} color="#FFD60A" solid />
         </Pressable>
         <TouchableOpacity
           style={styles.driverDocsChangePhotoBtn}
@@ -656,14 +653,14 @@ const VehiclesScreen = () => {
           activeOpacity={0.85}
           hitSlop={{top: 4, bottom: 4, left: 4, right: 4}}
           accessibilityLabel="Cambiar foto">
-          <Icons name="camera" size={12} color="#FFD60A" solid />
+          <Icono de="fa5" name="camera" size={12} color="#FFD60A" solid />
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.driverDocsRemoveX}
           onPress={() => clearDriverDoc(uriKey, b64Key)}
           hitSlop={{top: 6, bottom: 6, left: 6, right: 6}}
           accessibilityLabel="Quitar foto">
-          <Icons name="times" size={14} color="#FFD60A" />
+          <Icono de="fa5" name="times" size={14} color="#FFD60A" />
         </TouchableOpacity>
       </View>
     );
@@ -912,7 +909,7 @@ const VehiclesScreen = () => {
   const renderDetailRow = (iconName, label, value, showChevron = false) => (
     <View style={styles.cardDetailRow}>
       <View style={styles.cardDetailIcon}>
-        <Entypo name={iconName} size={16} color="#FFD60A" />
+        <Icono de="ent" name={iconName} size={16} color="#FFD60A" />
       </View>
       <View style={[styles.cardDetailBody, {flex: 1}]}>
         <View style={{flex: 1}}>
@@ -924,7 +921,7 @@ const VehiclesScreen = () => {
           </Text>
         </View>
         {showChevron && (
-          <Entypo
+          <Icono de="ent"
             name="chevron-small-right"
             size={20}
                   color="#1F2344"
@@ -974,7 +971,7 @@ const VehiclesScreen = () => {
     const renderNotifHeaderRow = count => (
       <View style={styles.cardNotifHeaderRow}>
         <View style={styles.cardNotifTitleGroup}>
-          <Icons name="bell" size={14} color="#1F2344" />
+          <Icono de="fa5" name="bell" size={14} color="#1F2344" />
           <Text style={styles.cardNotifTitle}>Recordatorios ({count})</Text>
         </View>
         {summary ? renderMaintenanceAlertPills() : null}
@@ -1025,7 +1022,7 @@ const VehiclesScreen = () => {
             <View style={styles.cardDetailGridRow}>
               <View style={[styles.cardDetailHalf, styles.cardDetailHalfLeft]}>
                 <View style={styles.cardDetailIcon}>
-                  <Entypo name="calendar" size={16} color="#FFD60A" />
+                  <Icono de="ent" name="calendar" size={16} color="#FFD60A" />
                 </View>
                 <View style={[styles.cardDetailBody, {flex: 1}]}>
                   <View style={{flex: 1}}>
@@ -1038,7 +1035,7 @@ const VehiclesScreen = () => {
               </View>
               <View style={styles.cardDetailHalf}>
                 <View style={styles.cardDetailIcon}>
-                  <Entypo name="calendar" size={16} color="#FFD60A" />
+                  <Icono de="ent" name="calendar" size={16} color="#FFD60A" />
                 </View>
                 <View style={[styles.cardDetailBody, {flex: 1}]}>
                   <View style={{flex: 1}}>
@@ -1058,7 +1055,7 @@ const VehiclesScreen = () => {
             onPress={() => openVehicleNotificationsFromCard(item)}
             style={styles.cardNotifVerMasBtn}>
             <Text style={styles.cardNotifVerMasText}>Ver más</Text>
-            <Entypo name="chevron-small-right" size={16} color="#2563EB" />
+            <Icono de="ent" name="chevron-small-right" size={16} color="#2563EB" />
           </TouchableOpacity>
         ) : null}
       </View>
@@ -1123,7 +1120,7 @@ const VehiclesScreen = () => {
               )}
             </View>
             <View style={styles.cardIconTopRight}>
-              <Icons name="car" size={22} color="#FFD60A" />
+              <Icono de="fa5" name="car" size={22} color="#FFD60A" />
             </View>
           </View>
         </View>
@@ -1170,7 +1167,7 @@ const VehiclesScreen = () => {
       return (
         <View style={styles.emptyBody}>
           <View style={styles.emptyIconWrap}>
-            <Icons name="exclamation-triangle" size={32} color="#1F2344" />
+            <Icono de="fa5" name="exclamation-triangle" size={32} color="#1F2344" />
           </View>
           <Text style={styles.emptyTitle}>No pudimos cargar tus vehículos</Text>
           <Text style={styles.emptyLead}>{error}</Text>
@@ -1188,7 +1185,7 @@ const VehiclesScreen = () => {
     return (
       <View style={styles.emptyBody}>
         <View style={styles.emptyIconWrap}>
-          <Icons name="car" size={38} color="#1F2344" />
+          <Icono de="fa5" name="car" size={38} color="#1F2344" />
         </View>
         <Text style={styles.emptyTitle}>Agrega tu primer vehículo</Text>
         <Text style={styles.emptyLead}>
@@ -1201,7 +1198,7 @@ const VehiclesScreen = () => {
               key={b.title}
               style={[styles.emptyCardItem, i === BENEFICIOS_VEHICULO.length - 1 && {marginBottom: 0}]}>
               <View style={styles.emptyCardIcon}>
-                <Icons name={b.icon} size={16} color="#1F2344" />
+                <Icono de="fa5" name={b.icon} size={16} color="#1F2344" />
               </View>
               <View style={styles.emptyCardItemTextWrap}>
                 <Text style={styles.emptyCardItemTitle}>{b.title}</Text>
@@ -1217,7 +1214,7 @@ const VehiclesScreen = () => {
           onPress={handleAddVehicle}
           accessibilityRole="button">
           <View style={styles.emptyPrimaryIconWrap}>
-            <Icons name="plus" size={18} color="#1F2344" />
+            <Icono de="fa5" name="plus" size={18} color="#1F2344" />
           </View>
           <Text style={styles.emptyPrimaryText}>Agregar vehículo</Text>
         </TouchableOpacity>
@@ -1262,7 +1259,7 @@ const VehiclesScreen = () => {
               accessibilityRole="button"
               accessibilityLabel="Documentos de conductor. Licencia y certificado médico">
               <View style={styles.driverDocsEntryBannerIcon}>
-                <Icons name="id-card" size={22} color="#1F2344" solid />
+                <Icono de="fa5" name="id-card" size={22} color="#1F2344" solid />
               </View>
               <View style={styles.driverDocsEntryBannerTextCol}>
                 <Text style={styles.driverDocsEntryBannerTitle}>
@@ -1273,7 +1270,7 @@ const VehiclesScreen = () => {
                 </Text>
               </View>
               <View style={styles.driverDocsEntryBannerChevron}>
-                <Icons name="chevron-right" size={18} color="#1F2344" />
+                <Icono de="fa5" name="chevron-right" size={18} color="#1F2344" />
               </View>
             </TouchableOpacity>
           ) : null}
@@ -1297,7 +1294,7 @@ const VehiclesScreen = () => {
                 activeOpacity={0.9}
                 onPress={handleAddVehicle}>
                 <View style={styles.stickyAddIconWrap}>
-                  <Icons name="plus" size={22} color="#1F2344" />
+                  <Icono de="fa5" name="plus" size={22} color="#1F2344" />
                 </View>
                 <Text style={styles.stickyAddButtonText}>Agregar vehículo</Text>
               </TouchableOpacity>
@@ -1342,7 +1339,7 @@ const VehiclesScreen = () => {
               <View style={styles.driverDocsModalCard}>
             <View style={styles.driverDocsModalHero}>
               <View style={styles.driverDocsModalHeroIcon}>
-                <Icons name="id-card" size={26} color="#FFD60A" solid />
+                <Icono de="fa5" name="id-card" size={26} color="#FFD60A" solid />
               </View>
               <Text style={styles.driverDocsModalTitle}>Documentos de conductor</Text>
               <Text style={styles.driverDocsModalSubtitle}>
@@ -1416,7 +1413,7 @@ const VehiclesScreen = () => {
                         ? 'Ocultar fotos de documentos'
                         : 'Adjuntar o cambiar fotos'}
                     </Text>
-                    <Icons
+                    <Icono de="fa5"
                       name={driverDocsImagesExpanded ? 'chevron-up' : 'chevron-down'}
                       size={14}
                       color="#2563EB"
@@ -1615,7 +1612,7 @@ const VehiclesScreen = () => {
                       borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                     <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                       alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                      <IconsIon name={icon} size={26} color="#FFD60A" />
+                      <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                     </View>
                     <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                   </TouchableOpacity>
@@ -1645,7 +1642,7 @@ const VehiclesScreen = () => {
             onPress={() => {}}
             style={styles.actionModalBox}>
             <View style={styles.actionModalHeaderIconWrap}>
-              <Icons2 name="car" size={28} color={appColors?.primary ?? '#2D3261'} />
+              <Icono de="ant" name="car" size={28} color={appColors?.primary ?? '#2D3261'} />
             </View>
             <Text style={styles.actionModalTitle}>¿Qué deseas hacer?</Text>
             <Text style={styles.actionModalSubtitle}>
@@ -1661,7 +1658,7 @@ const VehiclesScreen = () => {
                 activeOpacity={0.8}
                 disabled={deleting}>
                 <View style={styles.actionBtnEditIconWrap}>
-                  <Icons2 name="edit" size={22} color="#2D7CFF" />
+                  <Icono de="ant" name="edit" size={22} color="#2D7CFF" />
                 </View>
                 <Text style={styles.actionBtnEditText}>Manual digital</Text>
               </TouchableOpacity>
@@ -1671,7 +1668,7 @@ const VehiclesScreen = () => {
                 activeOpacity={0.8}
                 disabled={deleting}>
                 <View style={styles.actionBtnInfoIconWrap}>
-                  <Icons2 name="car" size={22} color="#2D3261" />
+                  <Icono de="ant" name="car" size={22} color="#2D3261" />
                 </View>
                 <Text style={styles.actionBtnInfoText}>Salud Automotriz</Text>
               </TouchableOpacity>
@@ -1681,7 +1678,7 @@ const VehiclesScreen = () => {
                 activeOpacity={0.8}
                 disabled={deleting}>
                 <View style={styles.actionBtnInfoIconWrap}>
-                  <Icons2 name="bells" size={22} color="#2D3261" />
+                  <Icono de="ant" name="bells" size={22} color="#2D3261" />
                 </View>
                 <Text style={styles.actionBtnInfoText}>Notificaciones</Text>
               </TouchableOpacity>
@@ -1695,7 +1692,7 @@ const VehiclesScreen = () => {
                 ) : (
                   <>
                     <View style={styles.actionBtnDeleteIconWrap}>
-                      <Icons2 name="delete" size={22} color="#FF3B30" />
+                      <Icono de="ant" name="delete" size={22} color="#FF3B30" />
                     </View>
                     <Text style={styles.actionBtnDeleteText}>Eliminar</Text>
                   </>
@@ -1726,7 +1723,7 @@ const VehiclesScreen = () => {
             onPress={() => {}}
             style={styles.planModalCard}>
             <View style={styles.planModalIconWrap}>
-              <Icons2 name="rocket1" size={42} color="#FFFFFF" />
+              <Icono de="ant" name="rocket1" size={42} color="#FFFFFF" />
             </View>
             <Text style={styles.planModalTitle}>Coming soon</Text>
             <Text style={styles.planModalMessage}>
@@ -1768,7 +1765,7 @@ const VehiclesScreen = () => {
                 onPress={() => setPlansModalVisible(false)}
                 style={styles.plansModalCloseBtn}
                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
-                <Icons2 name="close" size={22} color="#6B7280" />
+                <Icono de="ant" name="close" size={22} color="#6B7280" />
               </TouchableOpacity>
             </View>
             <View style={styles.planItemCard}>

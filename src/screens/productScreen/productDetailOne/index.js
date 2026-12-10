@@ -33,7 +33,6 @@ import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/nativ
 import api from '../../../../axiosInstance';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import TallerDetailEmergencyModal from '../../tallerDetail/emergencyModalCliente';
 import { FlatList } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -68,6 +67,7 @@ import {
 } from 'lucide-react-native';
 import { AppText, Tag, TallerCard, DetalleSkeleton, colors, space, radius, shadow, TOUCH } from '../../../ui';
 import { Galeria, Seccion, Valoracion, MetodosPago, metodosActivos, Horario, listaImagenes } from '../../../ui/detalle';
+import {Icono} from '../../../ui/Icono';
 
 /** `metodos_pago` viene como objeto { efectivo: true, ... }, no como array. */
 function hasActivePaymentMethods(metodosPago) {

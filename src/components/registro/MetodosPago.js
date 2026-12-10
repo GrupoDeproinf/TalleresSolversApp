@@ -5,8 +5,8 @@
 // perfil del taller.
 import React from 'react';
 import {StyleSheet, Text, TextInput, TouchableOpacity, View} from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {C} from './ui';
+import {Icono} from '../../ui/Icono';
 
 export const METODOS_PAGO = [
   {value: 'efectivo', label: 'Efectivo', icono: 'cash'},
@@ -80,10 +80,10 @@ const MetodosPago = ({seleccion, datos, onChange}) => {
               accessibilityState={{checked: marcado}}
               accessibilityLabel={m.label}>
               <View style={[s.icono, marcado && s.iconoMarcado]}>
-                <MaterialCommunityIcons name={m.icono} size={22} color={marcado ? C.yellow : C.navy} />
+                <Icono de="mci" name={m.icono} size={22} color={marcado ? C.yellow : C.navy} />
               </View>
               <Text style={s.nombre}>{m.label}</Text>
-              <MaterialCommunityIcons
+              <Icono de="mci"
                 name={marcado ? 'checkbox-marked-circle' : 'checkbox-blank-circle-outline'}
                 size={24}
                 color={marcado ? C.ok : C.muted}

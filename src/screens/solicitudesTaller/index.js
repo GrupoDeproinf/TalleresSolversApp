@@ -18,7 +18,6 @@ import {
   Image,
   Pressable,
 } from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Geolocation from '@react-native-community/geolocation';
@@ -27,6 +26,7 @@ import MapboxNavigation from '../../commonComponents/MapboxNavigation';
 import appColors from '../../themes/appColors';
 import api from '../../../axiosInstance';
 import {marcarSolicitudesVistas} from '../../utils/solicitudesNuevas';
+import {Icono} from '../../ui/Icono';
 
 const STATUS_EN_ESPERA = 'En espera por aprobación';
 
@@ -772,7 +772,7 @@ const SolicitudesTallerScreen = () => {
                 style={styles.headerRefreshBtn}
                 onPress={handleRefresh}
                 activeOpacity={0.8}>
-                <MaterialCommunityIcons
+                <Icono de="mci"
                   name="refresh"
                   size={16}
                   color={appColors.subtitle}
@@ -798,7 +798,7 @@ const SolicitudesTallerScreen = () => {
 
       {tallerCuentaAprobada !== true && errorCuenta ? (
         <View style={styles.emptyState}>
-          <MaterialCommunityIcons name="wifi-off" size={48} color={appColors.subtitle} />
+          <Icono de="mci" name="wifi-off" size={48} color={appColors.subtitle} />
           <Text style={styles.emptyTitle}>{errorCuenta}</Text>
           <TouchableOpacity style={styles.retryBtn} onPress={handleRefresh} activeOpacity={0.85}>
             <Text style={styles.retryBtnText}>Reintentar</Text>
@@ -861,7 +861,7 @@ const SolicitudesTallerScreen = () => {
           </View>
         ) : error ? (
           <View style={styles.emptyState}>
-            <MaterialCommunityIcons
+            <Icono de="mci"
               name="alert-circle-outline"
               size={48}
               color={appColors.subtitle}
@@ -876,7 +876,7 @@ const SolicitudesTallerScreen = () => {
           </View>
         ) : filteredServicios.length === 0 ? (
           <View style={styles.emptyState}>
-            <MaterialCommunityIcons
+            <Icono de="mci"
               name="clipboard-list-outline"
               size={48}
               color={appColors.subtitle}
@@ -916,7 +916,7 @@ const SolicitudesTallerScreen = () => {
               </View>
 
               <View style={styles.metaRow}>
-                <MaterialCommunityIcons
+                <Icono de="mci"
                   name="calendar-blank-outline"
                   size={14}
                   color={appColors.subtitle}
@@ -925,7 +925,7 @@ const SolicitudesTallerScreen = () => {
                 <Text style={styles.metaText}>{item.fecha}</Text>
               </View>
               <View style={styles.metaRow}>
-                <MaterialCommunityIcons
+                <Icono de="mci"
                   name="car-side"
                   size={14}
                   color={appColors.subtitle}
@@ -938,7 +938,7 @@ const SolicitudesTallerScreen = () => {
 
               <View style={styles.bottomRow}>
                 <View style={styles.statusChip}>
-                  <MaterialCommunityIcons
+                  <Icono de="mci"
                     name="clock-outline"
                     size={14}
                     color="#0369A1"
@@ -949,7 +949,7 @@ const SolicitudesTallerScreen = () => {
                   </Text>
                 </View>
                 <View style={styles.distanceChip}>
-                  <MaterialCommunityIcons
+                  <Icono de="mci"
                     name="map-marker-distance"
                     size={12}
                     color="#1D4ED8"
@@ -973,7 +973,7 @@ const SolicitudesTallerScreen = () => {
         <View style={styles.pendingAccountWrap}>
           <View style={styles.pendingAccountCard}>
             <View style={styles.pendingIconCircle}>
-              <MaterialCommunityIcons
+              <Icono de="mci"
                 name={
                   solicitudesBloqueoMotivo === 'plan_no_activo'
                     ? 'credit-card-clock-outline'
@@ -1081,9 +1081,9 @@ const SolicitudesTallerScreen = () => {
                     activeOpacity={0.85}
                     onPress={() => toggleSection('solicitud')}
                     style={[styles.modalSectionHeader, { backgroundColor: '#1D1E56' }]}>
-                    <MaterialCommunityIcons name="file-document-outline" size={17} color="#FFD60A" />
+                    <Icono de="mci" name="file-document-outline" size={17} color="#FFD60A" />
                     <Text style={styles.modalSectionTitle}>Solicitud</Text>
-                    <MaterialCommunityIcons
+                    <Icono de="mci"
                       name={openSections.solicitud ? 'chevron-up' : 'chevron-down'}
                       size={18}
                       color="rgba(255,255,255,0.7)"
@@ -1134,7 +1134,7 @@ const SolicitudesTallerScreen = () => {
                         activeOpacity={0.85}
                         onPress={() => toggleSection('ubicacion')}
                         style={[styles.modalSectionHeader, { backgroundColor: '#059669' }]}>
-                        <MaterialCommunityIcons name="map-marker-radius" size={17} color="#FFFFFF" />
+                        <Icono de="mci" name="map-marker-radius" size={17} color="#FFFFFF" />
                         <Text style={styles.modalSectionTitle}>Ubicación</Text>
                         <TouchableOpacity
                           activeOpacity={0.85}
@@ -1152,12 +1152,12 @@ const SolicitudesTallerScreen = () => {
                             paddingVertical: 5,
                             marginRight: 6,
                           }}>
-                          <MaterialCommunityIcons name="navigation" size={14} color="#FFFFFF" />
+                          <Icono de="mci" name="navigation" size={14} color="#FFFFFF" />
                           <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '800' }}>
                             Navegar
                           </Text>
                         </TouchableOpacity>
-                        <MaterialCommunityIcons
+                        <Icono de="mci"
                           name={openSections.ubicacion ? 'chevron-up' : 'chevron-down'}
                           size={18}
                           color="rgba(255,255,255,0.7)"
@@ -1196,9 +1196,9 @@ const SolicitudesTallerScreen = () => {
                         activeOpacity={0.85}
                         onPress={() => toggleSection('propuesta')}
                         style={[styles.modalSectionHeader, { backgroundColor: '#D97706' }]}>
-                        <MaterialCommunityIcons name="cash-check" size={17} color="#FFFFFF" />
+                        <Icono de="mci" name="cash-check" size={17} color="#FFFFFF" />
                         <Text style={styles.modalSectionTitle}>Propuesta del taller</Text>
-                        <MaterialCommunityIcons
+                        <Icono de="mci"
                           name={openSections.propuesta ? 'chevron-up' : 'chevron-down'}
                           size={18}
                           color="rgba(255,255,255,0.7)"
@@ -1235,9 +1235,9 @@ const SolicitudesTallerScreen = () => {
                     activeOpacity={0.85}
                     onPress={() => toggleSection('vehiculo')}
                     style={[styles.modalSectionHeader, { backgroundColor: '#DC2626' }]}>
-                    <MaterialCommunityIcons name="car-side" size={17} color="#FFFFFF" />
+                    <Icono de="mci" name="car-side" size={17} color="#FFFFFF" />
                     <Text style={styles.modalSectionTitle}>Vehículo</Text>
-                    <MaterialCommunityIcons
+                    <Icono de="mci"
                       name={openSections.vehiculo ? 'chevron-up' : 'chevron-down'}
                       size={18}
                       color="rgba(255,255,255,0.7)"
@@ -1329,7 +1329,7 @@ const SolicitudesTallerScreen = () => {
               <View style={styles.cotizacionCard}>
               <View style={styles.cotizacionHeader}>
                 <View style={styles.cotizacionIconWrap}>
-                  <MaterialCommunityIcons
+                  <Icono de="mci"
                     name="currency-usd"
                     size={28}
                     color={appColors.primary}
@@ -1575,7 +1575,7 @@ const SolicitudesTallerScreen = () => {
             style={styles.fullImageCloseBtn}
             onPress={closeFullImage}
             activeOpacity={0.9}>
-            <MaterialCommunityIcons name="close" size={28} color="#FFFFFF" />
+            <Icono de="mci" name="close" size={28} color="#FFFFFF" />
           </TouchableOpacity>
         </View>
       </Modal>

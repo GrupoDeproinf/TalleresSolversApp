@@ -12,7 +12,7 @@ import {
 // import MapView, {PROVIDER_GOOGLE, Marker} from 'react-native-maps';
 import Geolocation from '@react-native-community/geolocation';
 import { commonStyles } from '../../style/commonStyle.css';
-import Icons from 'react-native-vector-icons/FontAwesome'; // Asegúrate de importar el ícono que estás usando
+import {Icono} from '../../ui/Icono';
 
 import MapView, { Marker } from 'react-native-maps';
 
@@ -221,7 +221,7 @@ const MapComponent = ({ initialRegion, edit, returnFunction, useThisCoo }) => {
             },
           ]}
           onPress={() => validarUbicacion()}>
-          <Icons name="map-marker" size={15} color="#2D3261" />
+          <Icono de="fa" name="map-marker" size={15} color="#2D3261" />
           <Text
             style={[
               stylesImage.buttonText,
@@ -253,7 +253,7 @@ const MapComponent = ({ initialRegion, edit, returnFunction, useThisCoo }) => {
                 textAlign: 'center', // Centra el texto horizontalmente
               }}
             >
-              <Icons name="question-circle" size={18} color="#2D3261" style={{ marginRight: 0 }} /> {""}
+              <Icono de="fa" name="question-circle" enTexto size={18} color="#2D3261" style={{ marginRight: 0 }} /> {""}
               Haz clic en el mapa para marcar la ubicación del negocio
             </Text>
           </View>
@@ -300,7 +300,7 @@ const MapComponent = ({ initialRegion, edit, returnFunction, useThisCoo }) => {
                 returnFunction(initialRegion);
               }}
             >
-              {/* <Icons name="map-marker" size={15} color="#2D3261" /> */}
+              {/* <Icono de="fa" name="map-marker" size={15} color="#2D3261" /> */}
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -336,7 +336,7 @@ const MapComponent = ({ initialRegion, edit, returnFunction, useThisCoo }) => {
                 Alert.alert('Solvers Informa', "La ubicación fue tomada correctamente");
               }}
             >
-              <Icons name="map-marker" size={15} color="#FFF" /> {/* Ícono con color blanco */}
+              <Icono de="fa" name="map-marker" size={15} color="#FFF" /> {/* Ícono con color blanco */}
               <Text
                 style={[
                   stylesImage.buttonText,

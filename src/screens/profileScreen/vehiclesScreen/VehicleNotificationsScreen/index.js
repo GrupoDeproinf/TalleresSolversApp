@@ -11,10 +11,10 @@ import {
 } from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {ArrowLeft} from 'lucide-react-native';
-import Icons from 'react-native-vector-icons/FontAwesome5';
 import api from '../../../../../axiosInstance';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import BooleanPillToggle from '../BooleanPillToggle';
+import {Icono} from '../../../../ui/Icono';
 
 const VehicleNotificationsScreen = () => {
   const navigation = useNavigation();
@@ -253,7 +253,7 @@ const VehicleNotificationsScreen = () => {
         <View style={styles.infoCard}>
           <View style={styles.infoHeaderRow}>
             <View style={styles.infoIconWrap}>
-              <Icons name="bell" size={18} color="#FFD60A" />
+              <Icono de="fa5" name="bell" size={18} color="#FFD60A" />
             </View>
             <View style={styles.infoTextWrap}>
               <Text style={styles.infoCardTitle}>Centro de actividades</Text>
@@ -266,19 +266,19 @@ const VehicleNotificationsScreen = () => {
           <View style={styles.vehicleDataCard}>
             <View style={styles.vehiclePrimaryRow}>
               <View style={styles.plateChip}>
-                <Icons name="car-side" size={13} color="#FFD60A" style={styles.plateChipIcon} />
+                <Icono de="fa5" name="car-side" size={13} color="#FFD60A" style={styles.plateChipIcon} />
                 <Text style={styles.plateChipText} numberOfLines={1}>
                   {vehicleSummary.placa}
                 </Text>
               </View>
               <View style={styles.modelChip}>
-                <Icons name="car" size={12} color="#FFD60A" style={styles.kmChipIcon} />
+                <Icono de="fa5" name="car" size={12} color="#FFD60A" style={styles.kmChipIcon} />
                 <Text style={styles.kmChipText} numberOfLines={1}>
                   {vehicleSummary.marcaModelo}
                 </Text>
               </View>
               <View style={styles.kmChip}>
-                <Icons name="tachometer-alt" size={12} color="#FFD60A" style={styles.kmChipIcon} />
+                <Icono de="fa5" name="tachometer-alt" size={12} color="#FFD60A" style={styles.kmChipIcon} />
                 <Text style={styles.kmChipText} numberOfLines={1}>
                   {vehicleSummary.kilometrajeLabel}
                 </Text>
@@ -379,7 +379,7 @@ const VehicleNotificationsScreen = () => {
             <ActivityIndicator size="small" color="#FFFFFF" />
           ) : (
             <>
-              <Icons name="save" size={16} color="#FFFFFF" style={styles.saveButtonIcon} />
+              <Icono de="fa5" name="save" size={16} color="#FFFFFF" style={styles.saveButtonIcon} />
               <Text style={styles.saveButtonText}>Guardar cambios</Text>
             </>
           )}
@@ -399,7 +399,7 @@ const VehicleNotificationsScreen = () => {
             onPress={() => {}}
             style={styles.successModalCard}>
             <View style={styles.successIconWrap}>
-              <Icons name="check" size={28} color="#1F2344" />
+              <Icono de="fa5" name="check" size={28} color="#1F2344" />
             </View>
             <Text style={styles.successTitle}>¡Cambios guardados!</Text>
             <Text style={styles.successSubtitle}>

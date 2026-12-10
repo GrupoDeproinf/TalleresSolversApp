@@ -10,8 +10,8 @@ import {
   ActivityIndicator,
   StyleSheet,
 } from 'react-native';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors, fonts} from '../../ui/tokens';
+import {Icono} from '../../ui/Icono';
 
 // Alias del sistema visual único (src/ui/tokens.js).
 export const C = {
@@ -93,10 +93,10 @@ export const Field = ({
               style={s.eye}
               accessibilityRole="button"
               accessibilityLabel={hidden ? 'Mostrar contraseña' : 'Ocultar contraseña'}>
-              <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={22} color={C.muted} />
+              <Icono de="ion" name={hidden ? 'eye-outline' : 'eye-off-outline'} size={22} color={C.muted} />
             </TouchableOpacity>
           ) : ok ? (
-            <Ionicons name="checkmark-circle" size={22} color={C.ok} style={s.okIcon} />
+            <Icono de="ion" name="checkmark-circle" size={22} color={C.ok} style={s.okIcon} />
           ) : null}
         </View>
         {right}
@@ -152,7 +152,7 @@ export const Banner = ({type = 'error', text, actionLabel, onAction}) => {
       : {bg: C.errorBg, fg: C.error, icon: 'alert-circle'};
   return (
     <View style={[s.banner, {backgroundColor: palette.bg}]} accessibilityLiveRegion="polite">
-      <Ionicons name={palette.icon} size={20} color={palette.fg} />
+      <Icono de="ion" name={palette.icon} size={20} color={palette.fg} />
       <Text style={[s.bannerText, {color: palette.fg}]}>{text}</Text>
       {actionLabel ? (
         <TouchableOpacity onPress={onAction} style={s.bannerAction} accessibilityRole="button">

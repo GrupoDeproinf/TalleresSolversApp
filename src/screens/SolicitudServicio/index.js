@@ -27,7 +27,6 @@ import {
   Alert,
 } from 'react-native';
 import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { WebView } from 'react-native-webview';
 import Geolocation from '@react-native-community/geolocation';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
@@ -63,6 +62,7 @@ import {
 } from '../../ui';
 import styles from './style.css';
 import api from '../../../axiosInstance';
+import {Icono} from '../../ui/Icono';
 
 const MAPBOX_TOKEN = 'pk.eyJ1IjoibHVpcy1zb2x2ZXJzIiwiYSI6ImNtaTZla2k2ZzJxY3Yyam9sd3d4c2JoeDIifQ.za22tuYJ06Tf8mseJJMqmQ';
 
@@ -980,7 +980,7 @@ const SolicitudServicio = () => {
               style={styles.mapSheetCloseBtn}
               accessibilityRole="button"
               accessibilityLabel="Cerrar mapa">
-              <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+              <Icono de="mci" name="close" size={22} color="#FFFFFF" />
             </Pressable>
             <AppText variant="subtitle" color={colors.onNavy}>
               ¿Dónde está el carro?

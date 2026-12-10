@@ -20,8 +20,8 @@ import {
 // Respuesta al toque: se hunde un poco al presionar (120 ms, salida rápida).
 const SALIDA = Easing.bezier(0.23, 1, 0.32, 1);
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {brand} from '../../../ui/tokens';
+import {Icono} from '../../../ui/Icono';
 
 const GRIS = '#5B6478';
 const FONDO = '#F4F5F9';
@@ -66,7 +66,7 @@ const Opcion = ({
     ]}>
     <View style={s.tarjetaFila}>
       <View style={[s.icono, destacada ? s.iconoAmarillo : s.iconoMarino]}>
-        <MaterialCommunityIcons
+        <Icono de="mci"
           name={icono}
           size={30}
           color={destacada ? brand.navy : brand.yellow}
@@ -77,7 +77,7 @@ const Opcion = ({
         <Text style={s.titulo}>{titulo}</Text>
       </View>
       <View style={s.flecha}>
-        <MaterialCommunityIcons
+        <Icono de="mci"
           name="arrow-right"
           size={20}
           color={brand.navy}
@@ -88,7 +88,7 @@ const Opcion = ({
     <View style={s.ventajas}>
       {ventajas.map(v => (
         <View key={v} style={s.ventaja}>
-          <MaterialCommunityIcons
+          <Icono de="mci"
             name="check-circle"
             size={14}
             color={brand.navy}
