@@ -31,6 +31,8 @@ export default function useServiciosCercanos({location, ready, grupos}) {
   const [error, setError] = useState('');
   const [loadingMore, setLoadingMore] = useState(false);
   const requestId = useRef(0);
+  // Mientras se recarga no se pide la página siguiente: se mezclaría con la primera.
+  const recargando = useRef(false);
 
   const anyFilter = filters.near || filters.open || filters.rated;
 
@@ -58,10 +60,13 @@ export default function useServiciosCercanos({location, ready, grupos}) {
     [debouncedQuery, category, location, grupos, filters.domicilio],
   );
 
-  const reload = useCallback(async () => {
+  // `suave`: al deslizar para recargar se deja la lista a la vista (sin
+  // esqueletos) mientras llega la nueva.
+  const reload = useCallback(async ({suave = false} = {}) => {
     const id = ++requestId.current;
-    setStatus('loading');
+    if (!suave) setStatus('loading');
     setError('');
+    recargando.current = true;
     try {
       const size = anyFilter ? FILTERED_PAGE_SIZE : PAGE_SIZE;
       const list = await fetchPage(1, size);
@@ -76,6 +81,8 @@ export default function useServiciosCercanos({location, ready, grupos}) {
       setHasMore(false);
       setError(mensajeDeError(e, 'No pudimos cargar los servicios. Intenta de nuevo.'));
       setStatus('error');
+    } finally {
+      if (id === requestId.current) recargando.current = false;
     }
   }, [fetchPage, anyFilter]);
 
@@ -84,7 +91,7 @@ export default function useServiciosCercanos({location, ready, grupos}) {
   }, [ready, reload]);
 
   const loadMore = useCallback(async () => {
-    if (anyFilter || !hasMore || loadingMore || status !== 'ready') return;
+    if (anyFilter || !hasMore || loadingMore || status !== 'ready' || recargando.current) return;
     const id = requestId.current;
     setLoadingMore(true);
     try {
