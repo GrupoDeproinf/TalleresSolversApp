@@ -52,12 +52,7 @@ import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons2 from 'react-native-vector-icons/Ionicons';
-import Icons5 from 'react-native-vector-icons/AntDesign';
 
-import Icons3 from 'react-native-vector-icons/Fontisto';
-import Icons4 from 'react-native-vector-icons/Entypo';
 import api from '../../../../axiosInstance';
 import CheckBox from 'react-native-check-box';
 import { RadioButton } from 'react-native-paper';
@@ -73,6 +68,7 @@ import Geolocation from '@react-native-community/geolocation';
 import { Dropdown } from 'react-native-element-dropdown';
 import { sanitizeUserInfo } from '../../../utils/sanitizeUserInfo';
 import SeleccionCuenta from './SeleccionCuenta';
+import {Icono} from '../../../ui/Icono';
 
 
 
@@ -1311,7 +1307,7 @@ const SignUp = ({ navigation }) => {
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}>
-                <Icons name="image" size={32} color="#2D3261" />
+                <Icono de="fa" name="image" size={32} color="#2D3261" />
               </View>
             )}
           </View>
@@ -1332,7 +1328,7 @@ const SignUp = ({ navigation }) => {
                 },
               ]}
               onPress={() => openPhotoOptions('logo')}>
-              <Icons name="camera" size={16} color="#2D3261" />
+              <Icono de="fa" name="camera" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -1377,7 +1373,7 @@ const SignUp = ({ navigation }) => {
         onBlur={() => {
           setNombreTyping(false);
         }}
-        icon={<Icons name="user" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="user" size={20} color="#9BA6B8" />}
         style={{
           backgroundColor: '#F3F4F6',
           borderRadius: 10,
@@ -1437,7 +1433,7 @@ const SignUp = ({ navigation }) => {
             height: 52,
             paddingHorizontal: 12,
           }}>
-            <Icons name="id-card-o" size={20} color="#9BA6B8" />
+            <Icono de="fa" name="id-card-o" size={20} color="#9BA6B8" />
             <TextInput
               value={cedula}
               placeholder="Número de RIF"
@@ -1644,7 +1640,7 @@ const SignUp = ({ navigation }) => {
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <Icons2
+          <Icono de="ion"
             name={locationPicked ? 'location' : 'location-outline'}
             size={22}
             color={locationPicked ? '#16A34A' : '#2D3261'}
@@ -1719,7 +1715,7 @@ const SignUp = ({ navigation }) => {
           onBlur={() => {
             setDireccionTyping(false);
           }}
-          icon={<Icons name="map-marker" size={20} color="#9BA6B8" />}
+          icon={<Icono de="fa" name="map-marker" size={20} color="#9BA6B8" />}
           style={{
             backgroundColor: '#F3F4F6',
             borderRadius: 10,
@@ -1862,7 +1858,7 @@ const SignUp = ({ navigation }) => {
         onBlur={() => {
           setCallTyping(false);
         }}
-        icon={<Icons name="whatsapp" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="whatsapp" size={20} color="#9BA6B8" />}
         formCardMode={true}
       />
       {whatsError !== '' && (
@@ -1936,7 +1932,7 @@ const SignUp = ({ navigation }) => {
           setRegComercialTyping(false);
         }}
         keyboardType="numeric"
-        icon={<Icons name="id-card" size={20} color="#9BA6B8"/>}
+        icon={<Icono de="fa" name="id-card" size={20} color="#9BA6B8"/>}
         formCardMode={true}
       />
       {RegComercialError !== '' && (
@@ -1969,7 +1965,7 @@ const SignUp = ({ navigation }) => {
                 backgroundColor: isSelected ? '#2D3261' : '#F9FAFB',
                 gap: 8,
               }}>
-              <Icons2
+              <Icono de="ion"
                 name={opt.icon}
                 size={20}
                 color={isSelected ? '#FFD60A' : '#9CA3AF'}
@@ -2002,7 +1998,7 @@ const SignUp = ({ navigation }) => {
           validateCaracteristicas();
           setCaracteristicasTyping(false);
         }}
-        icon={<Icons name="wrench" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="wrench" size={20} color="#9BA6B8" />}
         formCardMode={true}
       />
       {CaracteristicasError !== '' && (
@@ -2025,7 +2021,7 @@ const SignUp = ({ navigation }) => {
         onBlur={() => {
           setExperienciaTyping(false);
         }}
-        icon={<Icons name="star" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="star" size={20} color="#9BA6B8" />}
         formCardMode={true}
       />
       {ExperienciaError !== '' && (
@@ -2127,7 +2123,7 @@ const SignUp = ({ navigation }) => {
           setLinkFacebook(text);
         }}
         onBlur={() => {}}
-        icon={<Icons name="facebook-square" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="facebook-square" size={20} color="#9BA6B8" />}
         formCardMode={true}
       />
       {LinkFacebookError !== '' && (
@@ -2142,7 +2138,7 @@ const SignUp = ({ navigation }) => {
           setLinkInstagram(text);
         }}
         onBlur={() => {}}
-        icon={<Icons name="instagram" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="instagram" size={20} color="#9BA6B8" />}
         formCardMode={true}
       />
       {LinkInstagramError !== '' && (
@@ -2157,7 +2153,7 @@ const SignUp = ({ navigation }) => {
           setLinkTiktok(text);
         }}
         onBlur={() => {}}
-        icon={<Icons name="rss-square" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="rss-square" size={20} color="#9BA6B8" />}
         formCardMode={true}
       />
       {LinkTiktokError !== '' && (
@@ -2180,7 +2176,7 @@ const SignUp = ({ navigation }) => {
         onBlur={() => {
           setseguroTyping(false);
         }}
-        icon={<Icons name="heart" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="heart" size={20} color="#9BA6B8" />}
         formCardMode={true}
       />
       {seguroError !== '' && (
@@ -2383,7 +2379,7 @@ const SignUp = ({ navigation }) => {
                 },
               ]}
               onPress={() => openPhotoOptions('rifIdFiscal')}>
-              <Icons name="file-text-o" size={16} color="#2D3261" />
+              <Icono de="fa" name="file-text-o" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2446,7 +2442,7 @@ const SignUp = ({ navigation }) => {
                 },
               ]}
               onPress={() => openPhotoOptions('permisoOperacion')}>
-              <Icons name="file-text-o" size={16} color="#2D3261" />
+              <Icono de="fa" name="file-text-o" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2509,7 +2505,7 @@ const SignUp = ({ navigation }) => {
                 },
               ]}
               onPress={() => openPhotoOptions('logotipoNegocio')}>
-              <Icons name="image" size={16} color="#2D3261" />
+              <Icono de="fa" name="image" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2569,7 +2565,7 @@ const SignUp = ({ navigation }) => {
                 },
               ]}
               onPress={() => openPhotoOptions('frente')}>
-              <Icons name="camera" size={16} color="#2D3261" />
+              <Icono de="fa" name="camera" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2632,7 +2628,7 @@ const SignUp = ({ navigation }) => {
                 },
               ]}
               onPress={() => openPhotoOptions('interna')}>
-              <Icons name="camera" size={16} color="#2D3261" />
+              <Icono de="fa" name="camera" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -3533,7 +3529,7 @@ const SignUp = ({ navigation }) => {
                           alignItems: 'center',
                           justifyContent: 'center',
                         }}>
-                        <Icons name="user" size={34} color="#2D3261" />
+                        <Icono de="fa" name="user" size={34} color="#2D3261" />
                       </View>
                     )}
                   </View>
@@ -3554,7 +3550,7 @@ const SignUp = ({ navigation }) => {
                         },
                       ]}
                       onPress={() => openPhotoOptions('logo')}>
-                      <Icons name="camera" size={16} color="#2D3261" />
+                      <Icono de="fa" name="camera" size={16} color="#2D3261" />
                       <Text
                         style={[
                           stylesImage.buttonText,
@@ -3630,7 +3626,7 @@ const SignUp = ({ navigation }) => {
                     }
                   }}
                   onBlur={() => setNombreTyping(false)}
-                  icon={<Icons name="user" size={20} color="#9BA6B8" />}
+                  icon={<Icono de="fa" name="user" size={20} color="#9BA6B8" />}
                   formCardMode={true}
                 />
                 {NombreError !== '' && (
@@ -3685,7 +3681,7 @@ const SignUp = ({ navigation }) => {
                       height: 52,
                       paddingHorizontal: 12,
                     }}>
-                      <Icons name="id-card-o" size={20} color="#9BA6B8" />
+                      <Icono de="fa" name="id-card-o" size={20} color="#9BA6B8" />
                       <TextInput
                         value={cedula}
                         placeholder="Número de cédula"
@@ -4005,7 +4001,7 @@ const SignUp = ({ navigation }) => {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-              <Icons2 name="close" size={20} color="#FFFFFF" />
+              <Icono de="ion" name="close" size={20} color="#FFFFFF" />
             </TouchableOpacity>
             <Text
               style={{
@@ -4056,7 +4052,7 @@ const SignUp = ({ navigation }) => {
                 style={termsStyles.closeBtn}
                 onPress={() => setTermsVisible(false)}
               >
-                <Icons2 name="close" size={22} color="#1D1E56" />
+                <Icono de="ion" name="close" size={22} color="#1D1E56" />
               </TouchableOpacity>
             </View>
 
@@ -4128,7 +4124,7 @@ const SignUp = ({ navigation }) => {
                   onHandleChange();
                 }}
               >
-                <Icons2 name="checkmark-circle-outline" size={18} color="#1D1E56" style={{ marginRight: 6 }} />
+                <Icono de="ion" name="checkmark-circle-outline" size={18} color="#1D1E56" style={{ marginRight: 6 }} />
                 <Text style={termsStyles.acceptBtnText}>Acepto y continuar</Text>
               </TouchableOpacity>
             </View>
@@ -4184,7 +4180,7 @@ const SignUp = ({ navigation }) => {
                   alignItems: 'center', justifyContent: 'center',
                   marginBottom: 10,
                 }}>
-                  <Icons2 name="document-attach-outline" size={26} color="#FFD60A" />
+                  <Icono de="ion" name="document-attach-outline" size={26} color="#FFD60A" />
                 </View>
                 <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>
                   Documento
@@ -4207,7 +4203,7 @@ const SignUp = ({ navigation }) => {
                   alignItems: 'center', justifyContent: 'center',
                   marginBottom: 10,
                 }}>
-                  <Icons2 name="images-outline" size={26} color="#FFD60A" />
+                  <Icono de="ion" name="images-outline" size={26} color="#FFD60A" />
                 </View>
                 <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>
                   Galería
@@ -4230,7 +4226,7 @@ const SignUp = ({ navigation }) => {
                   alignItems: 'center', justifyContent: 'center',
                   marginBottom: 10,
                 }}>
-                  <Icons2 name="camera-outline" size={26} color="#FFD60A" />
+                  <Icono de="ion" name="camera-outline" size={26} color="#FFD60A" />
                 </View>
                 <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>
                   Cámara

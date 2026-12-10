@@ -21,10 +21,9 @@ import {
   UIManager,
   View,
 } from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {C} from './ui';
 import {NOMBRE_AREA} from '../../utils/areasServicio';
+import {Icono} from '../../ui/Icono';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -160,12 +159,12 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
         accessibilityLabel={`${servicio}${esDestacada ? ', especialidad destacada' : ''}${bloqueada ? ', llegaste al máximo de tu plan' : ''}`}
         style={[s.pildora, sel && s.pildoraSel, esDestacada && s.pildoraDestacada, bloqueada && s.pildoraBloqueada]}>
         {esDestacada ? (
-          <MaterialCommunityIcons name="crown" size={14} color={MARINO} style={{marginRight: 5}} />
+          <Icono de="mci" name="crown" size={14} color={MARINO} style={{marginRight: 5}} />
         ) : sel ? (
-          <Ionicons name="checkmark" size={14} color="#FFFFFF" style={{marginRight: 4}} />
+          <Icono de="ion" name="checkmark" size={14} color="#FFFFFF" style={{marginRight: 4}} />
         ) : null}
         <Text style={[s.pildoraTexto, sel && s.pildoraTextoSel, esDestacada && s.pildoraTextoDestacada]}>{servicio}</Text>
-        {personalizado && sel ? <Ionicons name="close" size={14} color={esDestacada ? MARINO : '#FFFFFF'} style={{marginLeft: 4}} /> : null}
+        {personalizado && sel ? <Icono de="ion" name="close" size={14} color={esDestacada ? MARINO : '#FFFFFF'} style={{marginLeft: 4}} /> : null}
       </Burbuja>
     );
   };
@@ -173,7 +172,7 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
   return (
     <View>
       <View style={s.buscador}>
-        <Ionicons name="search" size={20} color={C.muted} />
+        <Icono de="ion" name="search" size={20} color={C.muted} />
         <TextInput
           style={s.buscadorInput}
           placeholder="Buscar servicio (frenos, aceite, batería…)"
@@ -185,7 +184,7 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
         />
         {busqueda ? (
           <Pressable onPress={() => setBusqueda('')} hitSlop={10} accessibilityLabel="Borrar búsqueda">
-            <Ionicons name="close-circle" size={20} color={C.muted} />
+            <Icono de="ion" name="close-circle" size={20} color={C.muted} />
           </Pressable>
         ) : null}
       </View>
@@ -212,7 +211,7 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
               onPress={() => alternarArea(g.id)}
               accessibilityLabel={g.nombre}
               style={[s.area, sel && s.areaSel]}>
-              <MaterialCommunityIcons name={g.icono || 'tools'} size={28} color={sel ? MARINO : AMARILLO} />
+              <Icono de="mci" name={g.icono || 'tools'} size={28} color={sel ? MARINO : AMARILLO} />
               <Text style={[s.areaTexto, sel && s.areaTextoSel]} numberOfLines={2}>
                 {CORTO[g.id] || g.nombre}
               </Text>
@@ -245,7 +244,7 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
       ) : null}
       {avisoTope ? (
         <View style={s.avisoTope} accessibilityLiveRegion="polite">
-          <Ionicons name="information-circle" size={18} color={MARINO} />
+          <Icono de="ion" name="information-circle" size={18} color={MARINO} />
           <Text style={s.avisoTopeTexto}>
             Ya elegiste {tope}, el máximo de tu plan gratuito. Quita uno para elegir otro.
           </Text>
@@ -259,7 +258,7 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
           return (
             <View key={g.id} style={s.bloque}>
               <View style={s.bloqueCab}>
-                <MaterialCommunityIcons name={g.icono || 'tools'} size={18} color={MARINO} />
+                <Icono de="mci" name={g.icono || 'tools'} size={18} color={MARINO} />
                 <Text style={s.bloqueTitulo}>{g.nombre}</Text>
               </View>
               <View style={s.nube}>
@@ -274,7 +273,7 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
                     }}
                     accessibilityLabel={`Agregar otro servicio en ${g.nombre}`}
                     style={[s.pildora, s.pildoraOtro]}>
-                    <Ionicons name="add" size={15} color={MARINO} style={{marginRight: 3}} />
+                    <Icono de="ion" name="add" size={15} color={MARINO} style={{marginRight: 3}} />
                     <Text style={[s.pildoraTexto, {color: MARINO}]}>Otro</Text>
                   </Burbuja>
                 )}
@@ -304,7 +303,7 @@ const SelectorEspecialidades = ({grupos, areas, especialidades, onChange, maximo
 
       {destacada ? (
         <View style={s.destacada}>
-          <MaterialCommunityIcons name="crown" size={16} color={MARINO} />
+          <Icono de="mci" name="crown" size={16} color={MARINO} />
           <Text style={s.destacadaTexto}>
             Especialidad destacada: <Text style={{fontWeight: '800'}}>{destacada.servicio}</Text>
           </Text>

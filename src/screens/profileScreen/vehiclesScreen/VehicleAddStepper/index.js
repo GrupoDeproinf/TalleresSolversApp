@@ -24,15 +24,13 @@ import {Dropdown} from 'react-native-element-dropdown';
 import DatePicker from 'react-native-date-picker';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
-import Icons from 'react-native-vector-icons/FontAwesome';
-import IconsFA5 from 'react-native-vector-icons/FontAwesome5';
-import Icons2 from 'react-native-vector-icons/Ionicons';
 import appColors from '../../../../themes/appColors';
 import api from '../../../../../axiosInstance';
 import vehicleFormStyles from '../VehicleFormModal/style.css';
 import BooleanPillToggle from '../BooleanPillToggle';
 // Los vencimientos se leen del documento: se escriben (el calendario queda como opción).
 import FechaInput from '../../../../ui/FechaInput';
+import {Icono} from '../../../../ui/Icono';
 
 const TIPO_VEHICULO_OPTIONS_FALLBACK = [
   {label: 'Automóvil', value: 'Automóvil'},
@@ -1645,7 +1643,7 @@ const VehicleAddStepper = () => {
           hitSlop={{top: 4, bottom: 4, left: 4, right: 4}}
           android_ripple={{color: 'rgba(255,255,255,0.15)'}}
           accessibilityLabel="Pantalla completa">
-          <IconsFA5 name="expand-arrows-alt" size={12} color="#FFD60A" solid />
+          <Icono de="fa5" name="expand-arrows-alt" size={12} color="#FFD60A" solid />
         </Pressable>
         <Pressable
           style={styles.docChangePhotoBtn}
@@ -1653,7 +1651,7 @@ const VehicleAddStepper = () => {
           hitSlop={{top: 4, bottom: 4, left: 4, right: 4}}
           android_ripple={{color: 'rgba(255,255,255,0.15)'}}
           accessibilityLabel="Cambiar foto">
-          <IconsFA5 name="camera" size={12} color="#FFD60A" solid />
+          <Icono de="fa5" name="camera" size={12} color="#FFD60A" solid />
         </Pressable>
         <TouchableOpacity
           style={styles.docRemoveX}
@@ -1661,7 +1659,7 @@ const VehicleAddStepper = () => {
           hitSlop={{top: 6, bottom: 6, left: 6, right: 6}}
           accessibilityRole="button"
           accessibilityLabel="Quitar foto">
-          <Icons name="times" size={15} color="#FFD60A" />
+          <Icono de="fa" name="times" size={15} color="#FFD60A" />
         </TouchableOpacity>
       </View>
     );
@@ -1959,7 +1957,7 @@ const VehicleAddStepper = () => {
             <View style={styles.escaneoCard}>
               <View style={styles.escaneoHeader}>
                 <View style={styles.escaneoIcon}>
-                  <IconsFA5 name="camera" size={18} color="#1F2344" />
+                  <Icono de="fa5" name="camera" size={18} color="#1F2344" />
                 </View>
                 <View style={{flex: 1}}>
                   <Text style={styles.escaneoTitle}>Llénalo con una foto</Text>
@@ -2197,7 +2195,7 @@ const VehicleAddStepper = () => {
                   <View key={section.key} style={styles.techSectionCard}>
                     <View style={styles.techSectionHeader}>
                       <View style={styles.techSectionIconWrap}>
-                        <Icons name={section.icon} size={16} color="#FFD60A" />
+                        <Icono de="fa" name={section.icon} size={16} color="#FFD60A" />
                       </View>
                       <Text style={styles.techSectionTitle}>{section.title}</Text>
                     </View>
@@ -2224,14 +2222,14 @@ const VehicleAddStepper = () => {
                                       activeOpacity={0.85}
                                       style={styles.pressureIconButton}
                                       onPress={() => changePressure('front', -1)}>
-                                      <Icons name="minus" size={14} color="#FFD60A" />
+                                      <Icono de="fa" name="minus" size={14} color="#FFD60A" />
                                     </TouchableOpacity>
                                     <Text style={styles.pressureValueText}>{pressure.front} PSI</Text>
                                     <TouchableOpacity
                                       activeOpacity={0.85}
                                       style={styles.pressureIconButton}
                                       onPress={() => changePressure('front', 1)}>
-                                      <Icons name="plus" size={14} color="#FFD60A" />
+                                      <Icono de="fa" name="plus" size={14} color="#FFD60A" />
                                     </TouchableOpacity>
                                   </View>
                                 </View>
@@ -2243,14 +2241,14 @@ const VehicleAddStepper = () => {
                                       activeOpacity={0.85}
                                       style={styles.pressureIconButton}
                                       onPress={() => changePressure('rear', -1)}>
-                                      <Icons name="minus" size={14} color="#FFD60A" />
+                                      <Icono de="fa" name="minus" size={14} color="#FFD60A" />
                                     </TouchableOpacity>
                                     <Text style={styles.pressureValueText}>{pressure.rear} PSI</Text>
                                     <TouchableOpacity
                                       activeOpacity={0.85}
                                       style={styles.pressureIconButton}
                                       onPress={() => changePressure('rear', 1)}>
-                                      <Icons name="plus" size={14} color="#FFD60A" />
+                                      <Icono de="fa" name="plus" size={14} color="#FFD60A" />
                                     </TouchableOpacity>
                                   </View>
                                 </View>
@@ -2712,7 +2710,7 @@ const VehicleAddStepper = () => {
                     borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                   <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                     alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                    <Icons2 name={icon} size={26} color="#FFD60A" />
+                    <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                   </View>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                 </TouchableOpacity>

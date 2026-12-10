@@ -18,13 +18,12 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons2 from 'react-native-vector-icons/Ionicons';
 import { Dropdown } from 'react-native-element-dropdown';
 import DatePicker from 'react-native-date-picker';
 import appColors from '../../../../themes/appColors';
 import styles from './style.css';
 import api from '../../../../../axiosInstance';
+import {Icono} from '../../../../ui/Icono';
 
 const TIPO_VEHICULO_OPTIONS_FALLBACK = [
   { label: 'Automóvil', value: 'Automóvil' },
@@ -410,7 +409,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
               </Text>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-              <Icons name="times" size={16} color="#FFFFFF" />
+              <Icono de="fa" name="times" size={16} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
           <ScrollView
@@ -431,7 +430,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                   </View>
                   <Text style={styles.stepTitle}>Información del vehículo</Text>
                 </View>
-                <Icons
+                <Icono de="fa"
                   name={expandedSteps[1] ? 'chevron-up' : 'chevron-down'}
                   size={20}
                   color={appColors?.primary}
@@ -555,7 +554,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                   </View>
                   <Text style={styles.stepTitle}>Servicios</Text>
                 </View>
-                <Icons
+                <Icono de="fa"
                   name={expandedSteps[2] ? 'chevron-up' : 'chevron-down'}
                   size={20}
                   color={appColors?.primary}
@@ -585,7 +584,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                         <Text style={[styles.dateInputText, !form.ultimo_lavado && styles.dateInputPlaceholder]} numberOfLines={1}>
                           {formatDateDisplay(form.ultimo_lavado) || 'Fecha'}
                         </Text>
-                        <Icons name="calendar-o" size={18} color="#9CA3AF" />
+                        <Icono de="fa" name="calendar-o" size={18} color="#9CA3AF" />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -599,7 +598,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                         <Text style={[styles.dateInputText, !form.ultimo_cambio_bujias_filtro && styles.dateInputPlaceholder]} numberOfLines={1}>
                           {formatDateDisplay(form.ultimo_cambio_bujias_filtro) || 'Fecha'}
                         </Text>
-                        <Icons name="calendar-o" size={18} color="#9CA3AF" />
+                        <Icono de="fa" name="calendar-o" size={18} color="#9CA3AF" />
                       </TouchableOpacity>
                     </View>
                     <View style={[styles.field, styles.rowHalf]}>
@@ -611,7 +610,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                         <Text style={[styles.dateInputText, !form.proximo_cambio_aceite && styles.dateInputPlaceholder]} numberOfLines={1}>
                           {formatDateDisplay(form.proximo_cambio_aceite) || 'Fecha'}
                         </Text>
-                        <Icons name="calendar-o" size={18} color="#9CA3AF" />
+                        <Icono de="fa" name="calendar-o" size={18} color="#9CA3AF" />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -637,7 +636,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                         <Text style={[styles.dateInputText, !form.ultimo_cambio_pila_gasolina && styles.dateInputPlaceholder]} numberOfLines={1}>
                           {formatDateDisplay(form.ultimo_cambio_pila_gasolina) || 'Fecha'}
                         </Text>
-                        <Icons name="calendar-o" size={18} color="#9CA3AF" />
+                        <Icono de="fa" name="calendar-o" size={18} color="#9CA3AF" />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -651,7 +650,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                         <Text style={[styles.dateInputText, !form.ultima_vez_gasolina && styles.dateInputPlaceholder]} numberOfLines={1}>
                           {formatDateDisplay(form.ultima_vez_gasolina) || 'Fecha'}
                         </Text>
-                        <Icons name="calendar-o" size={18} color="#9CA3AF" />
+                        <Icono de="fa" name="calendar-o" size={18} color="#9CA3AF" />
                       </TouchableOpacity>
                     </View>
                     <View style={[styles.field, styles.rowHalf]}>
@@ -663,7 +662,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                         <Text style={[styles.dateInputText, !form.ultima_vez_alineacion && styles.dateInputPlaceholder]} numberOfLines={1}>
                           {formatDateDisplay(form.ultima_vez_alineacion) || 'Fecha'}
                         </Text>
-                        <Icons name="calendar-o" size={18} color="#9CA3AF" />
+                        <Icono de="fa" name="calendar-o" size={18} color="#9CA3AF" />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -719,7 +718,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                   </View>
                   <Text style={styles.stepTitle}>Imagen</Text>
                 </View>
-                <Icons
+                <Icono de="fa"
                   name={expandedSteps[3] ? 'chevron-up' : 'chevron-down'}
                   size={20}
                   color={appColors?.primary}
@@ -741,12 +740,12 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                             style={styles.imageRemoveBtn}
                             onPress={clearVehicleImage}
                             hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
-                            <Icons name="times-circle" size={28} color="#E53935" />
+                            <Icono de="fa" name="times-circle" size={28} color="#E53935" />
                           </TouchableOpacity>
                         </View>
                       ) : (
                         <View style={styles.imagePlaceholder}>
-                          <Icons name="camera" size={40} color="#9CA3AF" />
+                          <Icono de="fa" name="camera" size={40} color="#9CA3AF" />
                           <Text style={styles.imagePlaceholderText}>Toca para cargar una foto</Text>
                         </View>
                       )}
@@ -843,7 +842,7 @@ const VehicleFormModal = ({ visible, onClose, onSubmit, initialValues }) => {
                     borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                   <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                     alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                    <Icons2 name={icon} size={26} color="#FFD60A" />
+                    <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                   </View>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                 </TouchableOpacity>

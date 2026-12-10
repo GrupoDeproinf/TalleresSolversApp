@@ -6,7 +6,7 @@ import appColors from '../../themes/appColors';
 import { useValues } from '../../../App';
 import LinearGradient from 'react-native-linear-gradient';
 import { windowHeight } from '../../themes/appConstant';
-import Icons from 'react-native-vector-icons/Entypo';
+import {Icono} from '../../ui/Icono';
 
 const TextInputs = ({
   title,
@@ -148,7 +148,7 @@ const TextInputs = ({
             />
             {showPass === true && (
               <TouchableOpacity onPress={changePassValue} style={{ marginLeft: 6 }}>
-                <Icons name="eye" size={22} color="#2D3261" />
+                <Icono de="ent" name="eye" size={22} color="#2D3261" />
               </TouchableOpacity>
             )}
           </View>
@@ -249,7 +249,7 @@ const TextInputs = ({
                   onPress={changePassValue}
                   style={{ marginRight: 10 }}>
                   <View>
-                    <Icons name="eye" size={23} color="#2D3261" />
+                    <Icono de="ent" name="eye" size={23} color="#2D3261" />
                   </View>
                 </TouchableOpacity>
               ) : null}

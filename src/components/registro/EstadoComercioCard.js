@@ -3,8 +3,8 @@
 // "En espera de documentos".
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {C, PrimaryButton} from './ui';
+import {Icono} from '../../ui/Icono';
 
 // Tiempo que se le promete al taller. Ajustar si el equipo de revisión cambia.
 export const TIEMPO_REVISION = '1 a 2 días hábiles';
@@ -80,7 +80,7 @@ const EstadoComercioCard = ({user, onSubirDocumentos, onCorregir, style}) => {
   return (
     <View style={[st.card, {borderColor: e.fg}, style]} accessibilityRole="summary">
       <View style={[st.head, {backgroundColor: e.bg}]}>
-        <Ionicons name={e.icon} size={22} color={e.fg} />
+        <Icono de="ion" name={e.icon} size={22} color={e.fg} />
         <Text style={[st.title, {color: e.fg}]}>{e.titulo}</Text>
       </View>
       <Text style={st.body}>{cuerpo}</Text>

@@ -36,14 +36,10 @@ import { RadioButton, Button } from 'react-native-paper';
 import { Picker } from '@react-native-picker/picker';
 import api from '../../../../axiosInstance';
 
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons2 from 'react-native-vector-icons/FontAwesome5';
 import CheckBox from 'react-native-check-box';
-import Icons4 from 'react-native-vector-icons/Entypo';
 
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
-import IconsIon from 'react-native-vector-icons/Ionicons';
 import { Buffer } from 'buffer';
 
 import notImageFound from '../../../assets/noimageold.jpeg';
@@ -54,6 +50,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import {splitDocumentId} from '../../../utils/documentId';
 import { sanitizeUserInfo } from '../../../utils/sanitizeUserInfo';
 import { olvidarModo } from '../../../utils/modoApp';
+import {Icono} from '../../../ui/Icono';
 
 
 const TallerProfileScreen = ({ navigation }) => {
@@ -662,7 +659,7 @@ const TallerProfileScreen = ({ navigation }) => {
               onBlur={() => {
                 setNombreTyping(false);
               }}
-              icon={<Icons name="user" size={20} color="#9BA6B8" />}
+              icon={<Icono de="fa" name="user" size={20} color="#9BA6B8" />}
             />
             {NombreError !== '' && (
               <Text style={styles.errorStyle}>{NombreError}</Text>
@@ -762,7 +759,7 @@ const TallerProfileScreen = ({ navigation }) => {
                       setcedulaTyping(false);
                     }}
                     keyboardType="numeric"
-                    icon={<Icons name="id-card-o" size={20} color="#9BA6B8" />}
+                    icon={<Icono de="fa" name="id-card-o" size={20} color="#9BA6B8" />}
                     style={{
                       height: 50, // Altura para el TextInput
                       borderWidth: 1, // Borde alrededor del TextInput
@@ -798,7 +795,7 @@ const TallerProfileScreen = ({ navigation }) => {
               onBlur={() => {
                 setDireccionTyping(false);
               }}
-              icon={<Icons name="map-marker" size={20} color="#9BA6B8" />}
+              icon={<Icono de="fa" name="map-marker" size={20} color="#9BA6B8" />}
             />
             {DireccionError !== '' && (
               <Text style={styles.errorStyle}>{DireccionError}</Text>
@@ -1001,7 +998,7 @@ const TallerProfileScreen = ({ navigation }) => {
               validateCaracteristicas();
               setCaracteristicasTyping(false);
             }}
-            icon={<Icons name="wrench" size={20} color="#9BA6B8" />}
+            icon={<Icono de="fa" name="wrench" size={20} color="#9BA6B8" />}
           />
           {CaracteristicasError !== '' && (
             <Text style={styles.errorStyle}>{CaracteristicasError}</Text>
@@ -1047,7 +1044,7 @@ const TallerProfileScreen = ({ navigation }) => {
             onBlur={() => {
               setExperienciaTyping(false);
             }}
-            icon={<Icons name="star" size={20} color="#9BA6B8" />}
+            icon={<Icono de="fa" name="star" size={20} color="#9BA6B8" />}
           />
           {ExperienciaError !== '' && (
             <Text style={styles.errorStyle}>{ExperienciaError}</Text>
@@ -1069,7 +1066,7 @@ const TallerProfileScreen = ({ navigation }) => {
             onBlur={() => {
               // setLinkFacebookTyping(false);
             }}
-            icon={<Icons name="facebook-square" size={20} color="#9BA6B8" />}
+            icon={<Icono de="fa" name="facebook-square" size={20} color="#9BA6B8" />}
           />
           {LinkFacebookError !== '' && (
             <Text style={styles.errorStyle}>{LinkFacebookError}</Text>
@@ -1091,7 +1088,7 @@ const TallerProfileScreen = ({ navigation }) => {
             onBlur={() => {
               // setLinkInstagramTyping(false);
             }}
-            icon={<Icons name="instagram" size={20} color="#9BA6B8" />}
+            icon={<Icono de="fa" name="instagram" size={20} color="#9BA6B8" />}
           />
           {LinkInstagramError !== '' && (
             <Text style={styles.errorStyle}>{LinkInstagramError}</Text>
@@ -1113,7 +1110,7 @@ const TallerProfileScreen = ({ navigation }) => {
             onBlur={() => {
               // setLinkTiktokTyping(false);
             }}
-            icon={<Icons2 name="tiktok" size={20} color="#9BA6B8" />}
+            icon={<Icono de="fa5" name="tiktok" size={20} color="#9BA6B8" />}
           />
           {LinkTiktokError !== '' && (
             <Text style={styles.errorStyle}>{LinkTiktokError}</Text>
@@ -1160,7 +1157,7 @@ const TallerProfileScreen = ({ navigation }) => {
             onBlur={() => {
               setseguroTyping(false);
             }}
-            icon={<Icons name="heart" size={20} color="#9BA6B8" />}
+            icon={<Icono de="fa" name="heart" size={20} color="#9BA6B8" />}
           />
           {seguroError !== '' && (
             <Text style={styles.errorStyle}>{seguroError}</Text>
@@ -1216,7 +1213,7 @@ const TallerProfileScreen = ({ navigation }) => {
                     borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                   <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                     alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                    <IconsIon name={icon} size={26} color="#FFD60A" />
+                    <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                   </View>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                 </TouchableOpacity>

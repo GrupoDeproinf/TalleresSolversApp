@@ -18,12 +18,12 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useFocusEffect} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import api from '../../../axiosInstance';
 import {colors, brand, fonts, radius, shadow, MAX_FONT_SCALE} from '../../ui/tokens';
 import {estadoComercio} from '../../components/registro/EstadoComercioCard';
 import {datosPerfilDesdeUsuario, pendientesDelPerfil, listaLegible} from '../../utils/perfilPendiente';
 import {contarSolicitudesNuevas, publicarSolicitudesNuevas} from '../../utils/solicitudesNuevas';
+import {Icono} from '../../ui/Icono';
 
 const T = props => <Text maxFontSizeMultiplier={MAX_FONT_SCALE} {...props} />;
 
@@ -48,7 +48,7 @@ const ESTADO = {
 const Metrica = ({icono, valor, etiqueta, nota, notaSube}) => (
   <View style={st.metrica}>
     <View style={st.metricaIcono}>
-      <Ionicons name={icono} size={18} color={brand.navy} />
+      <Icono de="ion" name={icono} size={18} color={brand.navy} />
     </View>
     <T style={st.metricaValor}>{valor}</T>
     <T style={st.metricaEtiqueta}>{etiqueta}</T>
@@ -61,14 +61,14 @@ const Metrica = ({icono, valor, etiqueta, nota, notaSube}) => (
 const Accion = ({icono, titulo, detalle, onPress, punto}) => (
   <TouchableOpacity style={st.accion} onPress={onPress} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel={titulo}>
     <View style={st.accionIcono}>
-      <Ionicons name={icono} size={20} color={brand.navy} />
+      <Icono de="ion" name={icono} size={20} color={brand.navy} />
       {punto ? <View style={st.punto} /> : null}
     </View>
     <View style={{flex: 1}}>
       <T style={st.accionTitulo}>{titulo}</T>
       {detalle ? <T style={st.accionDetalle}>{detalle}</T> : null}
     </View>
-    <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+    <Icono de="ion" name="chevron-forward" size={18} color={colors.muted} />
   </TouchableOpacity>
 );
 
@@ -78,7 +78,7 @@ const Pendiente = ({icono, numero, titulo, detalle, boton, onPress}) => (
   <TouchableOpacity style={st.pendiente} onPress={onPress} activeOpacity={0.88} accessibilityRole="button" accessibilityLabel={`${titulo}. ${boton}`}>
     <View style={st.pendienteFila}>
       <View style={st.pendienteIcono}>
-        <Ionicons name={icono} size={22} color={brand.yellow} />
+        <Icono de="ion" name={icono} size={22} color={brand.yellow} />
         {numero ? (
           <View style={st.pendienteNumero}>
             <T style={st.pendienteNumeroTexto} maxFontSizeMultiplier={1}>{numero > 9 ? '9+' : numero}</T>
@@ -92,7 +92,7 @@ const Pendiente = ({icono, numero, titulo, detalle, boton, onPress}) => (
     </View>
     <View style={st.pendienteBoton}>
       <T style={st.pendienteBotonTexto}>{boton}</T>
-      <Ionicons name="arrow-forward" size={16} color={brand.yellow} />
+      <Icono de="ion" name="arrow-forward" size={16} color={brand.yellow} />
     </View>
   </TouchableOpacity>
 );
@@ -187,7 +187,7 @@ const TallerInicio = ({navigation, route}) => {
               style={st.volver}
               accessibilityRole="button"
               accessibilityLabel="Volver">
-              <Ionicons name="chevron-back" size={22} color={brand.navy} />
+              <Icono de="ion" name="chevron-back" size={22} color={brand.navy} />
             </TouchableOpacity>
           ) : null}
           <T style={st.heroSaludo}>{comoEstadisticas ? 'Estadísticas' : 'Tu negocio'}</T>
@@ -196,7 +196,7 @@ const TallerInicio = ({navigation, route}) => {
           </T>
           {chip ? (
             <View style={[st.chip, {backgroundColor: chip.bg}]}>
-              <Ionicons name={chip.icono} size={15} color={chip.fg} />
+              <Icono de="ion" name={chip.icono} size={15} color={chip.fg} />
               <T style={[st.chipTexto, {color: chip.fg}]}>{chip.texto}</T>
             </View>
           ) : null}

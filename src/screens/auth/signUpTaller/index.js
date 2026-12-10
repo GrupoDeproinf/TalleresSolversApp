@@ -28,8 +28,6 @@ import Geolocation from '@react-native-community/geolocation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Dropdown} from 'react-native-element-dropdown';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import api from '../../../../axiosInstance';
 import {C, Field, PrimaryButton, Banner, Chip, Card, StepHeader} from '../../../components/registro/ui';
 import TermsModal from '../../../components/registro/TermsModal';
@@ -58,6 +56,7 @@ import useDisponibilidad, {MSG_CORREO_EXISTE, MSG_TELEFONO_EXISTE} from '../../.
 import IrALogin from '../../../components/registro/IrALogin';
 import {mostrarTelefono} from '../../../utils/telefono';
 import {iniciarSesionTrasRegistro, obtenerTokenPushSeguro} from '../../../utils/authSession';
+import {Icono} from '../../../ui/Icono';
 
 const DRAFT_KEY = '@registroTallerDraft';
 // Identificador anónimo del borrador, para el aviso de registro incompleto.
@@ -881,7 +880,7 @@ const SignUpTaller = ({navigation}) => {
               <Image source={{uri: file.uri}} style={st.docThumb} />
             ) : (
               <View style={[st.docThumb, st.docThumbEmpty]}>
-                <Ionicons name={file ? 'document-text' : d.required ? 'camera-outline' : 'add'} size={24} color={file ? C.ok : C.muted} />
+                <Icono de="ion" name={file ? 'document-text' : d.required ? 'camera-outline' : 'add'} size={24} color={file ? C.ok : C.muted} />
               </View>
             )}
             <View style={{flex: 1, marginHorizontal: 12}}>
@@ -924,7 +923,7 @@ const SignUpTaller = ({navigation}) => {
             </View>
             {file ? (
               <TouchableOpacity onPress={() => quitarDoc(d.key)} style={st.docAction} accessibilityLabel={`Quitar ${d.label}`}>
-                <Ionicons name="trash-outline" size={22} color={C.error} />
+                <Icono de="ion" name="trash-outline" size={22} color={C.error} />
               </TouchableOpacity>
             ) : (
               <TouchableOpacity onPress={() => setPickerFor(d.key)} style={st.docAction} accessibilityLabel={`Subir ${d.label}`}>
@@ -1018,12 +1017,12 @@ const SignUpTaller = ({navigation}) => {
           <TouchableOpacity onPress={() => setMapVisible(true)} activeOpacity={0.9} accessibilityRole="button" accessibilityLabel="Ajustar el pin en el mapa">
             <Image source={{uri: mapaEstaticoUrl(f.lat, f.lng)}} style={st.mapImg} resizeMode="cover" />
             <View style={st.mapAjustar}>
-              <Ionicons name="move" size={14} color={C.navy} />
+              <Icono de="ion" name="move" size={14} color={C.navy} />
               <Text style={st.mapAjustarText}>Ajustar pin</Text>
             </View>
           </TouchableOpacity>
           <View style={st.mapPie}>
-            <Ionicons name="location" size={18} color={C.ok} />
+            <Icono de="ion" name="location" size={18} color={C.ok} />
             <Text style={[st.mapSub, {flex: 1, marginLeft: 8, marginTop: 0}]}>
               {buscandoDireccion
                 ? 'Buscando la dirección…'
@@ -1049,7 +1048,7 @@ const SignUpTaller = ({navigation}) => {
             return (
               <TouchableOpacity key={`${sug.lat},${sug.lng}`} style={[st.sugRow, activa && {borderColor: C.ok}]}
                 onPress={() => elegirSugerencia(sug)} accessibilityRole="button">
-                <Ionicons name={activa ? 'radio-button-on' : 'radio-button-off'} size={18} color={activa ? C.ok : C.muted} />
+                <Icono de="ion" name={activa ? 'radio-button-on' : 'radio-button-off'} size={18} color={activa ? C.ok : C.muted} />
                 <Text style={st.sugText} numberOfLines={2}>{sug.texto}</Text>
               </TouchableOpacity>
             );
@@ -1059,11 +1058,11 @@ const SignUpTaller = ({navigation}) => {
 
       <View style={st.mapAcciones}>
         <TouchableOpacity style={st.mapAccion} onPress={usarMiUbicacion} disabled={ubicando} accessibilityRole="button">
-          {ubicando ? <ActivityIndicator size="small" color={C.navy} /> : <Ionicons name="navigate" size={18} color={C.navy} />}
+          {ubicando ? <ActivityIndicator size="small" color={C.navy} /> : <Icono de="ion" name="navigate" size={18} color={C.navy} />}
           <Text style={st.mapAccionText}>{ubicando ? 'Ubicando…' : 'Estoy en el taller'}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[st.mapAccion, {marginLeft: 8}]} onPress={() => setMapVisible(true)} accessibilityRole="button">
-          <Ionicons name="map-outline" size={18} color={C.navy} />
+          <Icono de="ion" name="map-outline" size={18} color={C.navy} />
           <Text style={st.mapAccionText}>{tienePin ? 'Mover en el mapa' : 'Marcar en el mapa'}</Text>
         </TouchableOpacity>
       </View>
@@ -1118,7 +1117,7 @@ const SignUpTaller = ({navigation}) => {
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
       <View style={st.topBar}>
         <TouchableOpacity onPress={atras} style={st.topBtn} accessibilityRole="button" accessibilityLabel="Atrás">
-          <Ionicons name="chevron-back" size={26} color={C.navy} />
+          <Icono de="ion" name="chevron-back" size={26} color={C.navy} />
         </TouchableOpacity>
         <Text style={st.topTitle}>Registra tu negocio</Text>
         <View style={st.topBtn} />
@@ -1154,7 +1153,7 @@ const SignUpTaller = ({navigation}) => {
               ...(DOCS.find(d => d.key === pickerFor)?.pdf ? [['pdf', 'document-outline', 'Subir PDF']] : []),
             ].map(([src, icon, label]) => (
               <TouchableOpacity key={src} style={st.sheetItem} onPress={() => elegirDoc(src)} accessibilityRole="button">
-                <Ionicons name={icon} size={24} color={C.navy} />
+                <Icono de="ion" name={icon} size={24} color={C.navy} />
                 <Text style={st.sheetText}>{label}</Text>
               </TouchableOpacity>
             ))}

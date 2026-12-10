@@ -51,16 +51,14 @@ import api from '../../../axiosInstance';
 import { Picker } from '@react-native-picker/picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons2 from 'react-native-vector-icons/FontAwesome5';
 
 import notImageFound from '../../assets/noimageold.jpeg';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
-import IconsIon from 'react-native-vector-icons/Ionicons';
 import { Buffer } from 'buffer';
 import { Dropdown } from 'react-native-element-dropdown';
 import {MODALIDADES, modalidadDe, modalidadDeServicio} from '../../utils/perfilNegocio';
+import {Icono} from '../../ui/Icono';
 
 const FormTaller = () => {
   const [isSelected, setSelection] = useState(false);
@@ -855,7 +853,7 @@ const FormTaller = () => {
               { top: insets.top + windowHeight(2) },
             ]}>
             <View style={{ transform: [{ scale: imageRTLStyle }] }}>
-              <Icons name="angle-left" size={22} color="#FFD60A" />
+              <Icono de="fa" name="angle-left" size={22} color="#FFD60A" />
             </View>
           </TouchableOpacity>
         )}
@@ -924,7 +922,7 @@ const FormTaller = () => {
                       resizeMode="contain"
                     />
                     <View style={styles.formPhotoPlaceholderIconWrap}>
-                      <Icons name="camera" size={36} color="#1F2344" />
+                      <Icono de="fa" name="camera" size={36} color="#1F2344" />
                     </View>
                     <Text style={styles.formPhotoPlaceholderTitle}>
                       Aún no hay foto
@@ -951,10 +949,10 @@ const FormTaller = () => {
                       activeOpacity={0.85}
                       accessibilityLabel="Quitar la foto"
                       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                      <Icons name="trash-o" size={14} color="#FFD60A" />
+                      <Icono de="fa" name="trash-o" size={14} color="#FFD60A" />
                     </TouchableOpacity>
                     <View style={[styles.formPhotoCellBadge, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }]}>
-                      <Icons name="camera" size={11} color="#FFFFFF" />
+                      <Icono de="fa" name="camera" size={11} color="#FFFFFF" />
                       <Text style={[styles.formPhotoCellBadgeText, { marginLeft: 5 }]}>Cambiar foto</Text>
                     </View>
                   </TouchableOpacity>
@@ -1043,7 +1041,7 @@ const FormTaller = () => {
                 setNombreError(text.trim() === '' ? 'Nombre es requerido' : '');
               }}
               onBlur={() => {}}
-              icon={<Icons name="gears" size={20} color="#64748B" />}
+              icon={<Icono de="fa" name="gears" size={20} color="#64748B" />}
             />
 
             <TouchableOpacity
@@ -1056,7 +1054,7 @@ const FormTaller = () => {
               accessibilityRole="checkbox"
               accessibilityState={{checked: porConsultar}}
               accessibilityLabel="Precio por consultar">
-              <Icons name={porConsultar ? 'check-square' : 'square-o'} size={22} color="#1D1E56" />
+              <Icono de="fa" name={porConsultar ? 'check-square' : 'square-o'} size={22} color="#1D1E56" />
               <View style={{flex: 1, marginLeft: 10}}>
                 <Text style={stylesConsultar.titulo}>Precio por consultar</Text>
                 <Text style={stylesConsultar.ayuda}>Si depende del carro o del trabajo. El conductor te escribe para pedir el precio.</Text>
@@ -1080,7 +1078,7 @@ const FormTaller = () => {
                 );
               }}
               onBlur={() => {}}
-              icon={<Icons name="money" size={20} color="#64748B" />}
+              icon={<Icono de="fa" name="money" size={20} color="#64748B" />}
               keyboardType="numeric"
             />
             )}
@@ -1101,7 +1099,7 @@ const FormTaller = () => {
                 );
               }}
               onBlur={() => {}}
-              icon={<Icons name="file-text" size={20} color="#64748B" />}
+              icon={<Icono de="fa" name="file-text" size={20} color="#64748B" />}
             />
 
             <TextInputs
@@ -1117,7 +1115,7 @@ const FormTaller = () => {
                 );
               }}
               onBlur={() => {}}
-              icon={<Icons name="file-text-o" size={20} color="#64748B" />}
+              icon={<Icono de="fa" name="file-text-o" size={20} color="#64748B" />}
             />
 
             {modalidadNegocio === 'ambos' ? (
@@ -1167,7 +1165,7 @@ const FormTaller = () => {
                     { flexDirection: viewRTLStyle },
                   ]}>
                   <View style={styles.formPublishIconCircle}>
-                    <Icons name="eye" size={18} color="#1F2344" />
+                    <Icono de="fa" name="eye" size={18} color="#1F2344" />
                   </View>
                   <View style={styles.formPublishHeaderText}>
                     <Text
@@ -1263,7 +1261,7 @@ const FormTaller = () => {
           onPress={() => onHandleChange('Aprobar')}
           activeOpacity={0.88}
           disabled={isButtonDisabled}>
-          <Icons name="save" size={20} color="#FFD60A" />
+          <Icono de="fa" name="save" size={20} color="#FFD60A" />
           <Text style={styles.formFooterBtnText}>Guardar cambios</Text>
         </TouchableOpacity>
       </View>
@@ -1279,7 +1277,7 @@ const FormTaller = () => {
               <Text style={stylesModal.headerChipText}>CONFIRMACIÓN</Text>
             </View>
             <View style={stylesModal.modalIconCircle}>
-              <Icons name="save" size={24} color="#1F2344" />
+              <Icono de="fa" name="save" size={24} color="#1F2344" />
             </View>
             <Text style={stylesModal.modalTitle}>¿Guardar cambios?</Text>
             <Text style={stylesModal.modalSubtitle}>
@@ -1303,7 +1301,7 @@ const FormTaller = () => {
                 onPress={onConfirm}
                 disabled={isButtonDisabled}
                 activeOpacity={0.88}>
-                <Icons name="check" size={18} color="#FFD60A" />
+                <Icono de="fa" name="check" size={18} color="#FFD60A" />
                 <Text style={stylesModal.buttonTextPrimary}>Sí, guardar</Text>
               </TouchableOpacity>
             </View>
@@ -1322,7 +1320,7 @@ const FormTaller = () => {
               <Text style={stylesModal.headerChipText}>TU PLAN</Text>
             </View>
             <View style={stylesModal.modalIconCircle}>
-              <Icons name="exclamation-triangle" size={24} color="#1F2344" />
+              <Icono de="fa" name="exclamation-triangle" size={24} color="#1F2344" />
             </View>
             <Text style={stylesModal.modalTitle}>Límite de servicios</Text>
             <Text style={stylesModal.modalBody}>
@@ -1340,7 +1338,7 @@ const FormTaller = () => {
                 style={[stylesModal.buttonPrimary, { flex: 1 }]}
                 onPress={gotoPlans}
                 activeOpacity={0.88}>
-                <Icons name="arrow-right" size={16} color="#FFD60A" />
+                <Icono de="fa" name="arrow-right" size={16} color="#FFD60A" />
                 <Text style={stylesModal.buttonTextPrimary}>Ir a planes</Text>
               </TouchableOpacity>
             </View>
@@ -1379,7 +1377,7 @@ const FormTaller = () => {
                     borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                   <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                     alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                    <IconsIon name={icon} size={26} color="#FFD60A" />
+                    <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                   </View>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                 </TouchableOpacity>

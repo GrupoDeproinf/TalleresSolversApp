@@ -40,14 +40,10 @@ import api from '../../../axiosInstance';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons3 from 'react-native-vector-icons/FontAwesome5';
 
-import Icons4 from 'react-native-vector-icons/FontAwesome6';
 
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
-import Icons2 from 'react-native-vector-icons/Ionicons';
 import { Buffer } from 'buffer';
 
 import DatePicker from 'react-native-date-picker';
@@ -56,6 +52,7 @@ import { windowHeight } from '../../themes/appConstant';
 
 import { Dropdown } from 'react-native-element-dropdown';
 import {mezclarConModo} from '../../utils/modoApp';
+import {Icono} from '../../ui/Icono';
 
 
 
@@ -646,7 +643,7 @@ const ReportarPago = ({ navigation }) => {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-              <Icons name="chevron-left" size={16} color="#FFD60A" />
+              <Icono de="fa" name="chevron-left" size={16} color="#FFD60A" />
             </TouchableOpacity>
             <Text
               style={{
@@ -710,17 +707,17 @@ const ReportarPago = ({ navigation }) => {
                                 : styles.paymentIconDefault,
                             ]}>
                             {item.tipo_pago === 'Efectivo' ? (
-                              <Icons3
+                              <Icono de="fa5"
                                 name="money-bill"
                                 size={24}
                                 color="#1F2344"
                               />
                             ) : item.tipo_pago === 'Pago Móvil' ? (
-                              <Icons name="mobile" size={30} color="#1F2344" />
+                              <Icono de="fa" name="mobile" size={30} color="#1F2344" />
                             ) : item.tipo_pago === 'Transferencia' ? (
-                              <Icons name="exchange" size={24} color="#1F2344" />
+                              <Icono de="fa" name="exchange" size={24} color="#1F2344" />
                             ) : (
-                              <Icons name="credit-card" size={24} color="#1F2344" />
+                              <Icono de="fa" name="credit-card" size={24} color="#1F2344" />
                             )}
                           </View>
 
@@ -889,7 +886,7 @@ const ReportarPago = ({ navigation }) => {
           style={styles.pieBoton}
           accessibilityRole="button"
           activeOpacity={0.85}>
-          <Icons name="send" size={16} color="#1F2344" />
+          <Icono de="fa" name="send" size={16} color="#1F2344" />
           <Text style={styles.pieBotonTexto}>Reportar pago</Text>
         </TouchableOpacity>
       </View>
@@ -903,7 +900,7 @@ const ReportarPago = ({ navigation }) => {
         onRequestClose={() => { }} // Esto previene que se cierre tocando fuera
         value={
           <View>
-            <Icons3
+            <Icono de="fa5"
               name="check-circle"
               size={80}
               color="#28a745"
@@ -1004,7 +1001,7 @@ const ReportarPago = ({ navigation }) => {
                       <TouchableOpacity
                         style={[stylesImage.button, styles.uploadButton]}
                         onPress={() => openPhotoOptions('comprobante')}>
-                        <Icons3 name="money-bill" size={15} color="#2D3261" />
+                        <Icono de="fa5" name="money-bill" size={15} color="#2D3261" />
                         <Text style={[stylesImage.buttonText, styles.uploadButtonText]}>
                           Comprobante de Pago
                         </Text>
@@ -1100,7 +1097,7 @@ const ReportarPago = ({ navigation }) => {
                       <TouchableOpacity
                         style={[stylesImage.button, styles.uploadButton]}
                         onPress={() => openPhotoOptions('comprobante')}>
-                        <Icons3 name="money-bill" size={15} color="#2D3261" />
+                        <Icono de="fa5" name="money-bill" size={15} color="#2D3261" />
                         <Text style={[stylesImage.buttonText, styles.uploadButtonText]}>
                           Comprobante de Pago
                         </Text>
@@ -1345,7 +1342,7 @@ const ReportarPago = ({ navigation }) => {
                       <TouchableOpacity
                         style={[stylesImage.button, styles.uploadButton]}
                         onPress={() => openPhotoOptions('comprobante')}>
-                        <Icons3 name="money-bill" size={15} color="#2D3261" />
+                        <Icono de="fa5" name="money-bill" size={15} color="#2D3261" />
                         <Text style={[stylesImage.buttonText, styles.uploadButtonText]}>
                           Comprobante de Pago
                         </Text>
@@ -1736,7 +1733,7 @@ const ReportarPago = ({ navigation }) => {
                     activeOpacity={0.9}
                     style={[styles.modalActionBtn, styles.modalActionBtnReport]}
                     onPress={() => ReportarPagoData()}>
-                    <Icons
+                    <Icono de="fa"
                       name="send"
                       size={16}
                       color="#1F2344"
@@ -1777,7 +1774,7 @@ const ReportarPago = ({ navigation }) => {
                             borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                           <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                             alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                            <Icons2 name={icon} size={26} color="#FFD60A" />
+                            <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                           </View>
                           <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                         </TouchableOpacity>

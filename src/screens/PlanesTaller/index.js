@@ -15,8 +15,8 @@ import api from '../../../axiosInstance';
 import { useValues } from '../../../App';
 import styles, { DARK_BLUE, YELLOW } from './style.css';
 import moment from 'moment';
-import Icons from 'react-native-vector-icons/FontAwesome5';
 import epStyles from '../profileScreen/editProfile/style.css';
+import {Icono} from '../../ui/Icono';
 
 /** Precios casi cero (p. ej. 1e-16) se muestran como 0. */
 export const formatSubscriptionPriceDisplay = monto => {
@@ -296,7 +296,7 @@ const PlanesContainer = () => {
           {taller.cantidad_servicios != null && (
             <View style={styles.serviciosStrip}>
               <View style={styles.serviciosStripIconWrap}>
-                <Icons name="tools" size={14} color={DARK_BLUE} />
+                <Icono de="fa5" name="tools" size={14} color={DARK_BLUE} />
               </View>
               <Text style={styles.serviciosStripText}>
                 {' '}
@@ -312,7 +312,7 @@ const PlanesContainer = () => {
             <View style={styles.datesRow}>
               <View style={styles.dateCell}>
                 <View style={styles.dateCellIcon}>
-                  <Icons
+                  <Icono de="fa5"
                     name="calendar-check"
                     size={16}
                     color={DARK_BLUE}
@@ -326,7 +326,7 @@ const PlanesContainer = () => {
               <View style={styles.dateDivider} />
               <View style={styles.dateCell}>
                 <View style={styles.dateCellIcon}>
-                  <Icons
+                  <Icono de="fa5"
                     name="calendar-day"
                     size={16}
                     color={DARK_BLUE}
@@ -340,7 +340,7 @@ const PlanesContainer = () => {
             </View>
             <View style={[styles.infoRow, styles.infoRowLast]}>
               <View style={styles.infoIconWrap}>
-                <Icons name="clock" size={18} color={DARK_BLUE} />
+                <Icono de="fa5" name="clock" size={18} color={DARK_BLUE} />
               </View>
               <View style={styles.infoTextCol}>
                 <Text style={styles.infoLabel}>Duración del plan</Text>
@@ -393,7 +393,7 @@ const PlanesContainer = () => {
             style={epStyles.signUpLikeHeaderBackBtn}
             accessibilityRole="button"
             accessibilityLabel="Volver">
-            <Icons name="chevron-left" size={20} color={YELLOW} />
+            <Icono de="fa5" name="chevron-left" size={20} color={YELLOW} />
           </TouchableOpacity>
           <View
             style={epStyles.signUpLikeHeaderTitleSlot}
@@ -433,7 +433,7 @@ const PlanesContainer = () => {
         ) : (
           <View style={styles.emptyWrap}>
             <View style={styles.emptyIconCircle}>
-              <Icons name="layer-group" size={36} color={DARK_BLUE} />
+              <Icono de="fa5" name="layer-group" size={36} color={DARK_BLUE} />
             </View>
             <Text style={styles.emptyTitle}>Aún no hay planes</Text>
             <Text style={styles.emptySubtitle}>

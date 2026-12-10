@@ -33,9 +33,7 @@ import { external } from '../style/external.css';
 import LinearGradient from 'react-native-linear-gradient';
 import { useValues } from '../../App';
 import { windowHeight, windowWidth } from '../themes/appConstant';
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons3 from 'react-native-vector-icons/FontAwesome5';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import {Icono} from '../ui/Icono';
 // import Icons2 from 'react-native-vector-icons/Entypo';
 
 
@@ -73,7 +71,7 @@ const EmergencyModalContent = ({ onClose, onSolicitarServicio, checkingActiveSol
           alignItems: 'center',
           marginBottom: 14,
         }}>
-        <MaterialCommunityIcons name="car-emergency" size={40} color="#E6A800" />
+        <Icono de="mci" name="car-emergency" size={40} color="#E6A800" />
       </View>
       <Text
         style={{
@@ -120,7 +118,7 @@ const EmergencyModalContent = ({ onClose, onSolicitarServicio, checkingActiveSol
             alignItems: 'center',
             marginRight: 12,
           }}>
-          <MaterialCommunityIcons name="wrench-outline" size={22} color="#2D3261" />
+          <Icono de="mci" name="wrench-outline" size={22} color="#2D3261" />
         </View>
         <View style={{ flex: 1 }}>
           <Text
@@ -163,7 +161,7 @@ const EmergencyModalContent = ({ onClose, onSolicitarServicio, checkingActiveSol
             alignItems: 'center',
             marginRight: 12,
           }}>
-          <MaterialCommunityIcons name="tow-truck" size={22} color="#E56A1A" />
+          <Icono de="mci" name="tow-truck" size={22} color="#E56A1A" />
         </View>
         <View style={{ flex: 1 }}>
           <Text
@@ -234,7 +232,7 @@ const ActiveSolicitudBlockedModalContent = ({ onGoToMisSolicitudes, onClose }) =
           alignItems: 'center',
           marginBottom: 12,
         }}>
-        <MaterialCommunityIcons name="alert-circle-check-outline" size={38} color="#E6A800" />
+        <Icono de="mci" name="alert-circle-check-outline" size={38} color="#E6A800" />
       </View>
       <Text
         style={{
@@ -377,7 +375,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
             alignItems: 'center',
             marginBottom: 12,
           }}>
-          <MaterialCommunityIcons name="car-side" size={32} color="#2D3261" />
+          <Icono de="mci" name="car-side" size={32} color="#2D3261" />
         </View>
         <Text
           style={{
@@ -458,7 +456,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
               elevation: 5,
             }}
             activeOpacity={0.85}>
-            <MaterialCommunityIcons
+            <Icono de="mci"
               name="car-side"
               size={18}
               color="#FFD60A"
@@ -498,7 +496,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
                     alignItems: 'center',
                     marginRight: 12,
                   }}>
-                  <MaterialCommunityIcons
+                  <Icono de="mci"
                     name="car-hatchback"
                     size={24}
                     color={isSelected ? '#2D3261' : '#6B7280'}
@@ -519,7 +517,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
                   </Text>
                 </View>
                 {isSelected && (
-                  <MaterialCommunityIcons name="check-circle" size={24} color="#2D3261" />
+                  <Icono de="mci" name="check-circle" size={24} color="#2D3261" />
                 )}
               </TouchableOpacity>
             );
@@ -715,7 +713,7 @@ const EmergenciaScreen = ({ navigation, route }) => {
             backgroundColor: 'rgba(0,0,0,0.5)',
             borderRadius: 24,
           }}>
-          <MaterialCommunityIcons name="arrow-left" size={24} color="#fff" />
+          <Icono de="mci" name="arrow-left" size={24} color="#fff" />
         </TouchableOpacity>
         <RadioSelector />
       </View>
@@ -827,9 +825,9 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
         activeOpacity={0.8}
         style={tabStyles.centerBtn}>
         {isServicios ? (
-          <Icons3 name="tools" size={26} color="#1F2344" />
+          <Icono de="fa5" name="tools" size={26} color="#1F2344" />
         ) : (
-          <MaterialCommunityIcons name="car-emergency" size={30} color="#1F2344" />
+          <Icono de="mci" name="car-emergency" size={30} color="#1F2344" />
         )}
       </TouchableOpacity>
       <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={tabStyles.centerLabel}>
@@ -981,9 +979,9 @@ const MyTabs = () => {
         component={HomeScreen}
         options={{
           tabBarLabel: 'Home',
-          tabBarIcon: () => <Icons name="home" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="home" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="home" size={30} color="#2D3261" />
+            <Icono de="fa" name="home" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1012,9 +1010,9 @@ const MyTabs = () => {
         component={ServiciosContainer}
         options={{
           tabBarLabel: 'Servicios',
-          tabBarIcon: () => <Icons3 name="tools" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa5" name="tools" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons3 name="tools" size={30} color="#2D3261" />
+            <Icono de="fa5" name="tools" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1024,9 +1022,9 @@ const MyTabs = () => {
         component={TalleresContainer}
         options={{
           tabBarLabel: 'Talleres',
-          tabBarIcon: () => <Icons name="car" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="car" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="car" size={30} color="#2D3261" />
+            <Icono de="fa" name="car" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1059,9 +1057,9 @@ const MyTabsCliente = () => {
           component={HomeScreen}
           options={{
             tabBarLabel: 'Home',
-            tabBarIcon: () => <Icons name="home" size={30} color="#9BA6B8" />,
+            tabBarIcon: () => <Icono de="fa" name="home" size={30} color="#9BA6B8" />,
             activeTabBarIcon: () => (
-              <Icons name="home" size={30} color="#2D3261" />
+              <Icono de="fa" name="home" size={30} color="#2D3261" />
             ),
           }}
         />
@@ -1072,10 +1070,10 @@ const MyTabsCliente = () => {
           options={{
             tabBarLabel: 'Solicitudes',
             tabBarIcon: () => (
-              <MaterialCommunityIcons name="clipboard-text-outline" size={26} color="#9BA6B8" />
+              <Icono de="mci" name="clipboard-text-outline" size={26} color="#9BA6B8" />
             ),
             activeTabBarIcon: () => (
-              <MaterialCommunityIcons name="clipboard-text" size={26} color="#2D3261" />
+              <Icono de="mci" name="clipboard-text" size={26} color="#2D3261" />
             ),
           }}
         />
@@ -1132,9 +1130,9 @@ const MyTabsTaller = ({initialRouteName = 'HomeScreen'}) => {
         component={TallerInicio}
         options={{
           tabBarLabel: 'Home',
-          tabBarIcon: () => <Icons name="home" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="home" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="home" size={30} color="#2D3261" />
+            <Icono de="fa" name="home" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1154,9 +1152,9 @@ const MyTabsTaller = ({initialRouteName = 'HomeScreen'}) => {
         component={ServiciosContainer}
         options={{
           tabBarLabel: 'Servicios',
-          tabBarIcon: () => <Icons3 name="tools" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa5" name="tools" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons3 name="tools" size={30} color="#2D3261" />
+            <Icono de="fa5" name="tools" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1167,10 +1165,10 @@ const MyTabsTaller = ({initialRouteName = 'HomeScreen'}) => {
         options={{
           tabBarLabel: 'Solicitudes',
           tabBarIcon: () => (
-            <MaterialCommunityIcons name="clipboard-text-outline" size={26} color="#9BA6B8" />
+            <Icono de="mci" name="clipboard-text-outline" size={26} color="#9BA6B8" />
           ),
           activeTabBarIcon: () => (
-            <MaterialCommunityIcons name="clipboard-text" size={26} color="#2D3261" />
+            <Icono de="mci" name="clipboard-text" size={26} color="#2D3261" />
           ),
         }}
       />
@@ -1205,9 +1203,9 @@ const MyTabsTallerPendiente = () => {
         component={TallerInicio}
         options={{
           tabBarLabel: 'Home',
-          tabBarIcon: () => <Icons name="home" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="home" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="home" size={30} color="#2D3261" />
+            <Icono de="fa" name="home" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1226,9 +1224,9 @@ const MyTabsTallerPendiente = () => {
         component={ServiciosContainer}
         options={{
           tabBarLabel: 'Servicios',
-          tabBarIcon: () => <Icons3 name="tools" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa5" name="tools" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons3 name="tools" size={30} color="#2D3261" />
+            <Icono de="fa5" name="tools" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1239,10 +1237,10 @@ const MyTabsTallerPendiente = () => {
         options={{
           tabBarLabel: 'Solicitudes',
           tabBarIcon: () => (
-            <MaterialCommunityIcons name="clipboard-text-outline" size={26} color="#9BA6B8" />
+            <Icono de="mci" name="clipboard-text-outline" size={26} color="#9BA6B8" />
           ),
           activeTabBarIcon: () => (
-            <MaterialCommunityIcons name="clipboard-text" size={26} color="#2D3261" />
+            <Icono de="mci" name="clipboard-text" size={26} color="#2D3261" />
           ),
         }}
       />
@@ -1254,9 +1252,9 @@ const MyTabsTallerPendiente = () => {
         component={RadioSelector}
         options={{
           tabBarLabel: 'Radio Talleres',
-          tabBarIcon: () => <Icons name="map" size={27} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="map" size={27} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="map" size={27} color="#2D3261" />
+            <Icono de="fa" name="map" size={27} color="#2D3261" />
           ),
         }}
       /> */}
@@ -1290,9 +1288,9 @@ const MyTabsAdmin = () => {
         component={HomeScreen}
         options={{
           tabBarLabel: 'Home',
-          tabBarIcon: () => <Icons name="home" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="home" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="home" size={30} color="#2D3261" />
+            <Icono de="fa" name="home" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1321,9 +1319,9 @@ const MyTabsAdmin = () => {
         component={ServiciosContainer}
         options={{
           tabBarLabel: 'Servicios',
-          tabBarIcon: () => <Icons3 name="tools" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa5" name="tools" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons3 name="tools" size={30} color="#2D3261" />
+            <Icono de="fa5" name="tools" size={30} color="#2D3261" />
           ),
         }}
       /> */}
@@ -1333,9 +1331,9 @@ const MyTabsAdmin = () => {
         component={TalleresContainer}
         options={{
           tabBarLabel: 'Talleres',
-          tabBarIcon: () => <Icons name="car" size={30} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="car" size={30} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="car" size={30} color="#2D3261" />
+            <Icono de="fa" name="car" size={30} color="#2D3261" />
           ),
         }}
       />
@@ -1345,9 +1343,9 @@ const MyTabsAdmin = () => {
         component={RadioSelector}
         options={{
           tabBarLabel: 'Radio Talleres',
-          tabBarIcon: () => <Icons name="map" size={27} color="#9BA6B8" />,
+          tabBarIcon: () => <Icono de="fa" name="map" size={27} color="#9BA6B8" />,
           activeTabBarIcon: () => (
-            <Icons name="map" size={27} color="#2D3261" />
+            <Icono de="fa" name="map" size={27} color="#2D3261" />
           ),
         }}
       /> */}

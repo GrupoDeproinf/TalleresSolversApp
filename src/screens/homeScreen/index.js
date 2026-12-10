@@ -64,7 +64,6 @@ import useServiciosCercanos, {
   NEAR_KM,
   PAGE_SIZE,
 } from './useServiciosCercanos';
-import Icons from 'react-native-vector-icons/FontAwesome5';
 import {
   fetchHomeDueMaintenanceAlerts,
   shouldShowMaintenancePopupModal,
@@ -78,6 +77,7 @@ import {
   snoozeReminder,
   markKmUpdated,
 } from '../../utils/homeReminderPolicy';
+import {Icono} from '../../ui/Icono';
 
 const readUidFromStorage = async () => {
   try {
@@ -1142,7 +1142,7 @@ const HomeScreen = () => {
                 <Pressable onPress={Keyboard.dismiss}>
                   <View style={vehicleReminderStyles.kmModalHeader}>
                     <View style={vehicleReminderStyles.kmModalHeaderIcon}>
-                      <Icons name="road" size={20} color="#FFD60A" />
+                      <Icono de="fa5" name="road" size={20} color="#FFD60A" />
                     </View>
                     <Text style={vehicleReminderStyles.kmModalTitle}>Actualizar kilometraje</Text>
                     <Text style={vehicleReminderStyles.kmModalSubtitle}>
@@ -1221,7 +1221,7 @@ const HomeScreen = () => {
             onPress={() => {}}
             style={vehicleReminderStyles.kmSuccessModalCard}>
             <View style={vehicleReminderStyles.kmSuccessIconWrap}>
-              <Icons name="check" size={28} color="#1F2344" />
+              <Icono de="fa5" name="check" size={28} color="#1F2344" />
             </View>
             <Text style={vehicleReminderStyles.kmSuccessTitle}>¡Kilometraje actualizado!</Text>
             <Text style={vehicleReminderStyles.kmSuccessSubtitle}>

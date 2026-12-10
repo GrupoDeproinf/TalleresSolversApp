@@ -9,14 +9,14 @@ import {
   View,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import api from '../../../axiosInstance';
 import appColors from '../../themes/appColors';
+import {Icono} from '../../ui/Icono';
 
 const InfoRow = ({ icon, label, value }) => (
   <View style={styles.infoRow}>
     <View style={styles.infoIconWrap}>
-      <MaterialCommunityIcons name={icon} size={16} color={appColors.primary} />
+      <Icono de="mci" name={icon} size={16} color={appColors.primary} />
     </View>
     <View style={{ flex: 1 }}>
       <Text style={styles.infoLabel}>{label}</Text>
@@ -79,14 +79,14 @@ const TallerInfoScreen = ({ route, navigation }) => {
           activeOpacity={0.85}
           onPress={() => navigation.goBack()}
           style={styles.backBtn}>
-          <MaterialCommunityIcons name="arrow-left" size={22} color="#1F2344" />
+          <Icono de="mci" name="arrow-left" size={22} color="#1F2344" />
         </TouchableOpacity>
 
         <View style={styles.avatarWrap}>
           {tallerData?.foto_perfil ? (
             <Image source={{ uri: tallerData.foto_perfil }} style={styles.avatar} />
           ) : (
-            <MaterialCommunityIcons name="storefront-outline" size={30} color="#1F2344" />
+            <Icono de="mci" name="storefront-outline" size={30} color="#1F2344" />
           )}
         </View>
 
@@ -102,7 +102,7 @@ const TallerInfoScreen = ({ route, navigation }) => {
           </View>
         ) : error ? (
           <View style={styles.centerCard}>
-            <MaterialCommunityIcons name="alert-circle-outline" size={42} color="#B91C1C" />
+            <Icono de="mci" name="alert-circle-outline" size={42} color="#B91C1C" />
             <Text style={styles.errorText}>{error}</Text>
             <TouchableOpacity style={styles.retryBtn} onPress={fetchTallerData} activeOpacity={0.9}>
               <Text style={styles.retryBtnText}>Reintentar</Text>

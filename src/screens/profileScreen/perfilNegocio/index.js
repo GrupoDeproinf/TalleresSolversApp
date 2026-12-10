@@ -23,7 +23,6 @@ import {Avatar} from '../../../ui/cuenta';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Dropdown} from 'react-native-element-dropdown';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import api from '../../../../axiosInstance';
 import {C, Field, PrimaryButton, Banner, Chip} from '../../../components/registro/ui';
 import MetodosPago, {METODOS_PAGO, CAMPOS_PAGO, datosParaEnviar} from '../../../components/registro/MetodosPago';
@@ -32,6 +31,7 @@ import {validarNombre, validarTelefono, normalizarTelefono} from '../../../compo
 import {OPCIONES_HORA, parseHorarios} from '../../../utils/taller';
 import PhoneInput from '../../../ui/PhoneInput';
 import {pendientesDelPerfil} from '../../../utils/perfilPendiente';
+import {Icono} from '../../../ui/Icono';
 
 const ESTADOS = [
   'Amazonas', 'Anzoátegui', 'Apure', 'Aragua', 'Barinas', 'Bolívar', 'Carabobo',
@@ -340,7 +340,7 @@ const PerfilNegocio = ({navigation}) => {
     <SafeAreaView style={st.safe} edges={['top', 'bottom']}>
       <View style={st.header}>
         <TouchableOpacity onPress={salir} style={st.back} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={26} color={C.navy} />
+          <Icono de="ion" name="chevron-back" size={26} color={C.navy} />
         </TouchableOpacity>
         <Text style={st.headerTitle}>Perfil del negocio</Text>
         <View style={st.back} />
@@ -372,7 +372,7 @@ const PerfilNegocio = ({navigation}) => {
             {pendientes.length ? (
               <View style={st.resumenPendiente}>
                 <View style={{flexDirection: 'row', alignItems: 'center', marginBottom: 6}}>
-                  <Ionicons name="alert-circle" size={20} color={C.navy} />
+                  <Icono de="ion" name="alert-circle" size={20} color={C.navy} />
                   <Text style={st.resumenTitulo}>
                     {pendientes.length === 1 ? 'Te falta 1 dato por completar' : `Te faltan ${pendientes.length} datos por completar`}
                   </Text>
@@ -438,12 +438,12 @@ const PerfilNegocio = ({navigation}) => {
 
             <Text style={st.label}>Ubicación en el mapa{falta('ubicacion') ? <Text style={st.pendienteInline}>  · Pendiente</Text> : null}</Text>
             <TouchableOpacity style={[st.mapBtn, tieneUbicacion ? {borderColor: C.ok} : st.campoPendiente]} onPress={() => setMapVisible(true)} accessibilityRole="button">
-              <Ionicons name={tieneUbicacion ? 'location' : 'location-outline'} size={24} color={tieneUbicacion ? C.ok : C.navy} />
+              <Icono de="ion" name={tieneUbicacion ? 'location' : 'location-outline'} size={24} color={tieneUbicacion ? C.ok : C.navy} />
               <View style={{flex: 1, marginLeft: 10}}>
                 <Text style={st.mapTitle}>{tieneUbicacion ? 'Ubicación marcada' : 'Marcar en el mapa'}</Text>
                 <Text style={st.mapSub}>{tieneUbicacion ? 'Toca para ajustar el pin.' : 'Toca para mover el pin hasta tu taller.'}</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={C.muted} />
+              <Icono de="ion" name="chevron-forward" size={20} color={C.muted} />
             </TouchableOpacity>
             <View style={{height: 16}} />
 
@@ -498,12 +498,12 @@ const PerfilNegocio = ({navigation}) => {
 
             <Seccion titulo="Documentos" pendiente={falta('logo')} />
             <TouchableOpacity style={[st.mapBtn, falta('logo') ? st.campoPendiente : null]} onPress={() => navigation.navigate('DocumentosTaller')} accessibilityRole="button">
-              <Ionicons name="document-text-outline" size={24} color={C.navy} />
+              <Icono de="ion" name="document-text-outline" size={24} color={C.navy} />
               <View style={{flex: 1, marginLeft: 10}}>
                 <Text style={st.mapTitle}>Documentos del negocio</Text>
                 <Text style={st.mapSub}>{falta('logo') ? 'Falta tu logo: súbelo aquí.' : 'RIF, fotos del taller y logo.'}</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color={C.muted} />
+              <Icono de="ion" name="chevron-forward" size={20} color={C.muted} />
             </TouchableOpacity>
 
           </ScrollView>

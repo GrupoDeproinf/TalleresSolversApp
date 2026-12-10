@@ -24,11 +24,6 @@ import styles from '../../auth/signUp/style.css';
 import appColors from '../../../themes/appColors';
 import { Email } from '../../../assets/icons/email';
 import { Call } from '../../../utils/icon';
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons2 from 'react-native-vector-icons/Ionicons';
-import Icons5 from 'react-native-vector-icons/AntDesign';
-import Icons3 from 'react-native-vector-icons/Fontisto';
-import Icons4 from 'react-native-vector-icons/Entypo';
 import CheckBox from 'react-native-check-box';
 import { RadioButton } from 'react-native-paper';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
@@ -37,6 +32,7 @@ import { WebView } from 'react-native-webview';
 import Geolocation from '@react-native-community/geolocation';
 import { Dropdown } from 'react-native-element-dropdown';
 import { useValues } from '../../../../App';
+import {Icono} from '../../../ui/Icono';
 
 const BUSINESS_DAYS = [
   { key: 'lunes', label: 'Lunes' },
@@ -1331,7 +1327,7 @@ const TallerEditStepper = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}>
-                <Icons name="image" size={32} color="#2D3261" />
+                <Icono de="fa" name="image" size={32} color="#2D3261" />
               </View>
             )}
           </View>
@@ -1352,7 +1348,7 @@ const TallerEditStepper = ({
                 },
               ]}
               onPress={() => openPhotoOptions('logo')}>
-              <Icons name="camera" size={16} color="#2D3261" />
+              <Icono de="fa" name="camera" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -1398,7 +1394,7 @@ const TallerEditStepper = ({
         onBlur={() => {
           setNombreTyping(false);
         }}
-        icon={<Icons name="user" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="user" size={20} color="#9BA6B8" />}
       />
       {NombreError !== '' && (
         <Text style={styles.errorStyle}>{NombreError}</Text>
@@ -1464,7 +1460,7 @@ const TallerEditStepper = ({
             paddingHorizontal: 12,
             minWidth: 0,
           }}>
-            <Icons name="id-card-o" size={20} color="#9BA6B8" />
+            <Icono de="fa" name="id-card-o" size={20} color="#9BA6B8" />
             <TextInput
               value={String(cedula || '')}
               placeholder="Número de RIF"
@@ -1635,7 +1631,7 @@ const TallerEditStepper = ({
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <Icons
+          <Icono de="fa"
             name={locationPicked ? 'map-marker' : 'map-marker'}
             size={22}
             color={locationPicked ? '#16A34A' : '#2D3261'}
@@ -1713,7 +1709,7 @@ const TallerEditStepper = ({
           onBlur={() => {
             setDireccionTyping(false);
           }}
-          icon={<Icons name="map-marker" size={20} color="#9BA6B8" />}
+          icon={<Icono de="fa" name="map-marker" size={20} color="#9BA6B8" />}
         />
       </View>
       {DireccionError !== '' && (
@@ -1861,7 +1857,7 @@ const TallerEditStepper = ({
           validateCaracteristicas();
           setCaracteristicasTyping(false);
         }}
-        icon={<Icons name="wrench" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="wrench" size={20} color="#9BA6B8" />}
       />
       {CaracteristicasError !== '' && (
         <Text style={styles.errorStyle}>{CaracteristicasError}</Text>
@@ -1884,7 +1880,7 @@ const TallerEditStepper = ({
         onBlur={() => {
           setExperienciaTyping(false);
         }}
-        icon={<Icons name="star" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="star" size={20} color="#9BA6B8" />}
       />
       {ExperienciaError !== '' && (
         <Text style={styles.errorStyle}>{ExperienciaError}</Text>
@@ -1981,7 +1977,7 @@ const TallerEditStepper = ({
           setLinkFacebook(text);
         }}
         onBlur={() => {}}
-        icon={<Icons name="facebook-square" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="facebook-square" size={20} color="#9BA6B8" />}
       />
       {LinkFacebookError !== '' && (
         <Text style={styles.errorStyle}>{LinkFacebookError}</Text>
@@ -1996,7 +1992,7 @@ const TallerEditStepper = ({
           setLinkInstagram(text);
         }}
         onBlur={() => {}}
-        icon={<Icons name="instagram" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="instagram" size={20} color="#9BA6B8" />}
       />
       {LinkInstagramError !== '' && (
         <Text style={styles.errorStyle}>{LinkInstagramError}</Text>
@@ -2011,7 +2007,7 @@ const TallerEditStepper = ({
           setLinkTiktok(text);
         }}
         onBlur={() => {}}
-        icon={<Icons name="rss-square" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="rss-square" size={20} color="#9BA6B8" />}
       />
       {LinkTiktokError !== '' && (
         <Text style={styles.errorStyle}>{LinkTiktokError}</Text>
@@ -2034,7 +2030,7 @@ const TallerEditStepper = ({
         onBlur={() => {
           setseguroTyping(false);
         }}
-        icon={<Icons name="heart" size={20} color="#9BA6B8" />}
+        icon={<Icono de="fa" name="heart" size={20} color="#9BA6B8" />}
       />
       {seguroError !== '' && (
         <Text style={styles.errorStyle}>{seguroError}</Text>
@@ -2138,7 +2134,7 @@ const TallerEditStepper = ({
                 },
               ]}
               onPress={() => openPhotoOptions('rifIdFiscal')}>
-              <Icons name="file-text-o" size={16} color="#2D3261" />
+              <Icono de="fa" name="file-text-o" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2203,7 +2199,7 @@ const TallerEditStepper = ({
                 },
               ]}
               onPress={() => openPhotoOptions('permiso')}>
-              <Icons name="file-text-o" size={16} color="#2D3261" />
+              <Icono de="fa" name="file-text-o" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2268,7 +2264,7 @@ const TallerEditStepper = ({
                 },
               ]}
               onPress={() => openPhotoOptions('logotipo')}>
-              <Icons name="image" size={16} color="#2D3261" />
+              <Icono de="fa" name="image" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2319,7 +2315,7 @@ const TallerEditStepper = ({
                         tallerInstalacionStyles.installationImage,
                         tallerInstalacionStyles.imagePlaceholder,
                       ]}>
-                      <Icons name="camera" size={36} color="#2D3261" />
+                      <Icono de="fa" name="camera" size={36} color="#2D3261" />
                     </View>
                   )}
                 </View>
@@ -2342,7 +2338,7 @@ const TallerEditStepper = ({
                 },
               ]}
               onPress={() => openPhotoOptions('frente')}>
-              <Icons name="camera" size={16} color="#2D3261" />
+              <Icono de="fa" name="camera" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2401,7 +2397,7 @@ const TallerEditStepper = ({
                         tallerInstalacionStyles.installationImage,
                         tallerInstalacionStyles.imagePlaceholder,
                       ]}>
-                      <Icons name="camera" size={36} color="#2D3261" />
+                      <Icono de="fa" name="camera" size={36} color="#2D3261" />
                     </View>
                   )}
                 </View>
@@ -2424,7 +2420,7 @@ const TallerEditStepper = ({
                 },
               ]}
               onPress={() => openPhotoOptions('interna')}>
-              <Icons name="camera" size={16} color="#2D3261" />
+              <Icono de="fa" name="camera" size={16} color="#2D3261" />
               <Text
                 style={[
                   stylesImage.buttonText,
@@ -2821,7 +2817,7 @@ const TallerEditStepper = ({
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-              <Icons name="times" size={18} color="#FFFFFF" />
+              <Icono de="fa" name="times" size={18} color="#FFFFFF" />
             </TouchableOpacity>
             <Text
               style={{
@@ -2891,7 +2887,7 @@ const TallerEditStepper = ({
                     borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                   <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                     alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                    <Icons2 name={icon} size={26} color="#FFD60A" />
+                    <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                   </View>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                 </TouchableOpacity>

@@ -24,8 +24,6 @@ import {mostrarTelefono} from '../../utils/telefono';
 import {OPCIONES_HORA} from '../../utils/taller';
 import {areasDeEspecialidades} from '../../utils/areasServicio';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons5 from 'react-native-vector-icons/FontAwesome5';
 import {useNavigation, useRoute, useFocusEffect} from '@react-navigation/native';
 import {useValues} from '../../../App';
 import api from '../../../axiosInstance';
@@ -46,8 +44,8 @@ import notImageFound from '../../assets/noimageNew.png';
 import {Dropdown} from 'react-native-element-dropdown';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
-import Icons2 from 'react-native-vector-icons/Ionicons';
 import {splitDocumentId, esPdf} from '../../utils/documentId';
+import {Icono} from '../../ui/Icono';
 
 const DARK_BLUE = '#1F2344';
 const YELLOW = '#FFD60A';
@@ -332,7 +330,7 @@ const PagoChip = ({method, index, toggleMetodoPago, isEditing}) => (
     disabled={!isEditing}
     activeOpacity={0.75}>
     {method.checked ? (
-      <Icons name="check" size={11} color="#FFFFFF" style={{marginRight: 5}} />
+      <Icono de="fa" name="check" size={11} color="#FFFFFF" style={{marginRight: 5}} />
     ) : null}
     <Text style={[styles.pagoChipText, method.checked && styles.pagoChipTextActive]}>
       {method.label}
@@ -992,7 +990,7 @@ const FormTaller = () => {
             style={{flex: 1}}>
             {esDocumentoPdf ? (
               <View style={[styles.docThumbImg, {alignItems: 'center', justifyContent: 'center', backgroundColor: '#F3F4F6'}]}>
-                <Icons5 name="file-pdf" size={26} color="#DC2626" />
+                <Icono de="fa5" name="file-pdf" size={26} color="#DC2626" />
                 <Text style={{fontSize: 10, color: '#6B7280', marginTop: 4}}>PDF</Text>
               </View>
             ) : (
@@ -1005,13 +1003,13 @@ const FormTaller = () => {
             )}
             {!isEditing && (
               <View style={styles.docThumbOverlay}>
-                <Icons5 name="expand" size={12} color="#FFFFFF" />
+                <Icono de="fa5" name="expand" size={12} color="#FFFFFF" />
               </View>
             )}
           </TouchableOpacity>
           {isEditing && (
             <TouchableOpacity style={styles.docEditBtn} onPress={onSelect} activeOpacity={0.8}>
-              <Icons5 name="camera" size={12} color="#FFFFFF" />
+              <Icono de="fa5" name="camera" size={12} color="#FFFFFF" />
               <Text style={styles.docEditBtnText}>  Cambiar</Text>
             </TouchableOpacity>
           )}
@@ -1029,7 +1027,7 @@ const FormTaller = () => {
           onPress={onSelect}
           activeOpacity={0.8}>
           <View style={styles.docUploadIcon}>
-            <Icons5 name="cloud-upload-alt" size={22} color={DARK_BLUE} />
+            <Icono de="fa5" name="cloud-upload-alt" size={22} color={DARK_BLUE} />
           </View>
           <Text style={styles.docEmptyCellLabel} numberOfLines={1}>{label}</Text>
           <Text style={styles.docEmptyCellSub}>Toca para subir</Text>
@@ -1045,7 +1043,7 @@ const FormTaller = () => {
         accessibilityRole="button"
         accessibilityLabel={`Subir ${label}`}
         activeOpacity={0.8}>
-        <Icons5 name="file-alt" size={20} color="#9CA3AF" />
+        <Icono de="fa5" name="file-alt" size={20} color="#9CA3AF" />
         <Text style={styles.docEmptyCellLabel} numberOfLines={1}>{label}</Text>
         <Text style={styles.docEmptyCellSub}>Sin archivo · Toca para subir</Text>
       </TouchableOpacity>
@@ -1064,7 +1062,7 @@ const FormTaller = () => {
             accessibilityRole="button"
             accessibilityLabel="Volver"
             activeOpacity={0.85}>
-            <Icons name="angle-left" size={22} color={YELLOW} />
+            <Icono de="fa" name="angle-left" size={22} color={YELLOW} />
           </TouchableOpacity>
           <Image
             source={imagePerfil ? {uri: imagePerfil} : notImageFound}
@@ -1099,7 +1097,7 @@ const FormTaller = () => {
                 fx.servicios,
                 {backgroundColor: conteoServicios.total > 0 ? 'rgba(34,197,94,0.18)' : 'rgba(245,158,11,0.22)'},
               ]}>
-              <Icons5
+              <Icono de="fa5"
                 name={conteoServicios.total > 0 ? 'check-circle' : 'exclamation-circle'}
                 size={12}
                 color={conteoServicios.total > 0 ? '#86EFAC' : '#FCD34D'}
@@ -1107,7 +1105,7 @@ const FormTaller = () => {
               <Text style={fx.serviciosTexto} numberOfLines={1}>
                 {`  ${textoServicios}`}
               </Text>
-              <Icons5 name="chevron-right" size={10} color="rgba(255,255,255,0.7)" style={{marginLeft: 6}} />
+              <Icono de="fa5" name="chevron-right" size={10} color="rgba(255,255,255,0.7)" style={{marginLeft: 6}} />
             </TouchableOpacity>
           ) : (
             <View style={{flex: 1}} />
@@ -1262,7 +1260,7 @@ const FormTaller = () => {
             <View
               accessibilityLiveRegion="polite"
               style={{flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF7D6', borderRadius: 14, padding: 14, marginBottom: 12}}>
-              <Icons5 name="pen" size={14} color="#8A6D00" />
+              <Icono de="fa5" name="pen" size={14} color="#8A6D00" />
               <Text style={{flex: 1, color: '#5C4A00', fontSize: 14, lineHeight: 20}}>
                 <Text style={{fontWeight: '800'}}>Modo edición. </Text>
                 Cambia lo que necesites y toca Guardar arriba.
@@ -1359,7 +1357,7 @@ const FormTaller = () => {
                 backgroundColor: locationPicked ? '#DCFCE7' : '#F3F4F6',
                 alignItems: 'center', justifyContent: 'center', marginRight: 12, flexShrink: 0,
               }}>
-                <Icons5 name="map-marker-alt" size={18} color={locationPicked ? '#16A34A' : '#9CA3AF'} />
+                <Icono de="fa5" name="map-marker-alt" size={18} color={locationPicked ? '#16A34A' : '#9CA3AF'} />
               </View>
 
               {/* Text block */}
@@ -1622,7 +1620,7 @@ const FormTaller = () => {
             <SectionHeader title={plegable ? 'Otros archivos' : 'Documentos'} />
             {[rifIdFiscalLocalUri, fotoFrenteTallerLocalUri, fotoInternaTallerLocalUri, logotipoNegocioLocalUri, permisoOperacionLocalUri].some(Boolean) ? (
               <View style={{flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#E8F7EE', borderRadius: 12, padding: 12, marginBottom: 12}}>
-                <Icons5 name="check-circle" size={14} color="#15803D" />
+                <Icono de="fa5" name="check-circle" size={14} color="#15803D" />
                 <Text style={{flex: 1, color: '#14532D', fontSize: 13, lineHeight: 18}}>
                   Documento listo. Toca <Text style={{fontWeight: '800'}}>Guardar</Text> arriba para subirlo. Con RIF, frente e interior el negocio pasa solo a "En revisión".
                 </Text>
@@ -1699,7 +1697,7 @@ const FormTaller = () => {
                 {/* Header */}
                 <View style={styles.menuHeader}>
                   <View style={styles.menuHeaderIcon}>
-                    <Icons5 name="cogs" size={18} color={YELLOW} />
+                    <Icono de="fa5" name="cogs" size={18} color={YELLOW} />
                   </View>
                   <View>
                     <Text style={styles.menuTitle}>Acciones</Text>
@@ -1717,7 +1715,7 @@ const FormTaller = () => {
                   onPress={onAccionEditarUsuario}
                   activeOpacity={0.8}>
                   <View style={[styles.menuOptionIcon, {backgroundColor: DARK_BLUE}]}>
-                    <Icons5 name={isEditing ? 'eye' : 'pen'} size={14} color={YELLOW} />
+                    <Icono de="fa5" name={isEditing ? 'eye' : 'pen'} size={14} color={YELLOW} />
                   </View>
                   <View style={styles.menuOptionBody}>
                     <Text style={styles.menuOptionTitle}>
@@ -1727,7 +1725,7 @@ const FormTaller = () => {
                       {isEditing ? 'Salir del modo edición' : 'Modificar información del negocio'}
                     </Text>
                   </View>
-                  <Icons name="angle-right" size={16} color={DARK_BLUE} />
+                  <Icono de="fa" name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
                   </>
                 ) : null}
@@ -1741,7 +1739,7 @@ const FormTaller = () => {
                   }}
                   activeOpacity={0.8}>
                   <View style={[styles.menuOptionIcon, {backgroundColor: YELLOW}]}>
-                    <Icons5 name="plus" size={14} color={DARK_BLUE} />
+                    <Icono de="fa5" name="plus" size={14} color={DARK_BLUE} />
                   </View>
                   <View style={styles.menuOptionBody}>
                     <Text style={styles.menuOptionTitle}>Cargar servicio</Text>
@@ -1749,7 +1747,7 @@ const FormTaller = () => {
                       Agregar un nuevo servicio a este negocio
                     </Text>
                   </View>
-                  <Icons name="angle-right" size={16} color={DARK_BLUE} />
+                  <Icono de="fa" name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
 
                 {/* Ver servicios */}
@@ -1761,7 +1759,7 @@ const FormTaller = () => {
                   }}
                   activeOpacity={0.8}>
                   <View style={[styles.menuOptionIcon, {backgroundColor: DARK_BLUE}]}>
-                    <Icons5 name="th-large" size={13} color={YELLOW} />
+                    <Icono de="fa5" name="th-large" size={13} color={YELLOW} />
                   </View>
                   <View style={styles.menuOptionBody}>
                     <Text style={styles.menuOptionTitle}>Ver servicios</Text>
@@ -1769,7 +1767,7 @@ const FormTaller = () => {
                       Ver todos los servicios publicados de este negocio
                     </Text>
                   </View>
-                  <Icons name="angle-right" size={16} color={DARK_BLUE} />
+                  <Icono de="fa" name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
 
                 {/* Aprobar y rechazar: solo mientras el negocio espera la
@@ -1782,7 +1780,7 @@ const FormTaller = () => {
                   onPress={onAccionAprobar}
                   activeOpacity={0.8}>
                   <View style={[styles.menuOptionIcon, {backgroundColor: '#22C55E'}]}>
-                    <Icons5 name="check" size={14} color="#FFFFFF" />
+                    <Icono de="fa5" name="check" size={14} color="#FFFFFF" />
                   </View>
                   <View style={styles.menuOptionBody}>
                     <Text style={styles.menuOptionTitle}>Aprobar solicitud</Text>
@@ -1790,7 +1788,7 @@ const FormTaller = () => {
                       Activar este negocio en la plataforma
                     </Text>
                   </View>
-                  <Icons name="angle-right" size={16} color={DARK_BLUE} />
+                  <Icono de="fa" name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
 
                 {/* Rechazar */}
@@ -1799,7 +1797,7 @@ const FormTaller = () => {
                   onPress={onAccionRechazar}
                   activeOpacity={0.8}>
                   <View style={[styles.menuOptionIcon, {backgroundColor: '#EF4444'}]}>
-                    <Icons5 name="times" size={14} color="#FFFFFF" />
+                    <Icono de="fa5" name="times" size={14} color="#FFFFFF" />
                   </View>
                   <View style={styles.menuOptionBody}>
                     <Text style={styles.menuOptionTitle}>Rechazar solicitud</Text>
@@ -1807,7 +1805,7 @@ const FormTaller = () => {
                       Denegar el acceso a la plataforma
                     </Text>
                   </View>
-                  <Icons name="angle-right" size={16} color={DARK_BLUE} />
+                  <Icono de="fa" name="angle-right" size={16} color={DARK_BLUE} />
                 </TouchableOpacity>
                   </>
                 ) : null}
@@ -1843,7 +1841,7 @@ const FormTaller = () => {
                 styles.confirmIconWrap,
                 {backgroundColor: tipoAccion === 'Aprobar' ? '#E8F5E9' : '#FFEBEE'},
               ]}>
-              <Icons5
+              <Icono de="fa5"
                 name={tipoAccion === 'Aprobar' ? 'check-circle' : 'times-circle'}
                 size={32}
                 color={tipoAccion === 'Aprobar' ? '#2E7D32' : '#C62828'}
@@ -1934,7 +1932,7 @@ const FormTaller = () => {
             {/* Icono */}
             <View style={styles.successIconRing}>
               <View style={[styles.successIconInner, {backgroundColor: '#22C55E'}]}>
-                <Icons5 name="check" size={28} color="#FFFFFF" />
+                <Icono de="fa5" name="check" size={28} color="#FFFFFF" />
               </View>
             </View>
 
@@ -1977,7 +1975,7 @@ const FormTaller = () => {
                   nombre_taller: NameTaller,
                 });
               }}>
-              <Icons5 name="plus-circle" size={16} color="#1D1E56" />
+              <Icono de="fa5" name="plus-circle" size={16} color="#1D1E56" />
               <Text style={siguiente ? styles.successBtnSecondaryText : styles.successBtnPrimaryText}>  Cargar servicios ahora</Text>
             </TouchableOpacity>
 
@@ -2003,7 +2001,7 @@ const FormTaller = () => {
             {/* Icono */}
             <View style={styles.successIconRing}>
               <View style={[styles.successIconInner, {backgroundColor: '#EF4444'}]}>
-                <Icons5 name="times" size={28} color="#FFFFFF" />
+                <Icono de="fa5" name="times" size={28} color="#FFFFFF" />
               </View>
             </View>
 
@@ -2032,7 +2030,7 @@ const FormTaller = () => {
               style={[styles.successBtnPrimary, {backgroundColor: '#FEE2E2', borderColor: '#FECACA'}]}
               activeOpacity={0.88}
               onPress={() => { setSuccessModalType(null); navigation.goBack(); }}>
-              <Icons5 name="arrow-left" size={14} color="#C62828" />
+              <Icono de="fa5" name="arrow-left" size={14} color="#C62828" />
               <Text style={[styles.successBtnPrimaryText, {color: '#C62828'}]}>  Volver al listado</Text>
             </TouchableOpacity>
           </View>
@@ -2059,7 +2057,7 @@ const FormTaller = () => {
                 backgroundColor: 'rgba(255,255,255,0.12)',
                 alignItems: 'center', justifyContent: 'center', marginRight: 14,
               }}>
-              <Icons name="times" size={18} color="#FFFFFF" />
+              <Icono de="fa" name="times" size={18} color="#FFFFFF" />
             </TouchableOpacity>
             <Text style={{flex: 1, fontSize: 16, fontWeight: '700', color: YELLOW}}>
               Ubicación del negocio
@@ -2095,7 +2093,7 @@ const FormTaller = () => {
                 backgroundColor: 'rgba(255,255,255,0.12)',
                 alignItems: 'center', justifyContent: 'center', marginRight: 14,
               }}>
-              <Icons name="times" size={18} color="#FFFFFF" />
+              <Icono de="fa" name="times" size={18} color="#FFFFFF" />
             </TouchableOpacity>
             <Text style={{flex: 1, fontSize: 16, fontWeight: '700', color: YELLOW}}>
               Seleccionar ubicación
@@ -2144,7 +2142,7 @@ const FormTaller = () => {
                     borderRadius: 18, backgroundColor: '#F0F1FA', borderWidth: 1.5, borderColor: '#2D3261' }}>
                   <View style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#2D3261',
                     alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
-                    <Icons2 name={icon} size={26} color="#FFD60A" />
+                    <Icono de="ion" name={icon} size={26} color="#FFD60A" />
                   </View>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: '#1F2344', textAlign: 'center' }}>{label}</Text>
                 </TouchableOpacity>

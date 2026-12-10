@@ -19,12 +19,12 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import api from '../../../../axiosInstance';
 import {C, PrimaryButton, Banner} from '../../../components/registro/ui';
 import {elegirArchivo, archivoABase64} from '../../../components/registro/mediaPicker';
 import {mezclarConModo} from '../../../utils/modoApp';
 import {documentosDelCaso, faltantesParaRevision, tipoPersonaDe} from '../../../utils/perfilNegocio';
+import {Icono} from '../../../ui/Icono';
 
 const DOCS_TODOS = [
   {key: 'rifIdFiscal', label: 'RIF', help: 'Foto o PDF legible del RIF vigente.', pdf: true},
@@ -189,7 +189,7 @@ const DocumentosTaller = ({navigation}) => {
     <SafeAreaView style={st.safe} edges={['top', 'bottom']}>
       <View style={st.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={st.back} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={26} color={C.navy} />
+          <Icono de="ion" name="chevron-back" size={26} color={C.navy} />
         </TouchableOpacity>
         <Text style={st.headerTitle}>Documentos del negocio</Text>
         <View style={st.back} />
@@ -219,7 +219,7 @@ const DocumentosTaller = ({navigation}) => {
                   <Image source={{uri: nuevo.uri}} style={st.docThumb} />
                 ) : (
                   <View style={[st.docThumb, st.docThumbEmpty]}>
-                    <Ionicons
+                    <Icono de="ion"
                       name={listo ? 'document-text' : d.required ? 'camera-outline' : 'add'}
                       size={24}
                       color={listo ? C.ok : C.muted}
@@ -241,7 +241,7 @@ const DocumentosTaller = ({navigation}) => {
                 </View>
                 {nuevo ? (
                   <TouchableOpacity onPress={() => quitar(d.key)} style={st.docAction} accessibilityLabel={`Quitar ${d.label}`}>
-                    <Ionicons name="trash-outline" size={22} color={C.error} />
+                    <Icono de="ion" name="trash-outline" size={22} color={C.error} />
                   </TouchableOpacity>
                 ) : (
                   <TouchableOpacity onPress={() => setPickerFor(d.key)} style={st.docAction} accessibilityLabel={`${yaSubido ? 'Cambiar' : 'Subir'} ${d.label}`}>
@@ -278,7 +278,7 @@ const DocumentosTaller = ({navigation}) => {
               ...(DOCS.find(d => d.key === pickerFor)?.pdf ? [['pdf', 'document-outline', 'Subir PDF']] : []),
             ].map(([src, icon, label]) => (
               <TouchableOpacity key={src} style={st.sheetItem} onPress={() => elegir(src)} accessibilityRole="button">
-                <Ionicons name={icon} size={24} color={C.navy} />
+                <Icono de="ion" name={icon} size={24} color={C.navy} />
                 <Text style={st.sheetText}>{label}</Text>
               </TouchableOpacity>
             ))}

@@ -10,9 +10,6 @@ import { useValues } from '../../../App';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import api from '../../../axiosInstance';
-import Icons from 'react-native-vector-icons/FontAwesome';
-import Icons5 from 'react-native-vector-icons/FontAwesome5';
-import Icons2 from 'react-native-vector-icons/MaterialIcons';
 import DatePicker from 'react-native-date-picker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft } from 'lucide-react-native';
@@ -20,6 +17,7 @@ import { windowHeight, windowWidth } from '../../themes/appConstant';
 import EstadoComercioCard, { estadoComercio } from '../../components/registro/EstadoComercioCard';
 import ServiciosPorCompletar from '../../components/registro/ServiciosPorCompletar';
 import { serviciosPorCompletar } from '../../utils/serviciosPorCompletar';
+import {Icono} from '../../ui/Icono';
 
 const ServiciosContainer = ({ navigation }) => {
   const insets = useSafeAreaInsets();
@@ -428,7 +426,7 @@ const ServiciosContainer = ({ navigation }) => {
       <View style={modalStyles.centeredView}>
         <View style={modalStyles.modalView}>
           <View style={modalStyles.iconContainerSuccess}>
-            <Icons name="calendar-check-o" size={80} color="#28a745" />
+            <Icono de="fa" name="calendar-check-o" size={80} color="#28a745" />
           </View>
 
           <Text style={modalStyles.titleTextSuccess}>
@@ -436,7 +434,7 @@ const ServiciosContainer = ({ navigation }) => {
           </Text>
 
           <View style={modalStyles.dateInfoBox}>
-            <Icons name="calendar" size={24} color="#2D3261" style={{ marginRight: 10 }} />
+            <Icono de="fa" name="calendar" size={24} color="#2D3261" style={{ marginRight: 10 }} />
             <View>
               <Text style={modalStyles.dateInfoLabel}>Fecha de visita programada:</Text>
               <Text style={modalStyles.dateInfoValue}>{scheduledVisitDate}</Text>
@@ -448,7 +446,7 @@ const ServiciosContainer = ({ navigation }) => {
           </Text>
 
           <View style={modalStyles.infoBoxPending}>
-            <Icons name="clock-o" size={24} color="#FF6B00" style={{ marginRight: 12 }} />
+            <Icono de="fa" name="clock-o" size={24} color="#FF6B00" style={{ marginRight: 12 }} />
             <Text style={modalStyles.infoBoxText}>
               <Text style={{ fontWeight: 'bold' }}>Importante: </Text>
               Puedes crear servicios, pero no serán visibles para los clientes hasta que completes el proceso de certificación.
@@ -481,7 +479,7 @@ const ServiciosContainer = ({ navigation }) => {
             style={modalStyles.buttonSuccess}
             onPress={() => setShowModalCitaAgendada(false)}
           >
-            <Icons name="check" size={20} color="#fff" style={modalStyles.buttonIcon} />
+            <Icono de="fa" name="check" size={20} color="#fff" style={modalStyles.buttonIcon} />
             <Text style={modalStyles.buttonText}>Entendido</Text>
           </TouchableOpacity>
         </View>
@@ -692,7 +690,7 @@ const ServiciosContainer = ({ navigation }) => {
               onPress={() => navigationScreen.goBack()}
               style={modalStyles.servicesHeaderBackBtn}
               activeOpacity={0.85}>
-              <Icons name="angle-left" size={22} color="#FFD60A" />
+              <Icono de="fa" name="angle-left" size={22} color="#FFD60A" />
             </TouchableOpacity>
           ) : null}
           <View style={modalStyles.servicesHeaderRow}>
@@ -742,7 +740,7 @@ const ServiciosContainer = ({ navigation }) => {
 
             {dataServicios.length > 8 ? (
               <View style={modalStyles.buscador}>
-                <Icons name="search" size={16} color="#64748B" />
+                <Icono de="fa" name="search" size={16} color="#64748B" />
                 <TextInput
                   style={modalStyles.buscadorInput}
                   value={busqueda}
@@ -754,7 +752,7 @@ const ServiciosContainer = ({ navigation }) => {
                 />
                 {busqueda ? (
                   <TouchableOpacity onPress={() => setBusqueda('')} hitSlop={10} accessibilityLabel="Borrar búsqueda">
-                    <Icons name="times-circle" size={18} color="#94A3B8" />
+                    <Icono de="fa" name="times-circle" size={18} color="#94A3B8" />
                   </TouchableOpacity>
                 ) : null}
               </View>
@@ -788,7 +786,7 @@ const ServiciosContainer = ({ navigation }) => {
             /* ── Empty state: taller sin servicios (vista desde Acciones) ── */
             <View style={modalStyles.emptyTallerContainer}>
               <View style={modalStyles.emptyTallerIconWrap}>
-                <Icons5 name="tools" size={30} color="#1D1E56" />
+                <Icono de="fa5" name="tools" size={30} color="#1D1E56" />
               </View>
               <Text style={modalStyles.emptyTallerTitle}>Sin servicios</Text>
               <Text style={modalStyles.emptyTallerSubtitle}>
@@ -798,7 +796,7 @@ const ServiciosContainer = ({ navigation }) => {
                 style={modalStyles.emptyTallerBackBtn}
                 onPress={() => navigationScreen.goBack()}
                 activeOpacity={0.85}>
-                <Icons name="angle-left" size={15} color="#FFFFFF" />
+                <Icono de="fa" name="angle-left" size={15} color="#FFFFFF" />
                 <Text style={modalStyles.emptyTallerBackText}>Volver al taller</Text>
               </TouchableOpacity>
             </View>
@@ -807,7 +805,7 @@ const ServiciosContainer = ({ navigation }) => {
                 categoría que el taller eligió al registrarse ── */
             <ScrollView contentContainerStyle={modalStyles.guiadoContainer} showsVerticalScrollIndicator={false}>
               <View style={modalStyles.emptyTallerIconWrap}>
-                <Icons5 name="tools" size={30} color="#1D1E56" />
+                <Icono de="fa5" name="tools" size={30} color="#1D1E56" />
               </View>
               <Text style={modalStyles.emptyTallerTitle}>¡Haz que tu taller destaque!</Text>
               <Text style={modalStyles.emptyTallerSubtitle}>
@@ -828,7 +826,7 @@ const ServiciosContainer = ({ navigation }) => {
                     onPress={() => createorEditService(c.uid)}
                     activeOpacity={0.85}
                     accessibilityRole="button">
-                    <Icons name="plus" size={14} color="#1D1E56" />
+                    <Icono de="fa" name="plus" size={14} color="#1D1E56" />
                     <Text style={modalStyles.guiadoSugerenciaText} numberOfLines={1}>
                       Crear servicio de {String(c.nombre).charAt(0).toUpperCase() + String(c.nombre).slice(1).toLowerCase()}
                     </Text>
@@ -839,7 +837,7 @@ const ServiciosContainer = ({ navigation }) => {
                 onPress={() => createorEditService()}
                 activeOpacity={0.85}
                 accessibilityRole="button">
-                <Icons name="plus" size={15} color="#FFFFFF" />
+                <Icono de="fa" name="plus" size={15} color="#FFFFFF" />
                 <Text style={modalStyles.emptyTallerBackText}>Agregar otro servicio</Text>
               </TouchableOpacity>
             </ScrollView>
@@ -879,7 +877,7 @@ const ServiciosContainer = ({ navigation }) => {
             activeOpacity={0.88}
             accessibilityRole="button"
             accessibilityLabel="Agregar servicio">
-            <Icons name="plus" size={32} color="#FFD60A" />
+            <Icono de="fa" name="plus" size={32} color="#FFD60A" />
           </TouchableOpacity>
         )}
 

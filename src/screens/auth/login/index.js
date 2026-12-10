@@ -23,7 +23,6 @@ import styles from './style.css';
 import appColors from '../../../themes/appColors';
 import {Email} from '../../../assets/icons/email';
 import {Apple, FaceBook, Google, Key} from '../../../utils/icon';
-import Icons from 'react-native-vector-icons/FontAwesome';
 import {useValues} from '../../../../App';
 import LinearBoderText from '../../../commonComponents/linearBoderText';
 import CheckBox from '../../../commonComponents/checkBox';
@@ -39,6 +38,7 @@ import auth from '@react-native-firebase/auth';
 import {abrirSesionFirebase, cerrarSesionFirebase} from '../../../utils/sesionSegura';
 import { sanitizeUserInfo } from '../../../utils/sanitizeUserInfo';
 import { olvidarModo } from '../../../utils/modoApp';
+import {Icono} from '../../../ui/Icono';
 
 // Initialize Firebase
 const firebaseConfig = {
@@ -202,7 +202,7 @@ const LoginSubmitButton = ({
       },
     ]}>
     <View style={ls.loginBtnIconWrap}>
-      <Icons
+      <Icono de="fa"
         name="sign-in"
         size={Math.round(20 * layout.fontScale)}
         color={colors.primary}

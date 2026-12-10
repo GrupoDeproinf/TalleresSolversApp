@@ -25,7 +25,6 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Dropdown} from 'react-native-element-dropdown';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import {Camera, Image as ImageIcon} from 'lucide-react-native';
 
@@ -38,6 +37,7 @@ import {Avatar} from '../../../ui/cuenta';
 import {splitDocumentId} from '../../../utils/documentId';
 import {sanitizeUserInfo} from '../../../utils/sanitizeUserInfo';
 import {esCuentaTaller} from '../../../utils/modoApp';
+import {Icono} from '../../../ui/Icono';
 
 const ESTADOS = [
   'Amazonas', 'Anzoátegui', 'Apure', 'Aragua', 'Barinas', 'Bolívar', 'Carabobo',
@@ -272,7 +272,7 @@ const EditProfile = ({navigation}) => {
     <SafeAreaView style={st.safe} edges={['top', 'bottom']}>
       <View style={st.header}>
         <TouchableOpacity onPress={salir} style={st.back} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={26} color={C.navy} />
+          <Icono de="ion" name="chevron-back" size={26} color={C.navy} />
         </TouchableOpacity>
         <Text style={st.headerTitle}>Datos personales</Text>
         <View style={st.back} />

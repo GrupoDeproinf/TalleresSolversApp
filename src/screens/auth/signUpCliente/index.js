@@ -16,7 +16,6 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import api from '../../../../axiosInstance';
 import {C, Field, PrimaryButton, Banner} from '../../../components/registro/ui';
 import TermsModal from '../../../components/registro/TermsModal';
@@ -32,6 +31,7 @@ import {
   mensajeDeError,
 } from '../../../components/registro/validators';
 import {iniciarSesionTrasRegistro, obtenerTokenPushSeguro} from '../../../utils/authSession';
+import {Icono} from '../../../ui/Icono';
 
 const DRAFT_KEY = '@registroClienteDraft';
 
@@ -160,7 +160,7 @@ const SignUpCliente = ({navigation}) => {
             style={st.back}
             accessibilityRole="button"
             accessibilityLabel="Volver">
-            <Ionicons name="chevron-back" size={26} color="#FFFFFF" />
+            <Icono de="ion" name="chevron-back" size={26} color="#FFFFFF" />
           </TouchableOpacity>
           <Text style={st.hTitle}>Crea tu cuenta</Text>
           <Text style={st.hSub}>En un minuto ya puedes buscar talleres cerca de ti.</Text>
