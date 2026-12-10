@@ -18,7 +18,9 @@ import {
   AppState,
   Platform,
   Pressable,
+  Share,
 } from "react-native";
+import { textoCompartirTaller } from "../../utils/compartirTaller";
 import { useRoute, useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -545,10 +547,19 @@ const TallerDetail = () => {
     Linking.openURL(`mailto:${taller.email}`);
   };
 
+  // U33: el menú de compartir del teléfono (WhatsApp, Telegram, SMS…) con un
+  // texto que dice dónde encontrar el taller y cómo bajar la app.
   const handleShare = async () => {
     try {
-      const text = `${tallerNombre}\n${direccion || "Sin dirección disponible"}`;
-      Linking.openURL(`https://wa.me/?text=${encodeURIComponent(text)}`);
+      await Share.share({
+        message: textoCompartirTaller({
+          nombre: tallerNombre,
+          area: especialidades && especialidades[0],
+          direccion,
+          zona: [taller?.municipio, taller?.estado].map(v => String(v || '').trim()).filter(Boolean).join(', '),
+          soloDomicilio: taller?.modalidad === 'domicilio',
+        }),
+      });
     } catch (_e) {}
   };
 
