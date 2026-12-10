@@ -86,6 +86,8 @@ const ETIQUETAS_FALTANTES = {
 const NEGOCIO_INICIAL = {tipo_persona: 'juridica', modalidad: 'local', zona: '', alcance_km: null, nombres: '', cedula: ''};
 // Req. 005: registro en 3 pasos (cuenta, negocio, servicios).
 const TOTAL = 3;
+// Nombres cortos de los pasos, para el indicador de arriba.
+const PASOS = ['Tu cuenta', 'Tu negocio', 'Servicios'];
 
 const ESTADOS = [
   'Amazonas', 'Anzoátegui', 'Apure', 'Aragua', 'Barinas', 'Bolívar', 'Carabobo',
@@ -843,7 +845,7 @@ const SignUpTaller = ({navigation}) => {
   // ── Pasos ────────────────────────────────────────────────────────────────
   const paso1 = (
     <>
-      <StepHeader step={1} total={TOTAL} savedLabel="Se guarda automáticamente" title="Tu cuenta" subtitle="Con estos datos entrarás a Solvers." />
+      <StepHeader pasos={PASOS} step={1} total={TOTAL} savedLabel="Se guarda automáticamente" title="Tu cuenta" subtitle="Con estos datos entrarás a Solvers." />
       <Field label="Nombre del responsable" placeholder="Nombre y apellido" value={f.responsable}
         onChangeText={v => set('responsable', v)} onBlur={touch('responsable')} error={show('responsable')}
         ok={touched.responsable && !errores.responsable} autoCapitalize="words" textContentType="name" />
@@ -939,7 +941,7 @@ const SignUpTaller = ({navigation}) => {
 
   const paso2 = (
     <>
-      <StepHeader step={2} total={TOTAL} savedLabel="Se guarda automáticamente" title="Tu negocio" subtitle="Lo que verán los conductores en Solvers." />
+      <StepHeader pasos={PASOS} step={2} total={TOTAL} savedLabel="Se guarda automáticamente" title="Tu negocio" subtitle="Lo que verán los conductores en Solvers." />
       <DatosNegocio
         parte="persona"
         valor={f.negocio || NEGOCIO_INICIAL}
@@ -1074,7 +1076,7 @@ const SignUpTaller = ({navigation}) => {
   const cupo = planGratis?.cantidad_servicios;
   const paso3 = (
     <>
-      <StepHeader step={3} total={TOTAL} savedLabel="Se guarda automáticamente" title="Especialidades" subtitle="Selecciona las áreas principales que trabaja tu negocio y los servicios que haces. El primero que elijas será tu especialidad destacada." />
+      <StepHeader pasos={PASOS} step={3} total={TOTAL} savedLabel="Se guarda automáticamente" title="Especialidades" subtitle="Selecciona las áreas principales que trabaja tu negocio y los servicios que haces. El primero que elijas será tu especialidad destacada." />
       {catsError ? (
         <Banner text={catsError} actionLabel="Reintentar" onAction={cargarCategorias} />
       ) : !categoriasDisp.length ? (

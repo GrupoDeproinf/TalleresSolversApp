@@ -31,16 +31,49 @@ export const C = {
   warnBg: colors.warnBg,
 };
 
-/** Encabezado del paso: "Paso 2 de 4 · Se guarda automáticamente" + barra. */
-export const StepHeader = ({step, total, title, subtitle, savedLabel}) => (
+/**
+ * Encabezado del paso: "Paso 2 de 4 · Se guarda automáticamente" + barra.
+ * Con `pasos` (nombres de cada paso) la barra pasa a ser un indicador por
+ * pasos: los terminados con ✓, el actual resaltado y el nombre debajo
+ * (referencia de diseño de 21st.dev, «Multi Step Progress», hecho aquí).
+ */
+export const StepHeader = ({step, total, title, subtitle, savedLabel, pasos}) => (
   <View style={s.stepHeader}>
     <Text style={s.stepCounter}>
       Paso {step} de {total}
       {savedLabel ? ` · ${savedLabel}` : ''}
     </Text>
-    <View style={s.progressTrack}>
-      <View style={[s.progressFill, {width: `${(step / total) * 100}%`}]} />
-    </View>
+    {Array.isArray(pasos) && pasos.length === total ? (
+      <View style={s.pasos} accessible accessibilityRole="progressbar" accessibilityLabel={`Paso ${step} de ${total}: ${pasos[step - 1]}`}>
+        {pasos.map((nombre, i) => {
+          const n = i + 1;
+          const hecho = n < step;
+          const actual = n === step;
+          return (
+            <View key={nombre} style={s.paso} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+              <View style={s.pasoFila}>
+                {i > 0 ? <View style={[s.pasoLinea, (hecho || actual) && s.pasoLineaOn]} /> : <View style={s.pasoLineaVacia} />}
+                <View style={[s.pasoCirculo, hecho && s.pasoCirculoHecho, actual && s.pasoCirculoActual]}>
+                  {hecho ? (
+                    <Icono nombre="listo" size={14} color={C.navy} strokeWidth={3} />
+                  ) : (
+                    <Text style={[s.pasoNumero, actual && s.pasoNumeroActual]}>{n}</Text>
+                  )}
+                </View>
+                {i < pasos.length - 1 ? <View style={[s.pasoLinea, hecho && s.pasoLineaOn]} /> : <View style={s.pasoLineaVacia} />}
+              </View>
+              <Text style={[s.pasoNombre, (hecho || actual) && s.pasoNombreOn]} numberOfLines={1}>
+                {nombre}
+              </Text>
+            </View>
+          );
+        })}
+      </View>
+    ) : (
+      <View style={s.progressTrack}>
+        <View style={[s.progressFill, {width: `${(step / total) * 100}%`}]} />
+      </View>
+    )}
     <Text style={s.stepTitle}>{title}</Text>
     {subtitle ? <Text style={s.stepSubtitle}>{subtitle}</Text> : null}
   </View>
@@ -181,6 +214,19 @@ export const s = StyleSheet.create({
   stepCounter: {fontFamily: fonts.regular, fontSize: 14, color: C.muted, marginBottom: 8},
   progressTrack: {height: 8, borderRadius: 4, backgroundColor: C.border, overflow: 'hidden'},
   progressFill: {height: '100%', backgroundColor: C.yellow, borderRadius: 4},
+  pasos: {flexDirection: 'row', marginTop: 4},
+  paso: {flex: 1, alignItems: 'center'},
+  pasoFila: {flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch'},
+  pasoLinea: {flex: 1, height: 3, borderRadius: 2, backgroundColor: C.border},
+  pasoLineaOn: {backgroundColor: C.yellow},
+  pasoLineaVacia: {flex: 1},
+  pasoCirculo: {width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: C.border, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center'},
+  pasoCirculoHecho: {backgroundColor: C.yellow, borderColor: C.yellow},
+  pasoCirculoActual: {borderColor: C.navy, backgroundColor: C.navy},
+  pasoNumero: {fontFamily: fonts.bold, fontSize: 13, color: C.muted},
+  pasoNumeroActual: {color: C.yellow},
+  pasoNombre: {fontFamily: fonts.medium, fontSize: 12, color: C.muted, marginTop: 6},
+  pasoNombreOn: {color: C.navy},
   stepTitle: {fontSize: 28, fontFamily: fonts.extrabold, color: C.navy, marginTop: 18},
   stepSubtitle: {fontFamily: fonts.regular, fontSize: 16, color: C.muted, marginTop: 4, lineHeight: 22},
   field: {marginBottom: 16},

@@ -40,7 +40,7 @@ import {
   Store,
 } from "lucide-react-native";
 import { AppText, Tag, Card, TallerCard, TallerCardSkeleton, DetalleSkeleton, colors, space, radius, shadow } from "../../ui";
-import { Galeria, Seccion, Valoracion, MetodosPago, Horario, listaImagenes } from "../../ui/detalle";
+import { Galeria, Seccion, Valoracion, MetodosPago, Horario, listaImagenes, ResumenCalificaciones } from "../../ui/detalle";
 import api from "../../../axiosInstance";
 import MapboxNavigation from "../../commonComponents/MapboxNavigation";
 import ArrivedModal from "../../commonComponents/ArrivedModal";
@@ -814,6 +814,8 @@ const TallerDetail = () => {
               <Horario filas={horarioAtencionDisplay.rows} texto={horarioAtencionDisplay.plain} />
             </Seccion>
           ) : null}
+
+          <ResumenCalificaciones comentarios={dataComments} onVerTodas={verResenasTaller} />
 
           {activePaymentMethods.length > 0 ? (
             <Seccion titulo="Formas de pago">
