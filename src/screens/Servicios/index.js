@@ -39,6 +39,7 @@ const ServiciosContainer = ({ navigation }) => {
   const [scheduledVisitDate, setScheduledVisitDate] = useState('');
 
   const [cantServices, setcantServices] = useState(0);
+  const [planVencido, setPlanVencido] = useState({gratis: true, nombre: '', pagoEnRevision: false});
   // Si no se pudo cargar el perfil, se muestra un aviso con "Reintentar".
   const [cargaFallo, setCargaFallo] = useState(false);
 
@@ -165,6 +166,12 @@ const ServiciosContainer = ({ navigation }) => {
           const enRevision = u.status === 'En espera por aprobación';
 
           setcantServices(sub?.cantidad_servicios ?? 0);
+          // U10: el aviso de plan vencido nombra el plan (no siempre fue la prueba gratis).
+          setPlanVencido({
+            gratis: !sub || Math.abs(Number(sub?.monto) || 0) < 0.01 || /gratis/i.test(String(sub?.nombre ?? '')),
+            nombre: String(sub?.nombre ?? '').trim(),
+            pagoEnRevision: !!(u.pago_pendiente && u.pago_pendiente.uid) || subStatus === 'Por Aprobar',
+          });
 
           // Viene de subir sus documentos: ya le dijimos que entró a revisión,
           // así que no se tapa la lista de servicios por completar con el aviso.
@@ -573,8 +580,11 @@ const ServiciosContainer = ({ navigation }) => {
                 Reactivar es rápido y sencillo
               </Text>
               <Text style={modalStyles.planInactiveSubtitle}>
-                La prueba gratuita terminó, pero tu trabajo en la app no se
-                pierde: solo está en pausa.
+                {planVencido.pagoEnRevision
+                  ? 'Recibimos tu pago y lo estamos verificando. Cuando lo aprobemos, tus servicios vuelven a estar visibles.'
+                  : planVencido.gratis
+                    ? 'La prueba gratuita terminó, pero tu trabajo en la app no se pierde: solo está en pausa.'
+                    : `Tu ${planVencido.nombre || 'plan'} venció, pero tu trabajo en la app no se pierde: solo está en pausa.`}
               </Text>
               <Text style={modalStyles.planInactiveBody}>
                 Cuando elijas un plan, tus servicios vuelven a activarse y podrás
@@ -589,18 +599,21 @@ const ServiciosContainer = ({ navigation }) => {
             modalStyles.planInactiveFooter,
             {paddingBottom: Math.max(insets.bottom, 10), backgroundColor: bgFullStyle},
           ]}>
-          <TouchableOpacity
-            style={modalStyles.planInactiveFooterBtn}
-            onPress={gotoPlans}
-            activeOpacity={0.88}
-            accessibilityRole="button"
-            accessibilityLabel="Renovar plan"
-            accessibilityHint="Abre el catálogo de planes para reactivar tus servicios.">
-            <Text style={modalStyles.planInactiveFooterBtnTitle}>Renovar plan</Text>
-            <Text style={modalStyles.planInactiveFooterBtnHint}>
-              Ver catálogo de planes y reactivar tus servicios.
-            </Text>
-          </TouchableOpacity>
+          {/* Con un pago en revisión no se ofrece pagar otra vez (U10). */}
+          {planVencido.pagoEnRevision ? null : (
+            <TouchableOpacity
+              style={modalStyles.planInactiveFooterBtn}
+              onPress={gotoPlans}
+              activeOpacity={0.88}
+              accessibilityRole="button"
+              accessibilityLabel="Renovar plan"
+              accessibilityHint="Abre el catálogo de planes para reactivar tus servicios.">
+              <Text style={modalStyles.planInactiveFooterBtnTitle}>Renovar plan</Text>
+              <Text style={modalStyles.planInactiveFooterBtnHint}>
+                Ver catálogo de planes y reactivar tus servicios.
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
       </View>
     );

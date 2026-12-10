@@ -18,7 +18,7 @@ import {
   Image,
   Pressable,
 } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Geolocation from '@react-native-community/geolocation';
 import { WebView } from 'react-native-webview';
@@ -27,6 +27,8 @@ import appColors from '../../themes/appColors';
 import api from '../../../axiosInstance';
 import {marcarSolicitudesVistas} from '../../utils/solicitudesNuevas';
 import {Icono} from '../../ui/Icono';
+import EstadoComercioCard, { estadoComercio } from '../../components/registro/EstadoComercioCard';
+import { PrimaryButton } from '../../components/registro/ui';
 
 const STATUS_EN_ESPERA = 'En espera por aprobación';
 
@@ -107,6 +109,20 @@ const getTallerSolicitudesAccess = userRow => {
     return {allowed: false, bloqueoMotivo: 'plan_no_activo'};
   }
   return {allowed: true, bloqueoMotivo: null};
+};
+
+/** ¿Hay un pago del taller esperando validación? (U2/U10) */
+const pagoEnRevision = ficha =>
+  !!ficha &&
+  ((ficha.pago_pendiente && ficha.pago_pendiente.uid) ||
+    String(ficha.subscripcion_actual?.status ?? '').trim() === 'Por Aprobar');
+
+/** Nombre del plan que venció («Plan Bronce», «plan gratuito»), o ''. */
+const planVencidoNombre = ficha => {
+  const sub = ficha?.subscripcion_actual;
+  if (!sub || String(sub.status ?? '').trim() !== 'Vencido') return '';
+  const gratis = Math.abs(Number(sub.monto) || 0) < 0.01 || /gratis/i.test(String(sub.nombre ?? ''));
+  return gratis ? 'plan gratuito' : String(sub.nombre ?? '').trim() || 'plan';
 };
 
 const TIEMPO_OPCIONES = [
@@ -265,6 +281,10 @@ const SolicitudesTallerScreen = () => {
   const [tallerCuentaAprobada, setTallerCuentaAprobada] = useState(null);
   /** Si false: por cuenta pendiente o por suscripción distinta de Aprobado */
   const [solicitudesBloqueoMotivo, setSolicitudesBloqueoMotivo] = useState(null);
+  // Ficha del negocio cuando está bloqueado: para decirle exactamente qué le
+  // falta (U12) o si su pago está en revisión (U10).
+  const [fichaBloqueo, setFichaBloqueo] = useState(null);
+  const navegacion = useNavigation();
 
   const requestLocationPermission = useCallback(async () => {
     if (Platform.OS !== 'android') return true;
@@ -482,6 +502,7 @@ const SolicitudesTallerScreen = () => {
         if (isDead()) return;
         setTallerCuentaAprobada(gate.allowed);
         setSolicitudesBloqueoMotivo(gate.bloqueoMotivo);
+        setFichaBloqueo(gate.allowed ? null : userRow);
 
         if (!gate.allowed) {
           setLoading(false);
@@ -969,7 +990,22 @@ const SolicitudesTallerScreen = () => {
       </>
       )}
 
-      {tallerCuentaAprobada === false && (
+      {tallerCuentaAprobada === false &&
+        solicitudesBloqueoMotivo !== 'plan_no_activo' &&
+        estadoComercio(fichaBloqueo) && (
+          // U12: la misma tarjeta de Inicio y Servicios, con lo que falta y su botón.
+          <View style={styles.pendingAccountWrap}>
+            <EstadoComercioCard
+              user={fichaBloqueo}
+              onSubirDocumentos={() => navegacion.navigate('DocumentosTaller')}
+              onCorregir={() => navegacion.navigate('TallerEditProfileScreen')}
+              style={{marginHorizontal: 0}}
+            />
+          </View>
+        )}
+
+      {tallerCuentaAprobada === false &&
+        (solicitudesBloqueoMotivo === 'plan_no_activo' || !estadoComercio(fichaBloqueo)) && (
         <View style={styles.pendingAccountWrap}>
           <View style={styles.pendingAccountCard}>
             <View style={styles.pendingIconCircle}>
@@ -984,20 +1020,36 @@ const SolicitudesTallerScreen = () => {
               />
             </View>
             {solicitudesBloqueoMotivo === 'plan_no_activo' ? (
-              <>
-                <Text style={styles.pendingAccountTitle}>
-                  Activa tu plan para usar solicitudes
-                </Text>
-                <Text style={styles.pendingAccountText}>
-                  Solo puedes operar esta sección con una suscripción en estado
-                  Aprobado. Si tu plan venció, está por aprobar o aún no tienes
-                  uno contratado, renueva o elige un plan desde tu perfil.
-                </Text>
-                <Text style={styles.pendingAccountHint}>
-                  En cuanto la suscripción quede aprobada, podrás ver las
-                  solicitudes cercanas a tu taller.
-                </Text>
-              </>
+              pagoEnRevision(fichaBloqueo) ? (
+                <>
+                  <Text style={styles.pendingAccountTitle}>Tu pago está en revisión</Text>
+                  <Text style={styles.pendingAccountText}>
+                    Recibimos tu pago y lo estamos verificando. Cuando lo
+                    aprobemos se activa tu plan y podrás ver las solicitudes
+                    cercanas a tu taller.
+                  </Text>
+                  <Text style={styles.pendingAccountHint}>
+                    Te avisaremos con una notificación.
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <Text style={styles.pendingAccountTitle}>
+                    {planVencidoNombre(fichaBloqueo)
+                      ? `Tu ${planVencidoNombre(fichaBloqueo)} venció`
+                      : 'Activa tu plan para usar solicitudes'}
+                  </Text>
+                  <Text style={styles.pendingAccountText}>
+                    Para ver y responder solicitudes de clientes cercanos
+                    necesitas un plan activo. Tus servicios siguen guardados.
+                  </Text>
+                  <PrimaryButton
+                    title="Renovar plan"
+                    onPress={() => navegacion.navigate('PlanesRegistro', {fromPlanesTaller: true})}
+                    style={{marginTop: 4, alignSelf: 'stretch'}}
+                  />
+                </>
+              )
             ) : (
               <>
                 <Text style={styles.pendingAccountTitle}>
@@ -1009,8 +1061,7 @@ const SolicitudesTallerScreen = () => {
                   solicitudes de servicio de clientes cercanos.
                 </Text>
                 <Text style={styles.pendingAccountHint}>
-                  No necesitas hacer nada más por ahora: te avisaremos cuando tu
-                  cuenta quede habilitada.
+                  Te avisaremos cuando tu cuenta quede habilitada.
                 </Text>
               </>
             )}
