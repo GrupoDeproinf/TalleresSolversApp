@@ -25,6 +25,7 @@ import {
   ArrowLeft,
 } from 'lucide-react-native';
 import {colors, space, radius, type, fonts, shadow, TOUCH, MAX_FONT_SCALE} from './tokens';
+import {usePresion} from './movimiento';
 
 export * from './tokens';
 
@@ -68,6 +69,7 @@ export const Button = ({
 }) => {
   const v = BTN[done ? 'success' : variant] || BTN.primary;
   const off = disabled || loading;
+  const presion = usePresion();
   return (
     <Pressable
       onPress={onPress}
@@ -81,6 +83,7 @@ export const Button = ({
         {backgroundColor: pressed ? v.bgPressed : v.bg, borderColor: v.border},
         disabled && !loading && ui.btnDisabled,
         style,
+        presion(pressed),
       ]}>
       {loading ? (
         <ActivityIndicator color={v.fg} />
@@ -104,37 +107,44 @@ export const Button = ({
 };
 
 /** Botón de solo ícono: siempre con etiqueta para lector de pantalla. */
-export const IconButton = ({icon: Icon, onPress, label, color = colors.navy, bg = 'transparent', size = 22, style}) => (
-  <Pressable
-    onPress={onPress}
-    accessibilityRole="button"
-    accessibilityLabel={label}
-    hitSlop={6}
-    style={({pressed}) => [ui.iconBtn, {backgroundColor: bg, opacity: pressed ? 0.7 : 1}, style]}>
-    <Icon size={size} color={color} strokeWidth={2.2} />
-  </Pressable>
-);
+export const IconButton = ({icon: Icon, onPress, label, color = colors.navy, bg = 'transparent', size = 22, style}) => {
+  const presion = usePresion();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      style={({pressed}) => [ui.iconBtn, {backgroundColor: bg, opacity: pressed ? 0.7 : 1}, style, presion(pressed)]}>
+      <Icon size={size} color={color} strokeWidth={2.2} />
+    </Pressable>
+  );
+};
 
 // ── Chips y etiquetas ──────────────────────────────────────────────────────
 
 /** Chip de categoría o filtro. Seleccionado = amarillo. */
-export const Chip = ({label, selected, onPress, icon: Icon, style}) => (
-  <Pressable
-    onPress={onPress}
-    accessibilityRole="button"
-    accessibilityState={{selected: !!selected}}
-    style={({pressed}) => [
-      ui.chip,
-      selected && ui.chipOn,
-      pressed && !selected && {backgroundColor: colors.bg},
-      style,
-    ]}>
-    {Icon ? <Icon size={16} color={colors.navy} strokeWidth={2.2} /> : null}
-    <Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={[ui.chipText, selected && ui.chipTextOn]}>
-      {label}
-    </Text>
-  </Pressable>
-);
+export const Chip = ({label, selected, onPress, icon: Icon, style}) => {
+  const presion = usePresion();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{selected: !!selected}}
+      style={({pressed}) => [
+        ui.chip,
+        selected && ui.chipOn,
+        pressed && !selected && {backgroundColor: colors.bg},
+        style,
+        presion(pressed),
+      ]}>
+      {Icon ? <Icon size={16} color={colors.navy} strokeWidth={2.2} /> : null}
+      <Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={[ui.chipText, selected && ui.chipTextOn]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+};
 
 const TAG = {
   ok: {bg: colors.okBg, fg: colors.ok},
@@ -158,18 +168,20 @@ export const Tag = ({label, tone = 'neutral', style}) => {
 
 // ── Contenedores ───────────────────────────────────────────────────────────
 
-export const Card = ({children, style, onPress, accessibilityLabel}) =>
-  onPress ? (
+export const Card = ({children, style, onPress, accessibilityLabel}) => {
+  const presion = usePresion();
+  return onPress ? (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({pressed}) => [ui.card, pressed && ui.cardPressed, style]}>
+      style={({pressed}) => [ui.card, pressed && ui.cardPressed, style, presion(pressed)]}>
       {children}
     </Pressable>
   ) : (
     <View style={[ui.card, style]}>{children}</View>
   );
+};
 
 /** Aviso con causa y acción ("No hay conexión · Reintentar"). */
 export const Banner = ({tone = 'error', text, actionLabel, onAction, style}) => {

@@ -48,6 +48,7 @@ import {
   space,
   radius,
 } from '../../ui';
+import {Aparecer} from '../../ui/movimiento';
 import {
   firstImage,
   formatKm,
@@ -924,7 +925,12 @@ const HomeScreen = () => {
           />
         ) : (
           <View style={homeStyles.list}>
-            {items.map(renderServicio)}
+            {/* Cada tarjeta entra con un fundido corto; las de cada página nueva, escalonadas. */}
+            {items.map((item, i) => (
+              <Aparecer key={item.id || item.uid_servicio || i} indice={i % PAGE_SIZE}>
+                {renderServicio(item)}
+              </Aparecer>
+            ))}
             {loadingMore ? (
               <ActivityIndicator color={colors.navy} style={{marginVertical: space.m}} />
             ) : !hasMore && !anyFilter && items.length > PAGE_SIZE ? (

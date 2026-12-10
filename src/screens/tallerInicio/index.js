@@ -25,6 +25,7 @@ import {datosPerfilDesdeUsuario, pendientesDelPerfil, listaLegible} from '../../
 import {contarSolicitudesNuevas, publicarSolicitudesNuevas} from '../../utils/solicitudesNuevas';
 import {Icono} from '../../ui/Icono';
 
+import {CifraAnimada} from '../../ui/movimiento';
 const T = props => <Text maxFontSizeMultiplier={MAX_FONT_SCALE} {...props} />;
 
 const DIAS_CORTOS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
@@ -50,7 +51,7 @@ const Metrica = ({icono, valor, etiqueta, nota, notaSube}) => (
     <View style={st.metricaIcono}>
       <Icono de="ion" name={icono} size={18} color={brand.navy} />
     </View>
-    <T style={st.metricaValor}>{valor}</T>
+    <CifraAnimada Componente={T} valor={valor} style={st.metricaValor} />
     <T style={st.metricaEtiqueta}>{etiqueta}</T>
     {nota ? (
       <T style={[st.metricaNota, notaSube === true && {color: colors.ok}, notaSube === false && {color: colors.error}]}>{nota}</T>
