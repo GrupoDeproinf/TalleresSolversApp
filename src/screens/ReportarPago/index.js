@@ -60,6 +60,8 @@ import {Icono} from '../../ui/Icono';
 
 const ReportarPago = ({ navigation }) => {
   const [isModalVisible, setModalVisible] = useState(false);
+  // U2: el servidor dice si el plan actual sigue activo mientras se revisa.
+  const [planSigueActivo, setPlanSigueActivo] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [addItem, setAddItem] = useState(false);
 
@@ -402,12 +404,13 @@ const ReportarPago = ({ navigation }) => {
       // Se anota ANTES de enviar: si la app se cierra con el envío en curso,
       // al volver se reutiliza este intento y el servidor no lo duplica.
       await guardarPagoPendiente(intentoRef.current, infoUserCreated?.nombre, infoUserCreated?.paymentMethod);
-      await api.post(
+      const respuesta = await api.post(
         '/usuarios/ReportarPagoData',
         { ...infoUserCreated, id_intento: intentoRef.current },
         { timeout: 60000 },
       );
       olvidarPagoPendiente();
+      setPlanSigueActivo(respuesta?.data?.plan_vigente === true);
       closeSecondModel();
       setModalVisible(true);
     } catch (error) {
@@ -952,9 +955,9 @@ const ReportarPago = ({ navigation }) => {
                 external.ti_center,
                 { fontSize: fontSizes.FONT19 },
               ]}>
-              {
-                'Estamos verificando tu pago. En breve podrás publicar tus servicios.'
-              }
+              {planSigueActivo
+                ? 'Estamos verificando tu pago. Mientras tanto, tu plan actual y tus servicios siguen activos.'
+                : 'Estamos verificando tu pago. En breve podrás publicar tus servicios.'}
             </Text>
             <View style={[external.mt_20]}>
               <NavigationButton
