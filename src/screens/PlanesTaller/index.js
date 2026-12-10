@@ -87,12 +87,24 @@ const pickSubscriptionActual = merged => {
   return typeof raw === 'object' ? raw : null;
 };
 
+/**
+ * Pago en revisión (U2), o null. Se ignora si el plan actual ya es ese pago
+ * (ya se aprobó y un panel anterior no borró el aviso).
+ */
+const pagoEnRevision = (pendiente, sub) => {
+  if (!pendiente || typeof pendiente !== 'object' || !pendiente.uid) return null;
+  if (sub && sub.uid && sub.uid === pendiente.uid && sub.status === 'Aprobado') return null;
+  return pendiente;
+};
+
 const PlanesContainer = () => {
   const { bgFullStyle } = useValues();
   const [subscriptionActual, setSubscriptionActual] = useState(null);
   const [loadingPlans, setLoadingPlans] = useState(true);
   // U7: un fallo de red no es «no tienes plan». Se dice y se ofrece reintentar.
   const [errorCarga, setErrorCarga] = useState('');
+  // U2: pago reportado que el equipo aún no valida (el plan actual sigue igual).
+  const [pagoPendiente, setPagoPendiente] = useState(null);
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
 
@@ -119,6 +131,7 @@ const PlanesContainer = () => {
           );
           const sub = pickSubscriptionActual(merged);
           setSubscriptionActual(sub);
+          setPagoPendiente(pagoEnRevision(merged?.pago_pendiente, sub));
         } else {
           setSubscriptionActual(null);
           setErrorCarga('No pudimos cargar tu plan. Intenta de nuevo.');
@@ -222,8 +235,17 @@ const PlanesContainer = () => {
     const vencido = s === 'Vencido' || vencidoPorFecha;
     const vigenteAprobado =
       s === 'Aprobado' && end != null && end >= nowSec && !vencidoPorFecha;
-    const porAprobar = s === 'Por Aprobar';
+    const porAprobar = s === 'Por Aprobar' || !!pagoPendiente;
 
+    if (pagoPendiente) {
+      return {
+        title: 'Solicitud en revisión',
+        hint: vigenteAprobado
+          ? 'Estamos verificando tu pago. Mientras tanto, tu plan actual y tus servicios siguen activos.'
+          : 'Estamos verificando tu pago. Cuando lo aprobemos se activará tu plan.',
+        showButton: false,
+      };
+    }
     if (vencido && !vigenteAprobado) {
       return {
         title: 'Renovar plan',
@@ -251,7 +273,7 @@ const PlanesContainer = () => {
       hint: 'Si un plan venció, renueva; si sigues al día, elige un plan superior cuando quieras.',
       showButton: true,
     };
-  }, [subscriptionActual, loadingPlans]);
+  }, [subscriptionActual, loadingPlans, pagoPendiente]);
 
   const goToPlanCatalog = () => {
     navigation.navigate('PlanesRegistro', { fromPlanesTaller: true });
@@ -445,7 +467,17 @@ const PlanesContainer = () => {
             <Button title="Reintentar" onPress={getData} variant="secondary" size="m" style={{marginTop: 16}} />
           </View>
         ) : subscriptionActual ? (
-          renderSubscriptionCard()
+          <>
+            {pagoPendiente ? (
+              <View style={styles.pagoRevision} accessibilityRole="text">
+                <Icono nombre="reloj" size={20} color={DARK_BLUE} />
+                <Text style={styles.pagoRevisionTexto}>
+                  Recibimos tu pago{pagoPendiente.nombre ? ` del ${pagoPendiente.nombre}` : ''} y lo estamos verificando. El plan nuevo empieza cuando lo aprobemos.
+                </Text>
+              </View>
+            ) : null}
+            {renderSubscriptionCard()}
+          </>
         ) : (
           <View style={styles.emptyWrap}>
             <View style={styles.emptyIconCircle}>

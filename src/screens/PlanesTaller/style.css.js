@@ -125,6 +125,21 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 20,
   },
+  pagoRevision: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: '#FFF7DB',
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 14,
+  },
+  pagoRevisionTexto: {
+    flex: 1,
+    fontSize: 14,
+    lineHeight: 20,
+    color: DARK_BLUE,
+  },
   planCard: {
     borderRadius: 22,
     marginBottom: 18,
