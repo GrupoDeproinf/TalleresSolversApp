@@ -66,7 +66,7 @@ import {
   Store,
 } from 'lucide-react-native';
 import { AppText, Tag, TallerCard, DetalleSkeleton, colors, space, radius, shadow, TOUCH } from '../../../ui';
-import { Galeria, Seccion, Valoracion, MetodosPago, metodosActivos, Horario, listaImagenes } from '../../../ui/detalle';
+import { Galeria, Seccion, Valoracion, MetodosPago, metodosActivos, Horario, listaImagenes, ResumenCalificaciones } from '../../../ui/detalle';
 import {Icono} from '../../../ui/Icono';
 
 /** `metodos_pago` viene como objeto { efectivo: true, ... }, no como array. */
@@ -863,6 +863,8 @@ const ProductDetailOne = ({ navigation }) => {
               <Horario filas={horarioAtencionDisplay.rows} texto={horarioAtencionDisplay.plain} />
             </Seccion>
           ) : null}
+
+          <ResumenCalificaciones comentarios={dataComments} onVerTodas={verResenas} />
 
           {metodosActivos(dataTaller?.metodos_pago).length ? (
             <Seccion titulo="Formas de pago">

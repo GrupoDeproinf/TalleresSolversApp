@@ -89,9 +89,8 @@ export const Seccion = ({titulo, children, style, accion}) => (
 
 /** "★ 4,5 · 12 reseñas" o "Sin reseñas aún". Toca para verlas. */
 export const Valoracion = ({comentarios, onPress}) => {
-  const lista = Array.isArray(comentarios) ? comentarios : [];
-  const total = lista.length;
-  const promedio = total ? lista.reduce((s, c) => s + (Number(c?.puntuacion) || 0), 0) / total : 0;
+  // Mismo cálculo que el resumen de abajo, para que las cifras coincidan.
+  const {total, promedio} = resumenCalificaciones(comentarios);
   const texto = total
     ? `${promedio.toFixed(1).replace('.', ',')} · ${total} ${total === 1 ? 'reseña' : 'reseñas'}`
     : 'Sin reseñas aún';
@@ -108,6 +107,85 @@ export const Valoracion = ({comentarios, onPress}) => {
       </AppText>
       {total && onPress ? <ChevronRight size={16} color={colors.muted} strokeWidth={2.2} /> : null}
     </Pressable>
+  );
+};
+
+/**
+ * Resumen de calificaciones: promedio, total y cuántas hay de cada número de
+ * estrellas (5 a 1). Las puntuaciones fuera de 1–5 no cuentan. Función pura.
+ */
+export const resumenCalificaciones = comentarios => {
+  const notas = (Array.isArray(comentarios) ? comentarios : [])
+    .map(c => Number(c?.puntuacion))
+    .filter(n => Number.isFinite(n) && n >= 1 && n <= 5);
+  const total = notas.length;
+  const promedio = total ? Math.round((notas.reduce((s, n) => s + n, 0) / total) * 10) / 10 : 0;
+  const porEstrella = [5, 4, 3, 2, 1].map(estrellas => {
+    const cantidad = notas.filter(n => Math.round(n) === estrellas).length;
+    return {estrellas, cantidad, pct: total ? Math.round((cantidad / total) * 100) : 0};
+  });
+  return {total, promedio, porEstrella};
+};
+
+const ESTRELLA = '#E6A800';
+
+/**
+ * Calificaciones del taller en detalle (referencia de diseño de 21st.dev,
+ * «Rating With Review Summary», hecho aquí): el promedio en grande, sus
+ * estrellas, cuántas reseñas y una barra por cada número de estrellas.
+ * No se muestra si todavía no hay reseñas.
+ */
+export const ResumenCalificaciones = ({comentarios, onVerTodas}) => {
+  const {total, promedio, porEstrella} = resumenCalificaciones(comentarios);
+  if (!total) return null;
+  const texto = promedio.toFixed(1).replace('.', ',');
+  return (
+    <Seccion
+      titulo="Calificaciones"
+      accion={
+        onVerTodas ? (
+          <Pressable onPress={onVerTodas} accessibilityRole="button" hitSlop={8} style={({pressed}) => [d.verTodas, pressed && {opacity: 0.6}]}>
+            <AppText variant="caption" style={{fontFamily: fonts.bold}}>Ver reseñas</AppText>
+            <ChevronRight size={16} color={colors.text} strokeWidth={2.2} />
+          </Pressable>
+        ) : null
+      }>
+      <View style={d.resumen}>
+        <View
+          style={d.resumenNota}
+          accessible
+          accessibilityLabel={`${texto} de 5 estrellas, ${total} ${total === 1 ? 'reseña' : 'reseñas'}`}>
+          <AppText style={d.resumenNumero}>{texto}</AppText>
+          <View style={d.resumenEstrellas}>
+            {[1, 2, 3, 4, 5].map(i => (
+              <Star key={i} size={14} color={ESTRELLA} fill={i <= Math.round(promedio) ? ESTRELLA : 'transparent'} strokeWidth={2} />
+            ))}
+          </View>
+          <AppText variant="caption" color={colors.muted}>
+            {total} {total === 1 ? 'reseña' : 'reseñas'}
+          </AppText>
+        </View>
+        <View style={d.resumenBarras}>
+          {porEstrella.map(f => (
+            <View
+              key={f.estrellas}
+              style={d.barraFila}
+              accessible
+              accessibilityLabel={`${f.estrellas} ${f.estrellas === 1 ? 'estrella' : 'estrellas'}: ${f.cantidad}`}>
+              <AppText variant="caption" color={colors.muted} style={d.barraEtiqueta}>
+                {f.estrellas}
+              </AppText>
+              <View style={d.barraFondo}>
+                <View style={[d.barraRelleno, {width: `${f.pct}%`}]} />
+              </View>
+              <AppText variant="caption" color={colors.muted} style={d.barraCantidad}>
+                {f.cantidad}
+              </AppText>
+            </View>
+          ))}
+        </View>
+      </View>
+    </Seccion>
   );
 };
 
@@ -204,6 +282,17 @@ const d = StyleSheet.create({
     backgroundColor: colors.bg,
     alignSelf: 'flex-start',
   },
+  verTodas: {flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 32},
+  resumen: {flexDirection: 'row', alignItems: 'center', gap: space.l},
+  resumenNota: {alignItems: 'center', minWidth: 84},
+  resumenNumero: {fontFamily: fonts.bold, fontSize: 40, lineHeight: 46, color: colors.text},
+  resumenEstrellas: {flexDirection: 'row', gap: 2, marginVertical: 4},
+  resumenBarras: {flex: 1, gap: 6},
+  barraFila: {flexDirection: 'row', alignItems: 'center', gap: space.s},
+  barraEtiqueta: {width: 10, textAlign: 'right'},
+  barraFondo: {flex: 1, height: 8, borderRadius: 4, backgroundColor: colors.bg, overflow: 'hidden'},
+  barraRelleno: {height: 8, borderRadius: 4, backgroundColor: ESTRELLA},
+  barraCantidad: {minWidth: 22, textAlign: 'right'},
   chips: {flexDirection: 'row', flexWrap: 'wrap', gap: space.s},
   chip: {
     paddingHorizontal: space.m,
