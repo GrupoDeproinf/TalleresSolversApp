@@ -1109,6 +1109,9 @@ const VehicleAddStepper = () => {
   // true tras guardar con éxito: se deja salir sin preguntar.
   const salidaPermitidaRef = useRef(false);
   const esEdicion = Boolean(vehicleId || initialValues?.id);
+  // U27: si llega desde «Pedir servicio», solo marca, modelo y año son
+  // obligatorios (placa y kilometraje se pueden completar después).
+  const rapido = route?.params?.rapido === true && !esEdicion;
 
   useEffect(() => {
     if (step !== 1 || !campoPendiente) return;
@@ -1687,7 +1690,7 @@ const VehicleAddStepper = () => {
       return false;
     };
 
-    if (!placa) return avisar('placa', 'Falta la placa', 'Escribe la placa de tu vehículo.');
+    if (!placa && !rapido) return avisar('placa', 'Falta la placa', 'Escribe la placa de tu vehículo.');
     if (!marca) return avisar('marca', 'Falta la marca', 'Escribe la marca, por ejemplo Toyota.');
     if (!modelo) return avisar('modelo', 'Falta el modelo', 'Escribe el modelo, por ejemplo Corolla.');
     if (!anio) return avisar('anio', 'Falta el año', 'Escribe el año de tu vehículo.');
@@ -1695,7 +1698,7 @@ const VehicleAddStepper = () => {
     const anioNum = Number(anio);
     if (anioNum < 1950 || anioNum > anioMax)
       return avisar('anio', 'Revisa el año', `Escribe un año entre 1950 y ${anioMax}.`);
-    if (!km)
+    if (!km && !rapido)
       return avisar('km', 'Falta el kilometraje', 'Escribe lo que marca hoy el odómetro de tu tablero.');
     return true;
   };
@@ -1779,7 +1782,8 @@ const VehicleAddStepper = () => {
         : {}),
       tipo_vehiculo: (form.tipo_vehiculo || '').trim() || null,
       uid_tipo_vehiculo: (form.uid_tipo_vehiculo || '').trim() || null,
-      KM: parseInt(km, 10),
+      // Sin kilometraje (registro rápido): vacío; el servidor y los avisos lo aceptan.
+      KM: km ? parseInt(km, 10) : null,
       KM_correa_tiempo: form.KM_correa_tiempo ? parseInt(form.KM_correa_tiempo, 10) : null,
       KM_ultima_rotacion_cauchos: form.KM_ultima_rotacion_cauchos
         ? parseInt(form.KM_ultima_rotacion_cauchos, 10)
@@ -1947,8 +1951,9 @@ const VehicleAddStepper = () => {
           <View style={styles.tipsCard}>
             <Text style={styles.tipsTitle}>Estos datos se usarán para tus alertas</Text>
             <Text style={styles.tipsSubtitle}>
-              Placa, marca, modelo, año y kilometraje son obligatorios. El resto es opcional y podrás
-              completarlo después.
+              {rapido
+                ? 'Para pedir el servicio solo hacen falta marca, modelo y año. La placa, el kilometraje y lo demás puedes completarlo después.'
+                : 'Placa, marca, modelo, año y kilometraje son obligatorios. El resto es opcional y podrás completarlo después.'}
             </Text>
           </View>
 
@@ -2015,7 +2020,7 @@ const VehicleAddStepper = () => {
                 <View style={vehicleFormStyles.stepCard}>
                   <View style={vehicleFormStyles.field}>
                     <Text style={vehicleFormStyles.label}>
-                      Placa <Text style={vehicleFormStyles.labelRequired}>*</Text>
+                      Placa {rapido ? '(opcional)' : <Text style={vehicleFormStyles.labelRequired}>*</Text>}
                     </Text>
                     <TextInput
                       ref={placaInputRef}
@@ -2107,7 +2112,7 @@ const VehicleAddStepper = () => {
 
                   <View style={vehicleFormStyles.field}>
                     <Text style={vehicleFormStyles.label}>
-                      Kilometraje actual <Text style={vehicleFormStyles.labelRequired}>*</Text>
+                      Kilometraje actual {rapido ? '(opcional)' : <Text style={vehicleFormStyles.labelRequired}>*</Text>}
                     </Text>
                     <TextInput
                       ref={kmInputRef}
