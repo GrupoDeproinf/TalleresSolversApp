@@ -5,7 +5,6 @@ import {
   SafeAreaView,
   LogBox,
   Platform,
-  PermissionsAndroid,
   Alert,
   View,
   Image,
@@ -65,7 +64,8 @@ import {
 } from './src/style/darkStyle';
 import { useTranslation } from 'react-i18next';
 import Spinner from 'react-native-loading-spinner-overlay';
-import api, { setLoadingFunction } from './axiosInstance'; // Asegúrate de que la ruta sea correcta
+import api, { setLoadingFunction } from './axiosInstance';
+import { pedirRastreoSiToca } from './src/utils/permisos'; // Asegúrate de que la ruta sea correcta
 import firebase from '@react-native-firebase/app';
 import messaging from '@react-native-firebase/messaging';
 
@@ -75,7 +75,6 @@ import DropdownAlert, {
 } from 'react-native-dropdownalert';
 
 
-import { requestTrackingPermission, getTrackingStatus } from 'react-native-tracking-transparency';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
@@ -147,10 +146,8 @@ const App = () => {
       console.error("Error initializing Firebase:", error);
     }
 
-    // Solicitar permisos de notificaciones push
-    setTimeout(() => {
-      requestUserPermission();
-    }, 2000);
+    // U29: las notificaciones ya no se piden al abrir; se piden una sola vez
+    // y en su momento (ver src/utils/permisos.js).
 
     // Escuchar notificaciones entrantes
     listenToNotifications();
@@ -244,65 +241,9 @@ const App = () => {
 
 
   useEffect(() => {
-    if (Platform.OS === 'ios') {
-      requestTrackingPermissionFunction();
-    }
+    // U29: solo el aviso del sistema y solo si nunca se preguntó.
+    pedirRastreoSiToca();
   }, []);
-
-  const requestTrackingPermissionFunction = async () => {
-    try {
-      // Verificar el estado actual del permiso
-      const currentStatus = await getTrackingStatus();
-      console.log('Tracking permission status:', currentStatus);
-
-      // Si ya está autorizado o no está disponible (simulador), no hacer nada
-      if (currentStatus === 'authorized' || currentStatus === 'unavailable') {
-        return;
-      }
-
-      // Si está denegado o no determinado, mostrar modal explicativo
-      if (currentStatus === 'denied' || currentStatus === 'not-determined') {
-        // Mostrar modal explicativo
-        Alert.alert(
-          'Permiso de Seguimiento',
-          'Esta aplicación utiliza el seguimiento para mejorar tu experiencia y mostrarte contenido personalizado. ¿Deseas permitir el seguimiento?',
-          [
-            {
-              text: 'No, gracias',
-              style: 'cancel',
-              onPress: () => {
-                console.log('Usuario rechazó el permiso de tracking');
-              }
-            },
-            {
-              text: 'Permitir',
-              onPress: async () => {
-                try {
-                  // Intentar solicitar el permiso
-                  const status = await requestTrackingPermission();
-                  console.log('ATT status después de solicitar:', status);
-
-                  // Si el estado sigue siendo denegado, significa que el usuario lo rechazó
-                  // En iOS, una vez rechazado, solo se puede cambiar desde Configuración
-                  if (status === 'denied') {
-                    // Opcional: mostrar otro alert explicando que debe ir a Configuración
-                    // Pero no lo haremos para no ser intrusivos
-                    console.log('Usuario rechazó el permiso. Debe ir a Configuración para cambiarlo.');
-                  }
-                } catch (error) {
-                  console.error('Error requesting tracking permission:', error);
-                }
-              }
-            }
-          ],
-          { cancelable: true }
-        );
-      }
-    } catch (error) {
-      console.error('Error requesting tracking permission:', error);
-    }
-  }
-
 
   const contextValues = {
     isRTL,
@@ -325,48 +266,6 @@ const App = () => {
     setCurrSymbol,
     currPrice,
     setCurrPrice,
-  };
-
-  // Solicitar permisos al usuario para notificaciones push
-  const requestUserPermission = async () => {
-    try {
-      if (Platform.OS === 'ios') {
-        const authStatus = await messaging().requestPermission({
-          alert: true,
-          announcement: true,
-          badge: true,
-          carPlay: true,
-          provisional: true,
-          sound: true,
-        });
-        const enabled =
-          authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-          authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-        if (enabled) {
-          console.log('Permiso de notificaciones dado en iOS:', authStatus);
-        } else {
-          Alert.alert("Permiso requerido", "Por favor activa las notificaciones en ajustes.");
-        }
-      } else if (Platform.OS === 'android' && Platform.Version >= 33) {
-        // Android 13+ requiere pedir permiso en tiempo de ejecución
-        const granted = await PermissionsAndroid.request(
-          PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
-          {
-            title: "Permiso para notificaciones",
-            message: "Esta app necesita permiso para mostrar notificaciones.",
-            buttonPositive: "Aceptar",
-            buttonNegative: "Cancelar",
-          }
-        );
-        if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-          console.log('Permiso de notificaciones concedido en Android');
-        } else {
-          Alert.alert("Permiso requerido", "Por favor activa las notificaciones en ajustes.");
-        }
-      }
-    } catch (err) {
-      console.log('Error solicitando permiso de notificaciones:', err);
-    }
   };
 
   // let alert = (_data: DropdownAlertData) => new Promise<DropdownAlertData>(res => res);
@@ -556,7 +455,7 @@ const App = () => {
       await api.post('usuarios/UpdateUsuariosAll', {
         uid: uid_usuario,
         token,
-      });
+      }, { sinVelo: true });
     } catch (e) {
       console.error('saveTokenToBackend error:', e);
     }
@@ -575,7 +474,7 @@ const App = () => {
       let user = session;
       if (uid) {
         try {
-          const res = await api.post('usuarios/getUserByUid', { uid });
+          const res = await api.post('usuarios/getUserByUid', { uid }, { sinVelo: true });
           const fresh = flattenUserDataFromGetUserResponse(res?.data ?? {});
           user =
             session && typeof session === 'object'

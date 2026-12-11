@@ -53,7 +53,7 @@ export const contarSolicitudesNuevas = async usuario => {
   if (!uid) return 0;
   try {
     const [{data}, vistas] = await Promise.all([
-      api.post('usuarios/getSolicitudesByUsuarioAndStatus', {uid_taller: uid, status: ESTADO_EN_ESPERA}, {timeout: 20000}),
+      api.post('usuarios/getSolicitudesByUsuarioAndStatus', {uid_taller: uid, status: ESTADO_EN_ESPERA}, {timeout: 20000, sinVelo: true}),
       leerVistas(),
     ]);
     const u = usuario?.ubicacion;

@@ -170,7 +170,7 @@ const HomeScreen = () => {
         setVehiclesReminderList([]);
         return [];
       }
-      const res = await api.post('usuarios/getVehiculosByUsuarioUid', {uid});
+      const res = await api.post('usuarios/getVehiculosByUsuarioUid', {uid}, {sinVelo: true});
       const data = res?.data;
       const list = Array.isArray(data) ? data : data?.data ?? [];
       setVehiclesReminderList(list);
@@ -368,7 +368,7 @@ const HomeScreen = () => {
           /** Reutilizado en alertas de mantenimiento (mismo endpoint, sin segunda llamada si OK). */
           let getUserResponseData = null;
           try {
-            const res = await api.post('usuarios/getUserByUid', {uid});
+            const res = await api.post('usuarios/getUserByUid', {uid}, {sinVelo: true});
             getUserResponseData = res?.data ?? null;
             const ud = flattenUserDataFromGetUserResponse(getUserResponseData ?? {});
             showMaintenancePopup = shouldShowMaintenancePopupModal(ud);
@@ -515,7 +515,7 @@ const HomeScreen = () => {
         uid_usuario: u.uid,
         solo_ultima: true,
         status: 'En espera por aprobación',
-      });
+      }, {sinVelo: true});
       const raw = r?.data;
       const item =
         raw && typeof raw === 'object' && !Array.isArray(raw) && raw.id

@@ -54,7 +54,7 @@ export default function useServiciosCercanos({location, ready, grupos}) {
         id: '',
         latitude: location?.latitude ?? '',
         longitude: location?.longitude ?? '',
-      });
+      }, {sinVelo: true});
       return toList(res?.data);
     },
     [debouncedQuery, category, location, grupos, filters.domicilio],
