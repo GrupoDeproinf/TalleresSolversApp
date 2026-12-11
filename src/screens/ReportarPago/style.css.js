@@ -114,6 +114,35 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
   },
+  monedaFila: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 6,
+    marginBottom: 12,
+  },
+  monedaOpcion: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 8,
+  },
+  monedaOpcionActiva: {
+    borderColor: '#1F2344',
+    backgroundColor: '#1F2344',
+  },
+  monedaTexto: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#1F2344',
+  },
+  monedaTextoActiva: {
+    color: '#FFFFFF',
+  },
   efectivoInputsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

@@ -206,6 +206,9 @@ const EmergencyModalContent = ({ onClose, onSolicitarServicio, checkingActiveSol
   </View>
 );
 
+// Igual que el tope del servidor (saveSolicitud): solicitudes esperando presupuesto.
+const MAX_SOLICITUDES_ABIERTAS = 3;
+
 const ActiveSolicitudBlockedModalContent = ({ onGoToMisSolicitudes, onClose }) => (
   <View
     style={{
@@ -242,7 +245,7 @@ const ActiveSolicitudBlockedModalContent = ({ onGoToMisSolicitudes, onClose }) =
           textAlign: 'center',
           marginBottom: 6,
         }}>
-        Ya tienes una solicitud activa
+        Ya tienes {MAX_SOLICITUDES_ABIERTAS} solicitudes esperando
       </Text>
       <Text
         style={{
@@ -252,7 +255,7 @@ const ActiveSolicitudBlockedModalContent = ({ onGoToMisSolicitudes, onClose }) =
           lineHeight: 21,
           paddingHorizontal: 4,
         }}>
-        Para brindarte una mejor experiencia, solo puedes tener una solicitud en espera por aprobación al mismo tiempo.
+        Puedes tener hasta {MAX_SOLICITUDES_ABIERTAS} solicitudes esperando presupuesto a la vez. Cancela una o espera a que te respondan para pedir otra.
       </Text>
     </View>
 
@@ -588,11 +591,13 @@ const EmergencyModalProvider = ({ children }) => {
     setStep('options');
   };
 
-  // Sin pasos intermedios: al tocar Emergencia se revisa si ya hay una
-  // solicitud en espera y se abre el formulario (el vehículo se elige ahí).
+  // Sin pasos intermedios: al tocar «Pedir servicio» se revisa cuántas
+  // solicitudes esperan presupuesto y se abre el formulario (el vehículo se
+  // elige ahí). Es la vía general: la urgencia arranca en Normal y el
+  // conductor elige «Emergencia» en el formulario si hace falta.
   const irAlFormulario = () => {
     handleClose();
-    navigation.navigate('SolicitudServicio', {urgencia: 'Emergencia'});
+    navigation.navigate('SolicitudServicio');
   };
 
   useEffect(() => {
@@ -613,18 +618,13 @@ const EmergencyModalProvider = ({ children }) => {
 
       const response = await api.post('usuarios/getSolicitudesByUsuario', {
         uid_usuario: uid,
-        solo_ultima: true,
+        solo_ultima: false,
         status: 'En espera por aprobación',
       });
       const raw = response?.data;
-      const singleItem =
-        raw && typeof raw === 'object' && !Array.isArray(raw) && raw.id
-          ? raw
-          : Array.isArray(raw) && raw.length > 0
-            ? raw[0]
-            : null;
+      const abiertas = Array.isArray(raw) ? raw.filter(x => x?.id).length : raw?.id ? 1 : 0;
 
-      if (singleItem?.id) {
+      if (abiertas >= MAX_SOLICITUDES_ABIERTAS) {
         setStep('blocked');
       } else {
         irAlFormulario();
@@ -821,17 +821,22 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
       <TouchableOpacity
         onPress={onPress}
         accessibilityRole="button"
-        accessibilityLabel={TAB_LABELS[route.name] || 'Emergencia'}
+        accessibilityLabel={TAB_LABELS[route.name] || 'Pedir servicio'}
         activeOpacity={0.8}
         style={tabStyles.centerBtn}>
         {isServicios ? (
           <Icono de="fa5" name="tools" size={26} color="#1F2344" />
         ) : (
-          <Icono de="mci" name="car-emergency" size={30} color="#1F2344" />
+          <Icono de="mci" name="car-wrench" size={30} color="#1F2344" />
         )}
       </TouchableOpacity>
-      <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={tabStyles.centerLabel}>
-        {TAB_LABELS[route.name] || 'Emergencia'}
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+        maxFontSizeMultiplier={1.15}
+        style={tabStyles.centerLabel}>
+        {TAB_LABELS[route.name] || 'Pedir servicio'}
       </Text>
     </View>
   );
@@ -889,7 +894,8 @@ const TAB_LABELS = {
   Talleres: 'Talleres',
   ProfileScreen: 'Perfil',
   RadioSelector: 'Mapa',
-  Emergencia: 'Emergencia',
+  // La ruta conserva su nombre interno; el conductor ve «Pedir servicio».
+  Emergencia: 'Pedir servicio',
   MyBeg: 'Favoritos',
 };
 
@@ -943,7 +949,7 @@ const tabStyles = StyleSheet.create({
   iconScale: { transform: [{ scale: 0.8 }] },
   label: { fontFamily: 'Inter-Medium', fontSize: 11, color: '#5B6078', marginTop: 2 },
   labelOn: { fontFamily: 'Inter-Bold', color: '#1F2344' },
-  centerCol: { width: 76, alignItems: 'center', justifyContent: 'flex-end' },
+  centerCol: { width: 88, alignItems: 'center', justifyContent: 'flex-end' },
   centerBtn: {
     width: 56,
     height: 56,
@@ -1082,7 +1088,7 @@ const MyTabsCliente = () => {
           name="Emergencia"
           component={EmergenciaScreen}
           options={{
-            tabBarLabel: 'Emergencia',
+            tabBarLabel: 'Pedir servicio',
             tabBarIcon: () => <View />,
             activeTabBarIcon: () => <View />,
           }}

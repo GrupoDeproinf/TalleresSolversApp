@@ -6,10 +6,10 @@
 //   3. Revisar y enviar
 // Después, una pantalla que explica qué pasa ahora y lleva a seguir la solicitud.
 //
-// Se abre desde la pestaña Emergencia, desde un servicio o desde un taller.
+// Se abre desde la pestaña «Pedir servicio», desde un servicio o desde un taller.
 // Parámetros opcionales: vehicle, uid_taller, nombre_taller, categoriaId,
 // nombre_servicio (llegan desde el servicio o el taller para no repetir datos),
-// urgencia ('Emergencia' cuando se entra por el botón Emergencia).
+// urgencia (opcional; si no llega, arranca en Normal).
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
@@ -294,7 +294,7 @@ const SolicitudServicio = () => {
   const [photoModalVisible, setPhotoModalVisible] = useState(false);
 
   // Paso 2
-  // Desde el botón Emergencia la urgencia arranca en Emergencia (se puede cambiar).
+  // La urgencia arranca en la que llegue por parámetro o en Normal (se puede cambiar).
   const [urgencia, setUrgencia] = useState(
     URGENCIAS.some(u => u.value === params.urgencia) ? params.urgencia : 'Normal',
   );

@@ -209,6 +209,9 @@ const mapItemToServicio = item => {
     _distanceKm: item._distanceKm ?? null,
     latitude: item.latitude,
     longitude: item.longitude,
+    // Privacidad: hasta que el cliente acepta, el servidor manda solo la zona.
+    // Exacta únicamente si el servidor lo confirma (false); si falta, zona.
+    aproximada: item.ubicacion_aproximada !== false,
   };
 };
 
@@ -623,7 +626,8 @@ const SolicitudesTallerScreen = () => {
   const buildSavePropuestaBody = useCallback(
     (rawItem, action, cotizacionFields = null, userInfo = null) => {
       if (!rawItem) return null;
-      const { fecha_solicitud, ...restRaw } = rawItem;
+      // Sin el aviso de zona aproximada (lo vuelve a poner el servidor).
+      const { fecha_solicitud, ubicacion_aproximada, ...restRaw } = rawItem;
       const uid_taller = userInfo?.uid ?? userInfo?.id ?? '';
       const nombre_taller = userInfo?.nombre_taller ?? userInfo?.nombre ?? userInfo?.taller ?? '';
       const base = {
@@ -1178,7 +1182,7 @@ const SolicitudesTallerScreen = () => {
                   )}
                 </View>
 
-                {selectedServicio.status === STATUS_EN_ESPERA &&
+                {(selectedServicio.status === STATUS_EN_ESPERA || selectedServicio.status === 'Aceptada') &&
                   coordenadaValida(selectedServicio.latitude, selectedServicio.longitude) && (
                     <View style={[styles.modalSection, { borderLeftColor: '#059669' }]}>
                       <TouchableOpacity
@@ -1186,7 +1190,10 @@ const SolicitudesTallerScreen = () => {
                         onPress={() => toggleSection('ubicacion')}
                         style={[styles.modalSectionHeader, { backgroundColor: '#059669' }]}>
                         <Icono de="mci" name="map-marker-radius" size={17} color="#FFFFFF" />
-                        <Text style={styles.modalSectionTitle}>Ubicación</Text>
+                        <Text style={styles.modalSectionTitle}>
+                          {selectedServicio.aproximada ? 'Zona aproximada' : 'Ubicación'}
+                        </Text>
+                        {selectedServicio.aproximada ? null : (
                         <TouchableOpacity
                           activeOpacity={0.85}
                           onPress={() => {
@@ -1208,6 +1215,7 @@ const SolicitudesTallerScreen = () => {
                             Navegar
                           </Text>
                         </TouchableOpacity>
+                        )}
                         <Icono de="mci"
                           name={openSections.ubicacion ? 'chevron-up' : 'chevron-down'}
                           size={18}
@@ -1233,6 +1241,11 @@ const SolicitudesTallerScreen = () => {
                               bounces={false}
                             />
                           </View>
+                          {selectedServicio.aproximada ? (
+                            <Text style={styles.zonaAproximadaTexto}>
+                              Es la zona del cliente (a 1 km aprox.). La ubicación exacta se muestra cuando acepta tu propuesta.
+                            </Text>
+                          ) : null}
                         </View>
                       )}
                     </View>
@@ -1635,6 +1648,12 @@ const SolicitudesTallerScreen = () => {
 };
 
 const styles = StyleSheet.create({
+  zonaAproximadaTexto: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: '#4B5563',
+    marginTop: 8,
+  },
   container: {
     flex: 1,
     backgroundColor: '#F5F6F8',

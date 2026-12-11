@@ -87,6 +87,9 @@ const ReportarPago = ({ navigation }) => {
   const [telefono, settelefono] = useState(0);
 
   const [monto, setmonto] = useState('');
+  // Efectivo: el negocio elige si pagó en dólares o en bolívares (decisión
+  // del 10 dic 2026). Se manda como monedaPago ('USD' | 'VES').
+  const [monedaEfectivo, setMonedaEfectivo] = useState('USD');
   // U6: identificador de este reporte. Se crea al abrir el formulario y se
   // reutiliza si se vuelve a enviar (p. ej. tras quedarse sin respuesta): el
   // servidor nunca guarda dos veces el mismo intento. Se borra al cerrar.
@@ -376,6 +379,7 @@ const ReportarPago = ({ navigation }) => {
           telefono: telefono.replace(/\s+/g, ""),
           amount: Number(dataPlan.monto),
           paymentMethod: 'Efectivo',
+          monedaPago: monedaEfectivo,
           nombre: dataPlan.nombre,
           vigencia: dataPlan.vigencia,
           cant_services: dataPlan.cantidad_servicios,
@@ -911,6 +915,7 @@ const ReportarPago = ({ navigation }) => {
                 if (previo) intentoRef.current = previo;
               });
               // U9: el monto viene escrito con el total (en $ o en Bs según el método).
+              setMonedaEfectivo('USD');
               setmonto(
                 metodoSelected === 'Transferencia' || metodoSelected === 'Pago Móvil'
                   ? montoParaMostrar(tasaPago?.montos?.monto_bs)
@@ -1643,10 +1648,49 @@ const ReportarPago = ({ navigation }) => {
                       }}
                     />
 
+                    <Text
+                      style={[
+                        styles.headingContainer,
+                        { color: textColorStyle },
+                        { textAlign: textRTLStyle },
+                      ]}>
+                      ¿En qué moneda pagaste?
+                    </Text>
+                    <View style={styles.monedaFila}>
+                      {[
+                        { valor: 'USD', texto: 'Dólares ($)' },
+                        { valor: 'VES', texto: 'Bolívares (Bs)' },
+                      ].map(op => {
+                        const activa = monedaEfectivo === op.valor;
+                        return (
+                          <TouchableOpacity
+                            key={op.valor}
+                            accessibilityRole="radio"
+                            accessibilityState={{ selected: activa }}
+                            activeOpacity={0.85}
+                            onPress={() => {
+                              if (activa) return;
+                              setMonedaEfectivo(op.valor);
+                              // Se vuelve a escribir el total en la moneda elegida.
+                              setmonto(
+                                op.valor === 'VES'
+                                  ? montoParaMostrar(tasaPago?.montos?.monto_bs)
+                                  : montoParaMostrar(totalConIva),
+                              );
+                            }}
+                            style={[styles.monedaOpcion, activa && styles.monedaOpcionActiva]}>
+                            <Text style={[styles.monedaTexto, activa && styles.monedaTextoActiva]}>
+                              {op.texto}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+
                     <View style={styles.efectivoInputsRow}>
                       <View style={styles.efectivoInputCol}>
                         <TextInputs
-                          title={'Monto en $'}
+                          title={monedaEfectivo === 'VES' ? 'Monto en Bs' : 'Monto en $'}
                           value={monto}
                           onChangeText={text => setmonto(limpiarMonto(text))}
                           keyboardType="decimal-pad"
