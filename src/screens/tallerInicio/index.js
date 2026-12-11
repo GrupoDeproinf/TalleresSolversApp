@@ -26,6 +26,7 @@ import {contarSolicitudesNuevas, publicarSolicitudesNuevas} from '../../utils/so
 import {Icono} from '../../ui/Icono';
 
 import {CifraAnimada} from '../../ui/movimiento';
+import {pedirNotificacionesUnaVez} from '../../utils/permisos';
 const T = props => <Text maxFontSizeMultiplier={MAX_FONT_SCALE} {...props} />;
 
 const DIAS_CORTOS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
@@ -120,8 +121,8 @@ const TallerInicio = ({navigation, route}) => {
       const uid = String(local?.uid || local?.id || '');
       if (!uid) return;
       const [r, u] = await Promise.allSettled([
-        api.post('/usuarios/resumenTaller', {uid}, {timeout: 25000}),
-        api.post('/usuarios/getUserByUid', {uid}, {timeout: 25000}),
+        api.post('/usuarios/resumenTaller', {uid}, {timeout: 25000, sinVelo: true}),
+        api.post('/usuarios/getUserByUid', {uid}, {timeout: 25000, sinVelo: true}),
       ]);
       const actual = u.status === 'fulfilled' && u.value?.data?.userData ? {...local, ...u.value.data.userData} : null;
       if (actual) setUsuario(actual);
@@ -146,6 +147,16 @@ const TallerInicio = ({navigation, route}) => {
     useCallback(() => {
       cargar(false);
     }, [cargar]),
+  );
+
+  // U29: el taller recibe solicitudes por notificación; se le pide una sola
+  // vez, cuando ya está en su inicio (no al abrir la app).
+  useFocusEffect(
+    useCallback(() => {
+      // Si sale de su inicio antes de 1,5 s, no se le pregunta.
+      const t = setTimeout(pedirNotificacionesUnaVez, 1500);
+      return () => clearTimeout(t);
+    }, []),
   );
 
   // Las pestañas del taller no se llaman igual en los dos juegos de pestañas.
