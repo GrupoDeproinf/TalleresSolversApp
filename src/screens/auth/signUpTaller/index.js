@@ -692,6 +692,7 @@ const SignUpTaller = ({navigation}) => {
   });
 
   // ── Envío ────────────────────────────────────────────────────────────────
+  const sinRifAceptadoRef = useRef(false);
   const onEnviar = () => {
     // Revalida todo por si viene de un borrador viejo.
     for (const n of [1, 2, 3]) {
@@ -701,6 +702,25 @@ const SignUpTaller = ({navigation}) => {
         setBanner({type: 'error', text: n === 1 && errores.password ? 'Por seguridad, vuelve a escribir tu contraseña.' : 'Falta completar este paso.'});
         return;
       }
+    }
+    // El RIF se puede subir después, pero sin él no aprobamos el negocio:
+    // se avisa claro antes de enviar (una sola vez por registro).
+    if (!f.docs?.rifIdFiscal?.uri && !sinRifAceptadoRef.current) {
+      Alert.alert(
+        'Te falta el RIF',
+        'Puedes registrarte ahora, pero tu negocio quedará en espera de documentos y no pasará a revisión hasta que subas el RIF desde "Tu negocio".',
+        [
+          {text: 'Subir el RIF ahora', onPress: () => irA(2)},
+          {
+            text: 'Enviar sin el RIF',
+            onPress: () => {
+              sinRifAceptadoRef.current = true;
+              setTermsVisible(true);
+            },
+          },
+        ],
+      );
+      return;
     }
     setTermsVisible(true);
   };
@@ -887,7 +907,7 @@ const SignUpTaller = ({navigation}) => {
             )}
             <View style={{flex: 1, marginHorizontal: 12}}>
               <Text style={st.docTitle}>
-                {d.label} {d.required ? <Text style={st.req}>*</Text> : <Text style={st.opt}>(opcional)</Text>}
+                {d.label} {d.required ? <Text style={st.opt}>(necesario para aprobarte)</Text> : <Text style={st.opt}>(opcional)</Text>}
               </Text>
               <Text style={[st.docHelp, file && {color: C.ok}]}>
                 {file
@@ -1193,7 +1213,6 @@ const st = StyleSheet.create({
   stage: {textAlign: 'center', color: C.muted, marginBottom: 8, fontSize: 14},
   label: {fontSize: 15, fontWeight: '700', color: C.navy, marginBottom: 8},
   opt: {fontWeight: '400', color: C.muted},
-  req: {color: C.error},
   help: {fontSize: 13, color: C.muted, marginBottom: 8},
   err: {fontSize: 13, color: C.error, marginTop: 6, marginBottom: 12, fontWeight: '600'},
   link: {color: C.blue, fontWeight: '700', fontSize: 15},
