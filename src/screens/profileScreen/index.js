@@ -3,7 +3,7 @@
 // menú agrupado por tema y las acciones delicadas (cerrar sesión, borrar
 // cuenta) separadas del resto y con confirmación.
 import React, {useState, useEffect, useCallback} from 'react';
-import {View, ScrollView, Linking, Alert, StyleSheet, RefreshControl} from 'react-native';
+import {View, ScrollView, Alert, StyleSheet, RefreshControl} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -44,7 +44,6 @@ const reiniciarEnInicio = navigation => {
   raiz.reset({index: 0, routes: [{name: 'DrawerScreen'}]});
 };
 
-const SOLVERS_WEB_SIGN_IN = 'https://app.solversapp.com/sign-in?redirectUrl=/';
 
 const TIPOS_CON_PERFIL = ['Cliente', 'Taller'];
 
@@ -188,14 +187,6 @@ const ProfileScreen = () => {
       ],
       {cancelable: true},
     );
-  };
-
-  const abrirPanelWeb = async () => {
-    try {
-      await Linking.openURL(SOLVERS_WEB_SIGN_IN);
-    } catch (e) {
-      Alert.alert('Solvers', 'No se pudo abrir el enlace. Comprueba tu conexión e inténtalo de nuevo.');
-    }
   };
 
   const alertas = useAlertasVehiculo();
@@ -411,10 +402,9 @@ const ProfileScreen = () => {
             />
             <FilaMenu
               icon={BarChart3}
-              titulo="Panel web"
-              ayuda="Estadísticas completas, en el navegador"
-              externo
-              onPress={abrirPanelWeb}
+              titulo="Estadísticas"
+              ayuda="Visitas, contactos y lo que más te piden"
+              onPress={() => navigation.navigate('EstadisticasNegocio')}
             />
           </GrupoMenu>
         ) : null}
