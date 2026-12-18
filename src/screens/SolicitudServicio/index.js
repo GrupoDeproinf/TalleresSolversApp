@@ -65,6 +65,7 @@ import api from '../../../axiosInstance';
 import {Icono} from '../../ui/Icono';
 
 import {pedirNotificacionesUnaVez} from '../../utils/permisos';
+import {eventoSolicitud} from '../../utils/eventosMeta';
 const MAPBOX_TOKEN = 'pk.eyJ1IjoibHVpcy1zb2x2ZXJzIiwiYSI6ImNtaTZla2k2ZzJxY3Yyam9sd3d4c2JoeDIifQ.za22tuYJ06Tf8mseJJMqmQ';
 
 const buildLocationPickerHTML = (lat, lng) => `<!DOCTYPE html>
@@ -574,6 +575,7 @@ const SolicitudServicio = () => {
       };
       // Con fotos y mala señal puede tardar: más margen que el normal.
       await api.post('usuarios/saveSolicitud', payload, { timeout: 60000 });
+      eventoSolicitud();
       setEnviada(true);
       // U29: ahora tiene sentido pedir avisos (llegarán las propuestas).
       setTimeout(pedirNotificacionesUnaVez, 1200);

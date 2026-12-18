@@ -68,6 +68,7 @@ import {
 import { AppText, Tag, TallerCard, DetalleSkeleton, colors, space, radius, shadow, TOUCH } from '../../../ui';
 import { Galeria, Seccion, Valoracion, MetodosPago, metodosActivos, Horario, listaImagenes, ResumenCalificaciones } from '../../../ui/detalle';
 import {Icono} from '../../../ui/Icono';
+import {eventoContacto} from '../../../utils/eventosMeta';
 
 /** `metodos_pago` viene como objeto { efectivo: true, ... }, no como array. */
 function hasActivePaymentMethods(metodosPago) {
@@ -654,6 +655,7 @@ const ProductDetailOne = ({ navigation }) => {
   };
 
   const saveServiceContactView = async (type) => {
+    eventoContacto(type);
     try {
       await api.post('/home/saveServiceContactView', {
         nombre_taller: dataTaller?.nombre || null,

@@ -32,6 +32,7 @@ import {
 } from '../../../components/registro/validators';
 import {iniciarSesionTrasRegistro, obtenerTokenPushSeguro} from '../../../utils/authSession';
 import {Icono} from '../../../ui/Icono';
+import {eventoRegistro} from '../../../utils/eventosMeta';
 
 const DRAFT_KEY = '@registroClienteDraft';
 
@@ -120,7 +121,7 @@ const SignUpCliente = ({navigation}) => {
       }
 
       const token = await obtenerTokenPushSeguro();
-      await api.post('/usuarios/SaveClient', {
+      const creado = await api.post('/usuarios/SaveClient', {
         Nombre: form.nombre.trim(),
         cedula: '',
         estado: '',
@@ -131,6 +132,8 @@ const SignUpCliente = ({navigation}) => {
         base64: null,
         token,
       });
+      // Solo si el servidor confirmó la cuenta creada.
+      if (creado?.data?.uid) eventoRegistro('conductor');
 
       // Entra directo, sin pasar por el Login.
       try {

@@ -57,6 +57,7 @@ import IrALogin from '../../../components/registro/IrALogin';
 import {mostrarTelefono} from '../../../utils/telefono';
 import {iniciarSesionTrasRegistro, obtenerTokenPushSeguro} from '../../../utils/authSession';
 import {Icono} from '../../../ui/Icono';
+import {eventoRegistro} from '../../../utils/eventosMeta';
 
 const DRAFT_KEY = '@registroTallerDraft';
 // Identificador anónimo del borrador, para el aviso de registro incompleto.
@@ -808,6 +809,8 @@ const SignUpTaller = ({navigation}) => {
         {timeout: 90000},
       );
       const uid = res?.data?.uid;
+      // Solo si el servidor confirmó la cuenta creada.
+      if (uid) eventoRegistro('taller');
 
       // Plan gratuito automático: sus días arrancan cuando lo aprueben.
       setSendStage('Activando tu plan gratuito…');
