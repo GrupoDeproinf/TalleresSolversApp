@@ -56,6 +56,7 @@ import { llamar, abrirWhatsApp, puedeLlamar, puedeWhatsApp } from "../../utils/c
 import { openState, openHint, tallerPhone, tallerWhatsApp, precioDesde, sentenceCase, firstImage, formatPrice, priceValue } from "../../utils/taller";
 import {areasDeEspecialidades} from '../../utils/areasServicio';
 import {textoModalidad} from '../../utils/perfilNegocio';
+import {eventoContacto} from '../../utils/eventosMeta';
 
 const { width } = Dimensions.get("window");
 
@@ -515,6 +516,7 @@ const TallerDetail = () => {
   };
 
   const registrarContacto = async type => {
+    eventoContacto(type);
     try {
       const json = await AsyncStorage.getItem("@userInfo");
       const user = json ? JSON.parse(json) : null;

@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Solvers</string>
+    <!-- SDK de Meta: los mismos valores que iOS (Info.plist). El token de cliente va dentro de la app por diseño; no es un secreto del servidor. -->
+    <string name="facebook_app_id">663249886635250</string>
+    <string name="facebook_client_token">fdbfcf3416fa141d0e65a18992dd6149</string>
     <string name="mapbox_access_token">pk.eyJ1IjoibHVpcy1zb2x2ZXJzIiwiYSI6ImNtaTZla2k2ZzJxY3Yyam9sd3d4c2JoeDIifQ.za22tuYJ06Tf8mseJJMqmQ</string>
 </resources>
