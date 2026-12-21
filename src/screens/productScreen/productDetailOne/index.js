@@ -52,7 +52,7 @@ import useLocationPermission from '../../../hooks/useLocationPermission';
 import LocationPermissionModal from '../../../commonComponents/LocationPermissionModal';
 import ContactBar, { CONTACT_BAR_SPACE } from '../../../ui/ContactBar';
 import { llamar, abrirWhatsApp, puedeLlamar, puedeWhatsApp } from '../../../utils/contacto';
-import { openHint, openState, tallerPhone, tallerWhatsApp, precioDesde, sentenceCase, firstImage, formatPrice, priceValue } from '../../../utils/taller';
+import { openHint, openState, solicitudSegunHorario, tallerPhone, tallerWhatsApp, precioDesde, sentenceCase, firstImage, formatPrice, priceValue } from '../../../utils/taller';
 import { textoModalidad, modalidadDeServicio } from '../../../utils/perfilNegocio';
 import {
   ArrowLeft,
@@ -1034,16 +1034,16 @@ const ProductDetailOne = ({ navigation }) => {
           canWhatsApp={puedeWhatsApp(tallerWhatsApp(dataTaller))}
           canDirections={!!(dataTaller?.ubicacion?.lat && dataTaller?.ubicacion?.lng)}
           hint={
-            isCliente && !showFabClienteHorario
-              ? openHint(dataTaller?.horarios_atencion) || 'Solo se puede solicitar en horario de atención'
+            isCliente
+              ? solicitudSegunHorario(dataTaller?.horarios_atencion).aviso
               : openHint(dataTaller?.horarios_atencion)
           }
           primary={
             isCliente
               ? {
-                  title: showFabClienteHorario ? 'Solicitar servicio' : 'Cerrado ahora',
+                  // U11: siempre se puede dejar la solicitud, también cerrado o sin horario.
+                  title: solicitudSegunHorario(dataTaller?.horarios_atencion).boton,
                   onPress: handleFabClientePress,
-                  disabled: !showFabClienteHorario,
                 }
               : {title: 'Escribir por WhatsApp', onPress: handleWhatsApp}
           }
@@ -1056,6 +1056,8 @@ const ProductDetailOne = ({ navigation }) => {
         uidTaller={tallerDetailUid}
         nombreTaller={dataTaller?.nombre || dataTaller?.nombre_taller || ''}
         servicio={{categoriaId: DataService?.uid_categoria, nombre: DataService?.nombre_servicio}}
+        horario={solicitudSegunHorario(dataTaller?.horarios_atencion)}
+        telefonoTaller={tallerPhone(dataTaller) || ''}
       />
 
     </View>

@@ -513,7 +513,7 @@ const VehicleSelectionModalContent = ({ onClose, onSelectVehicle }) => {
  * @param {() => void} onClose — al cerrar modal (backdrop o botones)
  * @param {string} [uidTaller] — uid del taller (desde detalle); se envía a SolicitudServicio
  */
-export default function TallerDetailEmergencyModal({ visible, onClose, uidTaller, nombreTaller, servicio }) {
+export default function TallerDetailEmergencyModal({ visible, onClose, uidTaller, nombreTaller, servicio, horario, telefonoTaller }) {
   const navigation = useNavigation();
   const [step, setStep] = useState('options');
   const [checkingActiveSolicitud, setCheckingActiveSolicitud] = useState(false);
@@ -537,6 +537,10 @@ export default function TallerDetailEmergencyModal({ visible, onClose, uidTaller
     if (uidTaller != null && String(uidTaller).trim() !== '') {
       params.uid_taller = String(uidTaller).trim();
       if (nombreTaller) params.nombre_taller = String(nombreTaller).trim();
+      // U11: la pantalla de solicitud ajusta sus textos si el taller está cerrado.
+      if (horario?.estado) params.estado_taller = horario.estado;
+      if (horario?.apertura) params.apertura_taller = horario.apertura;
+      if (telefonoTaller) params.telefono_taller = String(telefonoTaller);
     }
     if (servicio?.categoriaId) params.categoriaId = String(servicio.categoriaId);
     if (servicio?.nombre) params.nombre_servicio = String(servicio.nombre).trim();
