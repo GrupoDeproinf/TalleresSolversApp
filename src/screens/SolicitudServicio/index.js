@@ -66,6 +66,7 @@ import {Icono} from '../../ui/Icono';
 
 import {pedirNotificacionesUnaVez} from '../../utils/permisos';
 import {eventoSolicitud} from '../../utils/eventosMeta';
+import {llamar} from '../../utils/contacto';
 const MAPBOX_TOKEN = 'pk.eyJ1IjoibHVpcy1zb2x2ZXJzIiwiYSI6ImNtaTZla2k2ZzJxY3Yyam9sd3d4c2JoeDIifQ.za22tuYJ06Tf8mseJJMqmQ';
 
 const buildLocationPickerHTML = (lat, lng) => `<!DOCTYPE html>
@@ -274,8 +275,15 @@ const SolicitudServicio = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const params = route.params || {};
-  const uid_taller = String(params.uid_taller || '').trim() || null;
+  const uidTallerElegido = String(params.uid_taller || '').trim() || null;
   const nombreTaller = String(params.nombre_taller || '').trim();
+  // U11: estado del taller elegido según su horario ('open'|'closed'|'unknown').
+  const estadoTaller = String(params.estado_taller || '');
+  const aperturaTaller = String(params.apertura_taller || '').trim();
+  const telefonoTaller = String(params.telefono_taller || '').trim();
+  // En una emergencia con el taller cerrado, el conductor puede mandarla a
+  // todos los talleres cercanos: la solicitud deja de ser directa.
+  const [aTodos, setATodos] = useState(false);
   const nombreServicio = String(params.nombre_servicio || '').trim();
 
   const [paso, setPaso] = useState(1);
@@ -299,6 +307,13 @@ const SolicitudServicio = () => {
   const [urgencia, setUrgencia] = useState(
     URGENCIAS.some(u => u.value === params.urgencia) ? params.urgencia : 'Normal',
   );
+  // Ir a todos solo vale mientras siga siendo una emergencia; al cambiar de
+  // urgencia se vuelve al taller elegido (nunca se reparte sin que se vea).
+  const cambiarUrgencia = valor => {
+    setUrgencia(valor);
+    if (valor !== 'Emergencia') setATodos(false);
+  };
+  const uid_taller = aTodos && urgencia === 'Emergencia' ? null : uidTallerElegido;
   const [locationModalVisible, setLocationModalVisible] = useState(false);
   const locationWebViewRef = useRef(null);
   const [mapSelection, setMapSelection] = useState({ latitude: 10.4806, longitude: -66.9036 });
@@ -610,11 +625,19 @@ const SolicitudServicio = () => {
     const pasosSiguientes = [
       {
         icon: Bell,
-        texto: uid_taller
-          ? `${nombreTaller || 'El taller'} recibe tu solicitud ahora mismo.`
-          : 'Los talleres cerca de ti reciben tu solicitud ahora mismo.',
+        // U11: no se promete «ahora mismo» si el taller está cerrado o no indicó horario.
+        texto: !uid_taller
+          ? 'Los talleres cerca de ti reciben tu solicitud ahora mismo.'
+          : estadoTaller === 'closed'
+          ? `Tu solicitud quedó enviada a ${nombreTaller || 'el taller'}.${aperturaTaller ? ` ${aperturaTaller}.` : ''} Te avisamos cuando responda.`
+          : estadoTaller === 'unknown'
+          ? `${nombreTaller || 'El taller'} recibirá tu solicitud. Te avisamos cuando responda.`
+          : `${nombreTaller || 'El taller'} recibe tu solicitud ahora mismo.`,
       },
       { icon: HandCoins, texto: 'Te mandan su propuesta con precio y fecha. Te avisamos con una notificación.' },
+      ...(!uid_taller && urgencia === 'Emergencia'
+        ? [{ icon: Bell, texto: 'Si ninguno responde pronto, llama a uno de los talleres de la lista.' }]
+        : []),
       { icon: ClipboardList, texto: 'Comparas las propuestas en "Mis solicitudes" y aceptas la que prefieras.' },
     ];
     return (
@@ -864,7 +887,7 @@ const SolicitudServicio = () => {
           return (
             <Pressable
               key={op.value}
-              onPress={() => setUrgencia(op.value)}
+              onPress={() => cambiarUrgencia(op.value)}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
               style={[s.opcion, on && s.opcionOn, on && { borderColor: tono }]}>
@@ -883,6 +906,42 @@ const SolicitudServicio = () => {
           );
         })}
       </View>
+      {/* U11: emergencia con el taller elegido cerrado → mejor avisar a todos. */}
+      {urgencia === 'Emergencia' && uidTallerElegido && estadoTaller === 'closed' ? (
+        aTodos ? (
+          <Banner
+            tone="info"
+            text="La enviaremos a todos los talleres cercanos de la categoría."
+            actionLabel={`Solo a ${nombreTaller || 'este taller'}`}
+            onAction={() => setATodos(false)}
+            style={{ marginTop: space.m }}
+          />
+        ) : (
+          <Card style={{ marginTop: space.m, borderColor: colors.error, borderWidth: 1 }}>
+            <AppText variant="subtitle">{nombreTaller || 'Este taller'} está cerrado</AppText>
+            <AppText variant="body" color={colors.muted} style={{ marginTop: space.xs }}>
+              En una emergencia es mejor avisar a todos los talleres cercanos.
+              {aperturaTaller ? ` ${aperturaTaller}.` : ''}
+            </AppText>
+            <Button
+              title="Enviar a talleres cercanos"
+              variant="accent"
+              size="m"
+              onPress={() => setATodos(true)}
+              style={{ marginTop: space.m }}
+            />
+            {telefonoTaller ? (
+              <Button
+                title="Llamar al taller"
+                variant="secondary"
+                size="m"
+                onPress={() => llamar(telefonoTaller)}
+                style={{ marginTop: space.s }}
+              />
+            ) : null}
+          </Card>
+        )
+      ) : null}
     </>
   );
 

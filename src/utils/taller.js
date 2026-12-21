@@ -206,3 +206,22 @@ export const tallerCoords = t => {
   const lng = parseFloat(t?.ubicacion?.lng);
   return Number.isFinite(lat) && Number.isFinite(lng) ? {lat, lng} : null;
 };
+
+/**
+ * U11 (auditoría del 7 dic 2026): el conductor siempre puede dejar una
+ * solicitud directa; antes, un taller cerrado o sin horario cargado mostraba
+ * «Cerrado ahora» y no dejaba solicitar (22 de 64 talleres nunca).
+ * Devuelve el estado, el texto del botón y el aviso bajo los botones.
+ */
+export const solicitudSegunHorario = (horariosRaw, now = new Date()) => {
+  const estado = openState(horariosRaw, now);
+  const hint = openHint(horariosRaw, now);
+  if (estado === 'open') {
+    return {estado, boton: 'Solicitar servicio', aviso: hint};
+  }
+  if (estado === 'closed' && hint) {
+    return {estado, boton: 'Dejar solicitud', aviso: `Cerrado ahora · ${hint}`, apertura: hint};
+  }
+  // Sin horario cargado (o todos los días apagados): no se afirma nada.
+  return {estado: 'unknown', boton: 'Solicitar servicio', aviso: 'Horario no indicado'};
+};

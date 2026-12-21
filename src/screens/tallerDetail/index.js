@@ -53,7 +53,7 @@ import useLocationPermission from "../../hooks/useLocationPermission";
 import LocationPermissionModal from "../../commonComponents/LocationPermissionModal";
 import ContactBar, { CONTACT_BAR_SPACE } from "../../ui/ContactBar";
 import { llamar, abrirWhatsApp, puedeLlamar, puedeWhatsApp } from "../../utils/contacto";
-import { openState, openHint, tallerPhone, tallerWhatsApp, precioDesde, sentenceCase, firstImage, formatPrice, priceValue } from "../../utils/taller";
+import { openState, openHint, solicitudSegunHorario, tallerPhone, tallerWhatsApp, precioDesde, sentenceCase, firstImage, formatPrice, priceValue } from "../../utils/taller";
 import {areasDeEspecialidades} from '../../utils/areasServicio';
 import {textoModalidad} from '../../utils/perfilNegocio';
 import {eventoContacto} from '../../utils/eventosMeta';
@@ -1014,13 +1014,13 @@ const TallerDetail = () => {
         canCall={puedeLlamar(tallerPhone(taller))}
         canWhatsApp={puedeWhatsApp(tallerWhatsApp(taller))}
         canDirections={!!(taller?.ubicacion?.lat && taller?.ubicacion?.lng)}
-        hint={isCliente && !showFabClienteHorario ? (horarioHint || "Solo se puede solicitar en horario de atención") : horarioHint}
+        hint={isCliente ? solicitudSegunHorario(taller?.horarios_atencion).aviso : horarioHint}
         primary={
           isCliente
             ? {
-                title: showFabClienteHorario ? "Solicitar servicio" : "Cerrado ahora",
+                // U11: siempre se puede dejar la solicitud, también cerrado o sin horario.
+                title: solicitudSegunHorario(taller?.horarios_atencion).boton,
                 onPress: handleFabClientePress,
-                disabled: !showFabClienteHorario,
               }
             : null
         }
@@ -1031,6 +1031,8 @@ const TallerDetail = () => {
         onClose={() => setEmergencyModalVisible(false)}
         uidTaller={resolvedTallerId}
         nombreTaller={taller?.nombre || taller?.nombre_taller || ''}
+        horario={solicitudSegunHorario(taller?.horarios_atencion)}
+        telefonoTaller={tallerPhone(taller) || ''}
       />
     </View>
   );
