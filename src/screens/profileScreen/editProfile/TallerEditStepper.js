@@ -248,6 +248,8 @@ const TallerEditStepper = ({
   initialProfile,
   onSave,
   onStepChange,
+  // Bloque «Empresa o persona natural / dónde atiendes», lo maneja la pantalla padre.
+  contenidoNegocio = null,
 }) => {
   const [email, setEmail] = useState('');
   const [cedula, setcedula] = useState(0);
@@ -1804,6 +1806,7 @@ const TallerEditStepper = ({
         showsVerticalScrollIndicator={false}
       >
         <View style={stepStyles.stepContainer}>
+          {contenidoNegocio}
       <View
         style={{
           marginBottom: 18,

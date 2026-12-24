@@ -52,6 +52,8 @@ import {
 import {OPCIONES_HORA, hora12} from '../../../utils/taller';
 import {direccionDesdeCoordenadas, buscarDirecciones, mapaEstaticoUrl} from '../../../utils/geocoding';
 import PhoneInput from '../../../ui/PhoneInput';
+import DatosNegocio from '../../../components/registro/DatosNegocio';
+import {erroresDatosNegocio, datosNegocioParaEnviar} from '../../../utils/perfilNegocio';
 import useDisponibilidad, {MSG_CORREO_EXISTE, MSG_TELEFONO_EXISTE} from '../../../components/registro/useDisponibilidad';
 import IrALogin from '../../../components/registro/IrALogin';
 import {mostrarTelefono} from '../../../utils/telefono';
@@ -75,7 +77,14 @@ const ETIQUETAS_FALTANTES = {
   ubicacion: 'Ubicación en el mapa',
   horario: 'Horario de atención',
   categorias: 'Servicios que ofrece',
+  nombresPersona: 'Nombres y apellidos',
+  cedula: 'Cédula',
+  zona: 'Zona donde atiende',
+  alcance: 'Hasta dónde se desplaza',
 };
+
+// Persona natural y servicio a domicilio («Negocios 2 y 3»).
+const NEGOCIO_INICIAL = {tipo_persona: 'juridica', modalidad: 'local', zona: '', alcance_km: null, nombres: '', cedula: ''};
 // Req. 005: registro en 3 pasos (cuenta, negocio, servicios).
 const TOTAL = 3;
 
@@ -210,6 +219,7 @@ const INICIAL = {
   metodosPagoDatos: {},
   descripcion: '',
   docs: {},
+  negocio: NEGOCIO_INICIAL,
 };
 
 const resumenHorario = h => {
@@ -417,12 +427,13 @@ const SignUpTaller = ({navigation}) => {
           : '',
     };
     // Req. 005: el horario ya no se pide en el registro; se carga en el perfil.
+    Object.assign(e, erroresDatosNegocio(f.negocio || NEGOCIO_INICIAL));
     return e;
   }, [f, password, dispEmail, dispPhone, maxServicios]);
 
   const CAMPOS_PASO = {
     1: ['responsable', 'email', 'phone', 'whatsapp', 'password'],
-    2: ['nombre', 'rif', 'estado', 'direccion', 'ubicacion'],
+    2: ['nombre', 'rif', 'estado', 'direccion', 'ubicacion', 'nombresPersona', 'cedula', 'zona', 'alcance'],
     3: ['categorias'],
   };
   const pasoValido = n => !CAMPOS_PASO[n].some(k => errores[k]);
@@ -769,6 +780,9 @@ const SignUpTaller = ({navigation}) => {
           lat: f.lat,
           lng: f.lng,
           token,
+          // Empresa o persona natural, y dónde atiende. La selfie con la
+          // cédula y la foto del equipo se suben después, en «Tus documentos».
+          ...datosNegocioParaEnviar(f.negocio || NEGOCIO_INICIAL),
         },
         {timeout: 90000},
       );
@@ -927,7 +941,22 @@ const SignUpTaller = ({navigation}) => {
   const paso2 = (
     <>
       <StepHeader step={2} total={TOTAL} savedLabel="Se guarda automáticamente" title="Tu negocio" subtitle="Lo que verán los conductores en Solvers." />
-      <Field label="Nombre del taller" placeholder="Taller Los Hermanos" value={f.nombre} onChangeText={v => set('nombre', v)}
+      <DatosNegocio
+        parte="persona"
+        valor={f.negocio || NEGOCIO_INICIAL}
+        onCambio={neg => {
+          setF(prev => ({
+            ...prev,
+            negocio: neg,
+            // Una persona natural tiene RIF V o E.
+            rifPrefijo: neg.tipo_persona === 'natural' && !['V', 'E'].includes(prev.rifPrefijo) ? 'V' : prev.rifPrefijo,
+          }));
+        }}
+        errores={{nombresPersona: show('nombresPersona'), cedula: show('cedula')}}
+        mostrarErrores
+      />
+      <Field label={(f.negocio || {}).tipo_persona === 'natural' ? 'Nombre con el que te verán los conductores' : 'Nombre del taller'}
+        placeholder={(f.negocio || {}).tipo_persona === 'natural' ? 'Mecánica Luis a domicilio' : 'Taller Los Hermanos'} value={f.nombre} onChangeText={v => set('nombre', v)}
         onBlur={touch('nombre')} error={show('nombre')} ok={touched.nombre && !errores.nombre} autoCapitalize="words" />
 
       {docDe('logotipoNegocio') ? filaDocumento(docDe('logotipoNegocio')) : null}
@@ -964,7 +993,15 @@ const SignUpTaller = ({navigation}) => {
       />
       {show('estado') ? <Text style={st.err}>{show('estado')}</Text> : <View style={{height: 16}} />}
 
-      <Field label="Dirección" placeholder="Av. Bolívar Norte, local 3, frente a la plaza" value={f.direccion}
+      <DatosNegocio
+        parte="modalidad"
+        valor={f.negocio || NEGOCIO_INICIAL}
+        onCambio={neg => set('negocio', neg)}
+        errores={{zona: show('zona'), alcance: show('alcance')}}
+        mostrarErrores
+      />
+
+      <Field label={(f.negocio || {}).modalidad === 'domicilio' ? 'Dirección desde donde sales (no se publica)' : 'Dirección'} placeholder="Av. Bolívar Norte, local 3, frente a la plaza" value={f.direccion}
         onChangeText={v => {
           direccionEditadaRef.current = true;
           set('direccion', v);

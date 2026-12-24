@@ -60,6 +60,7 @@ import DocumentPicker from 'react-native-document-picker';
 import IconsIon from 'react-native-vector-icons/Ionicons';
 import { Buffer } from 'buffer';
 import { Dropdown } from 'react-native-element-dropdown';
+import {MODALIDADES, modalidadDe, modalidadDeServicio} from '../../utils/perfilNegocio';
 
 const FormTaller = () => {
   const [isSelected, setSelection] = useState(false);
@@ -168,6 +169,9 @@ const FormTaller = () => {
   const [setDescriptionError, setsetDescriptionError] = useState('');
 
   const [Garantia, setGarantia] = useState(0);
+  // Dónde se presta el servicio: solo se pregunta si el negocio hace ambos.
+  const [modalidadNegocio, setModalidadNegocio] = useState('local');
+  const [modalidadServicio, setModalidadServicio] = useState('');
   const [setGarantiaError, setsetGarantiaError] = useState('');
 
   const [checked, setChecked] = useState('no'); // Valor i
@@ -217,6 +221,29 @@ const FormTaller = () => {
     });
     return unsubscribe;
   }, [navigation, route.params?.fromRegistro]);
+
+  // Modalidad del negocio dueño del servicio (el propio o, para el
+  // certificador, el que está revisando).
+  useEffect(() => {
+    let vivo = true;
+    (async () => {
+      try {
+        let id = route.params?.uid_taller;
+        if (!id) {
+          const raw = await AsyncStorage.getItem('@userInfo');
+          id = raw ? JSON.parse(raw)?.uid : '';
+        }
+        if (!id) return;
+        const {data} = await api.post('/usuarios/getUserByUid', {uid: id});
+        if (vivo && data?.userData) setModalidadNegocio(modalidadDe(data.userData));
+      } catch (e) {
+        // Sin conexión: el servidor decide la modalidad al guardar.
+      }
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [route.params?.uid_taller]);
 
   useEffect(() => {
     const { uid, uid_taller, nombre_taller } = route.params;
@@ -429,6 +456,7 @@ const FormTaller = () => {
         setPorConsultar(!Number(String(result.service.precio || '').replace(/[^0-9.]/g, '')));
         setDescription(result.service.descripcion || '');
         setGarantia(result.service.garantia || '');
+        setModalidadServicio(modalidadDeServicio(result.service));
         setChecked(result.service.estatus ? 'si' : 'no' || false);
         setuidService(result.service.id || '');
 
@@ -568,7 +596,10 @@ const FormTaller = () => {
           estatus: checked == 'si' ? true : false,
           publicOrigin: publicOrigin,
           images: newImages.length == 0 ? "" : newImages,
-          edit: IsEdit
+          edit: IsEdit,
+          // Si el negocio hace ambos, se manda la elegida; si no, la decide
+          // el servidor según el negocio.
+          ...(modalidadNegocio === 'ambos' && modalidadServicio ? {modalidad: modalidadServicio} : {}),
         };
 
         try {
@@ -1088,6 +1119,39 @@ const FormTaller = () => {
               onBlur={() => {}}
               icon={<Icons name="file-text-o" size={20} color="#64748B" />}
             />
+
+            {modalidadNegocio === 'ambos' ? (
+              <View style={[styles.formRadioBlock, styles.formRadioBlockInCard]}>
+                <Text style={{fontSize: 15, fontWeight: '700', color: '#1F2344', marginBottom: 8}}>
+                  ¿Dónde haces este servicio?
+                </Text>
+                <View style={{flexDirection: 'row', flexWrap: 'wrap'}} accessibilityRole="radiogroup">
+                  {MODALIDADES.map(m => {
+                    const activa = (modalidadServicio || 'local') === m.value;
+                    return (
+                      <TouchableOpacity
+                        key={m.value}
+                        onPress={() => setModalidadServicio(m.value)}
+                        accessibilityRole="radio"
+                        accessibilityState={{selected: activa}}
+                        style={{
+                          minHeight: 44,
+                          paddingHorizontal: 14,
+                          borderRadius: 999,
+                          borderWidth: 1.5,
+                          borderColor: activa ? '#1F2344' : '#D1D5DB',
+                          backgroundColor: activa ? '#1F2344' : '#FFFFFF',
+                          justifyContent: 'center',
+                          marginRight: 8,
+                          marginBottom: 8,
+                        }}>
+                        <Text style={{color: activa ? '#FFD60A' : '#1F2344', fontWeight: '700'}}>{m.label}</Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            ) : null}
 
             {userStorage?.status == 'En espera por aprobación' ||
             userStorage?.subscripcion_actual?.status != 'Aprobado' ? null : (

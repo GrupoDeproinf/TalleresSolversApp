@@ -21,7 +21,8 @@ export default function useServiciosCercanos({location, ready, grupos}) {
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [category, setCategory] = useState(null);
-  const [filters, setFilters] = useState({near: false, open: false, rated: false});
+  // domicilio: lo filtra el servidor (solo negocios que llegan hasta el conductor).
+  const [filters, setFilters] = useState({near: false, open: false, rated: false, domicilio: false});
 
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(1);
@@ -47,13 +48,14 @@ export default function useServiciosCercanos({location, ready, grupos}) {
         pageSize,
         filter: debouncedQuery,
         ...(grupo ? {uids_categoria: grupo.uids_categoria} : {uid_categoria: ''}),
+        ...(filters.domicilio ? {modalidad: 'domicilio'} : {}),
         id: '',
         latitude: location?.latitude ?? '',
         longitude: location?.longitude ?? '',
       });
       return toList(res?.data);
     },
-    [debouncedQuery, category, location, grupos],
+    [debouncedQuery, category, location, grupos, filters.domicilio],
   );
 
   const reload = useCallback(async () => {
@@ -117,7 +119,7 @@ export default function useServiciosCercanos({location, ready, grupos}) {
 
   const toggleFilter = useCallback(key => setFilters(f => ({...f, [key]: !f[key]})), []);
   const clearAll = useCallback(() => {
-    setFilters({near: false, open: false, rated: false});
+    setFilters({near: false, open: false, rated: false, domicilio: false});
     setQuery('');
     setCategory(null);
   }, []);
@@ -131,7 +133,7 @@ export default function useServiciosCercanos({location, ready, grupos}) {
     setCategory,
     filters,
     toggleFilter,
-    anyFilter,
+    anyFilter: anyFilter || filters.domicilio,
     clearAll,
     items: visible,
     status,
